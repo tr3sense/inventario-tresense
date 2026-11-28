@@ -598,6 +598,29 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .agenda-card-bot{display:flex;justify-content:space-between;align-items:center;}
 .agenda-estado{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;background:var(--crema);padding:6px 10px;border-radius:12px;}
 .agenda-card.destacada .agenda-estado{background:var(--rosado-light);}
+.p2-tareas-btn{position:relative;}
+.p2-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#dbc0bd;color:#5c6d5d;font:800 11px/18px Karla,sans-serif;font-style:normal;text-align:center;display:none;}
+.tarea-item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #f3ebe9;}
+.tarea-item:last-child{border-bottom:none;}
+.tarea-check,.tarea-del{border:none;background:none;padding:0;cursor:pointer;color:#5c6d5d;display:flex;}
+.tarea-check .mi{font-size:26px;}
+.tarea-del{color:#c9b5b2;margin-top:2px;}
+.tarea-del .mi{font-size:20px;}
+.tarea-cuerpo{flex:1;min-width:0;}
+.tarea-txt{font-size:15px;line-height:1.35;color:var(--texto);word-wrap:break-word;white-space:pre-line;}
+.tarea-item.hecha .tarea-txt{text-decoration:line-through;color:var(--texto-suave);}
+.tarea-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--texto-suave);}
+.tarea-chip{background:#f3ebe9;color:#5c6d5d;border-radius:999px;padding:2px 10px;font-weight:700;}
+.tarea-plazo.pronto{color:#5c6d5d;font-weight:700;}
+.tarea-plazo.vencida{background:#dbc0bd;color:#5c6d5d;border-radius:999px;padding:2px 10px;font-weight:700;}
+#tarea-texto{width:100%;resize:vertical;font:inherit;}
+.recorrido{display:flex;align-items:center;gap:6px;margin:6px 0 4px;}
+.recorrido .paso{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#c9b5b2;min-width:58px;}
+.recorrido .paso .mi{font-size:20px;font-style:normal;width:34px;height:34px;border-radius:50%;background:#f3ebe9;color:#c9b5b2;display:flex;align-items:center;justify-content:center;}
+.recorrido .paso.ok{color:#5c6d5d;}
+.recorrido .paso.ok .mi{background:#5c6d5d;color:#fff;}
+.recorrido b{flex:1;height:2px;background:#f3ebe9;border-radius:1px;margin-bottom:16px;}
+.recorrido.camino b:first-of-type{background:#5c6d5d;}
 .cuenta-avisos{display:flex;align-items:center;gap:12px;background:#f3ebe9;border-radius:16px;padding:12px 14px;margin:0 0 20px;}
 .cuenta-avisos-ico{font-size:22px;color:#5c6d5d;}
 .cuenta-avisos-txt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--texto-suave);line-height:1.35;}
@@ -747,6 +770,37 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 
 <!-- SUCCESS -->
 <input type="file" id="input-foto-producto" accept="image/*" style="display:none;" onchange="subirFotoProducto(this)">
+<div class="modal-overlay" id="modal-tareas" onclick="if(event.target===this)cerrarModal('modal-tareas')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title">Tareas</div><button class="p2-close" onclick="cerrarModal('modal-tareas')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <div class="p2-seg">
+      <button class="tab-btn active" id="tf-mias" onclick="setFiltroTareas('mias')">Mías</button>
+      <button class="tab-btn" id="tf-todas" onclick="setFiltroTareas('todas')">Todas</button>
+      <button class="tab-btn" id="tf-hechas" onclick="setFiltroTareas('hechas')">Hechas</button>
+    </div>
+    <div id="tareas-lista"></div>
+    <button class="btn btn-verde" style="margin-top:16px;" onclick="abrirNuevaTarea()"><span class="mi">add</span> Nueva tarea</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-nueva-tarea" onclick="if(event.target===this)cerrarModal('modal-nueva-tarea')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title">Nueva tarea</div><button class="p2-close" onclick="cerrarModal('modal-nueva-tarea')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <div class="form-group">
+      <label class="form-label">Asignar a</label>
+      <div class="toggle-group" id="tarea-asignar">
+        <div class="toggle-btn" data-k="natacha" onclick="setAsignada('natacha')">Nata</div>
+        <div class="toggle-btn" data-k="juliana" onclick="setAsignada('juliana')">Juliana</div>
+        <div class="toggle-btn" data-k="sara" onclick="setAsignada('sara')">Sara</div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label" for="tarea-texto">Tarea</label><textarea id="tarea-texto" rows="3" maxlength="300" placeholder="¿Qué hay que hacer?"></textarea></div>
+    <div class="form-group"><label class="form-label" for="tarea-plazo">Plazo máximo</label><input type="date" id="tarea-plazo"></div>
+    <p class="pin-error" id="tarea-error" style="margin:0 0 8px;"></p>
+    <button class="btn btn-verde" id="btn-guardar-tarea" onclick="guardarTarea()"><span class="mi">check</span> Guardar tarea</button>
+  </div>
+</div>
 <div class="modal-overlay" id="modal-cuenta" onclick="if(event.target===this)cerrarModal('modal-cuenta')">
   <div class="modal-card">
     <div class="modal-handle"></div>
@@ -937,6 +991,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
   <div class="p2-top">
     <img src="logo.png" alt="Tr3sense" class="p2-logo">
     <div class="p2-top-acciones">
+      <button class="p2-iconbtn p2-tareas-btn" onclick="abrirTareas()" aria-label="Tareas" title="Tareas"><span class="mi">task_alt</span><i class="p2-badge" id="tareas-badge"></i></button>
       <button class="p2-avatar" id="inv-avatar" onclick="abrirCuenta('inv')" aria-label="Mi cuenta" title="Mi cuenta"></button>
     </div>
     <span id="inv-usuario" class="p2-oculto"></span>
@@ -1340,7 +1395,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     <div class="modal-title" id="modal-entregar-title">Actualizar entrega</div>
     <input type="hidden" id="entregar-idx">
     <div id="entregar-detalle" style="background:var(--crema);border-radius:12px;padding:14px;margin-bottom:16px;font-size:13px;"></div>
-    <div class="form-group">
+    <div class="form-group" id="entregar-estado-grupo">
       <label class="form-label">Estado</label>
       <div class="toggle-group">
         <div class="toggle-btn" id="estado-btn-camino" onclick="setEstadoDom('En camino')" style="min-width:80px;"><span class="mi">local_shipping</span> En camino</div>
@@ -1401,7 +1456,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     "Insumos": "insumos",
     "Costeo por producto": "costeo",
     "Productos Desarrollo": "desarrollo",
-    "Activos Fijos": "activos"
+    "Activos Fijos": "activos",
+    "Tareas": "tareas"
   };
   const GET_A_HOJA = {
     inventario: "InventarioTresense",
@@ -1409,7 +1465,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     insumos: "Insumos",
     costeoporproducto: "Costeo por producto",
     desarrollo: "Productos Desarrollo",
-    activos: "Activos Fijos"
+    activos: "Activos Fijos",
+    tareas: "Tareas"
   };
 
   // ---------- Autenticación con cuenta (correo y contraseña) ----------
@@ -1827,7 +1884,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     if (params.accion === "actualizarEstadoDomicilio") {
       var hD = ss.getSheetByName("Ventas");
       var dD = hD.getDataRange().getValues();
-      for (var d = 1; d < dD.length; d++) {
+      var filaD = Number(params.filaInv), ordenD = [];
+      if (filaD > 0 && filaD < dD.length) ordenD.push(filaD);
+      for (var d0 = 1; d0 < dD.length; d0++) if (d0 !== filaD) ordenD.push(d0);
+      for (var di = 0; di < ordenD.length; di++) {
+        var d = ordenD[di];
         if (dD[d][1] === params.producto && dD[d][3] === params.cliente) {
           hD.getRange(d + 1, 12).setValue(params.estado);
           if (params.estado === "Entregado") hD.getRange(d + 1, 13).setValue(new Date());
@@ -1844,7 +1905,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
         if (params.direccion) m2 += "📍 " + params.direccion + "\n";
         if (params.zona) m2 += "🗺 " + params.zona + "\n";
         m2 += "\n✍️ " + (params.registradoPor || "Julian Builes");
-        avisar("socias", params.estado === "En camino" ? "Domicilio en camino" : "Pedido entregado",
+        avisar("socias", params.estado === "En camino" ? "Domicilio en camino" : (params.registradoPor === "Julian Builes" ? "Domicilio entregado" : "Pedido entregado"),
           (params.cliente || "Cliente") + " · " + params.producto + (params.estado === "En camino" && params.direccion ? "\n" + params.direccion : ""));
         if (params.estado === "Entregado" && params.fotoBase64 && params.fotoBase64.length > 50) {
           enviarTelegramFoto(m2, params.fotoBase64);
@@ -2055,6 +2116,35 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       return jsonResponse({ ok: true });
     }
 
+    // ===== TAREAS =====
+    // Columnas: 0 Id/creada · 1 Tarea · 2 Asignada (natacha|sara|juliana) · 3 Plazo · 4 Estado · 5 Creada por · 6 Fecha hecha
+    if (params.accion === "crearTarea") {
+      var hT = ss.getSheetByName("Tareas");
+      var idT = new Date().toISOString();
+      hT.appendRow([idT, params.tarea || "", params.asignada || "", params.plazo || "", "Pendiente", params.registradoPor || "", ""]);
+      avisar(params.asignada, "Nueva tarea para ti", (params.tarea || "") + "\nPlazo: " + fechaCorta(params.plazo) + (params.registradoPor ? " · de " + String(params.registradoPor).split(" ")[0] : ""));
+      registrarActividad(params.registradoPor, "Tarea creada", params.tarea, "Para: " + params.asignada + " · Plazo: " + params.plazo);
+      return jsonResponse({ ok: true, id: idT });
+    }
+    if (params.accion === "estadoTarea" || params.accion === "eliminarTarea") {
+      var hT2 = ss.getSheetByName("Tareas");
+      var dT = hT2.getDataRange().getValues();
+      for (var t = 1; t < dT.length; t++) {
+        var idFila = dT[t][0] instanceof Date ? dT[t][0].toISOString() : String(dT[t][0]);
+        if (idFila !== String(params.id)) continue;
+        if (params.accion === "eliminarTarea") {
+          hT2.deleteRow(t + 1);
+          registrarActividad(params.registradoPor, "Tarea eliminada", dT[t][1], "");
+        } else {
+          hT2.getRange(t + 1, 5).setValue(params.hecha ? "Hecha" : "Pendiente");
+          hT2.getRange(t + 1, 7).setValue(params.hecha ? new Date().toISOString() : "");
+          registrarActividad(params.registradoPor, params.hecha ? "Tarea hecha" : "Tarea reabierta", dT[t][1], "");
+        }
+        return jsonResponse({ ok: true });
+      }
+      return jsonResponse({ ok: false });
+    }
+
     // ===== TELEGRAM DIRECTO =====
     if (params.accion === "enviarTelegram") {
       enviarTelegram(token, chatIDs, params.mensaje);
@@ -2220,7 +2310,7 @@ async function checkPin(){
     document.getElementById('inv-avatar').textContent=inicialesP2(usuario.nombre);
     // Volver al selector para próxima vez
     setTimeout(()=>{volverUsuarios();},500);
-    cargarInventario(); mostrarTab('ventas'); resetInact();
+    cargarInventario(); mostrarTab('ventas'); resetInact(); cargarTareas();
   } else {
     intentos++;
     for(let i=0;i<4;i++)document.getElementById('dot-'+i).classList.add('error');
@@ -3668,7 +3758,10 @@ function renderPendientesP2(){
       <div class="agenda-meta"><span class="mi">local_shipping</span> ${d[7]||''} · <span class="mi">payments</span> $${Math.round(d[10]||0).toLocaleString('es-CO')}</div>
       ${d[15]?`<div class="agenda-meta"><span class="mi">sticky_note_2</span> ${d[15]}</div>`:''}
       <div class="agenda-meta" style="font-size:11px;">Creación: ${(function(){try{return new Date(d[0]).toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'});}catch(e){return '';}})()}</div>
-      <button class="btn btn-verde" style="min-height:46px;margin-top:4px;" onclick="abrirModalEntregar(${i})"><span class="mi">local_shipping</span> Actualizar estado</button>
+      <div class="recorrido${d[11]==='En camino'?' camino':''}"><span class="paso ok"><i class="mi">inventory_2</i>Listo</span><b></b><span class="paso${d[11]==='En camino'?' ok':''}"><i class="mi">local_shipping</i>En camino</span><b></b><span class="paso"><i class="mi">check_circle</i>Entregado</span></div>
+      ${d[11]==='En camino'
+        ?`<button class="btn btn-verde" style="min-height:46px;margin-top:4px;" onclick="julianEntregar(${i})"><span class="mi">check_circle</span> Marcar entregado</button>`
+        :`<button class="btn btn-verde" style="min-height:46px;margin-top:4px;" onclick="julianEnCamino(${i},this)"><span class="mi">local_shipping</span> Voy en camino</button>`}
     </div>`).join('');
   const cuerpo=arr.length?`<div class="agenda-grupo"><div class="agenda-etq">${etq}</div><div class="agenda-items">${tarjetas}</div></div>`:'<div class="p2-vacio">Sin entregas este día</div>';
   document.getElementById('lista-pendientes').innerHTML=tira+cuerpo;
@@ -3820,8 +3913,19 @@ window.generarReporteDom=()=>{
     ${totalEntregas===0?'<div style="text-align:center;padding:16px;color:var(--texto-mini);">Sin entregas este mes.</div>':''}`;
 };
 
+window.julianEnCamino=async(idx,btn)=>{
+  const d=domDatosGlobal[idx]; if(!d)return;
+  btnLoading(btn,'Enviando...');
+  try{
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'actualizarEstadoDomicilio',estado:'En camino',producto:d[1],cliente:d[3],telefono:d[4],direccion:d[6],zona:d[7]||'',fotoBase64:'',registradoPor:'Julian Builes',filaInv:idx})});
+    clearCacheC('domicilios'); await cargarDomicilios(true);
+    toast('En camino — les avisamos a las socias','success');
+  }catch(e){toast('No se pudo actualizar','error');btnReset(btn);}
+};
+window.julianEntregar=idx=>{abrirModalEntregar(idx);setEstadoDom('Entregado');document.getElementById('entregar-estado-grupo').style.display='none';document.getElementById('modal-entregar-title').textContent='Entregar — '+(domDatosGlobal[idx][3]||'Cliente');};
 window.abrirModalEntregar=idx=>{
   entregaActual=idx; estadoDomActual='';
+  document.getElementById('entregar-estado-grupo').style.display='';
   const d=domDatosGlobal[idx];
   document.getElementById('modal-entregar-title').textContent='Entrega — '+(d[3]||'Cliente');
   document.getElementById('entregar-idx').value=idx;
@@ -3895,7 +3999,7 @@ window.confirmarEntrega=async()=>{
     cerrarModal('modal-entregar');
     clearCacheC('domicilios');
     await cargarDomicilios(true);
-    toast(estadoDomActual==='En camino'?'En camino — notificación enviada':'Entregado — notificación enviada','success');
+    toast(estadoDomActual==='En camino'?'En camino — les avisamos a las socias':'Entregado — les avisamos a las socias','success');
   }catch(e){toast('Error al confirmar','error');}
   btnReset(btn);
 };
@@ -4211,6 +4315,78 @@ function refrescarVistaP2(){
     }
   }catch(e){}
 }
+// ===== TAREAS =====
+const TAREA_NOMBRE={natacha:'Nata',sara:'Sara',juliana:'Juliana'};
+function miClaveTarea(){const n=(usuarioActual&&usuarioActual.nombre||'').toLowerCase();return n.indexOf('natacha')===0?'natacha':n.indexOf('sara')===0?'sara':n.indexOf('juliana')===0?'juliana':'';}
+function escT(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let tareasDatos=[],filtroTareas='mias',tareaAsignada='';
+function idTarea(v){return v instanceof Date?v.toISOString():String(v||'');}
+function plazoTxt(p){
+  if(!p)return {txt:'Sin plazo',cls:''};
+  const hoy=new Date();hoy.setHours(12,0,0,0);
+  const f=new Date(String(p).substring(0,10)+'T12:00:00');
+  const dd=Math.round((f-hoy)/864e5);
+  if(dd<0)return {txt:'Vencida hace '+(-dd)+(dd===-1?' día':' días'),cls:'vencida'};
+  if(dd===0)return {txt:'Vence hoy',cls:'vencida'};
+  if(dd===1)return {txt:'Vence mañana',cls:'pronto'};
+  if(dd===2)return {txt:'Vence en 2 días',cls:'pronto'};
+  return {txt:'Vence '+f.toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'}),cls:''};
+}
+window.cargarTareas=async()=>{
+  try{const r=await fetch(API+'?accion=tareas');const d=await r.json();tareasDatos=Array.isArray(d)?d.slice(1).filter(x=>x&&x[1]):[];}catch(e){tareasDatos=[];}
+  const yo=miClaveTarea(), n=tareasDatos.filter(x=>x[2]===yo&&x[4]!=='Hecha').length;
+  const b=document.getElementById('tareas-badge'); if(b){b.textContent=n||'';b.style.display=n?'block':'none';}
+  if(document.getElementById('modal-tareas').style.display==='flex')renderTareas();
+};
+window.abrirTareas=()=>{renderTareas();abrirModal('modal-tareas');cargarTareas().then(renderTareas);};
+window.setFiltroTareas=f=>{filtroTareas=f;['mias','todas','hechas'].forEach(k=>document.getElementById('tf-'+k).classList.toggle('active',k===f));renderTareas();};
+function renderTareas(){
+  const yo=miClaveTarea();
+  let arr=tareasDatos.filter(x=>filtroTareas==='hechas'?x[4]==='Hecha':x[4]!=='Hecha'&&(filtroTareas==='todas'||x[2]===yo));
+  arr.sort((a,b)=>filtroTareas==='hechas'?String(b[6]).localeCompare(String(a[6])):String(a[3]||'9').localeCompare(String(b[3]||'9')));
+  if(filtroTareas==='hechas')arr=arr.slice(0,30);
+  const vacio={mias:'No tienes tareas pendientes',todas:'No hay tareas pendientes',hechas:'Aún no hay tareas hechas'}[filtroTareas];
+  document.getElementById('tareas-lista').innerHTML=arr.length?arr.map(x=>{
+    const hecha=x[4]==='Hecha', pz=plazoTxt(x[3]), id=escT(idTarea(x[0]));
+    return `<div class="tarea-item${hecha?' hecha':''}">
+      <button class="tarea-check" onclick="marcarTarea('${id}',${!hecha},this)" aria-label="${hecha?'Marcar pendiente':'Marcar hecha'}"><span class="mi">${hecha?'check_circle':'radio_button_unchecked'}</span></button>
+      <div class="tarea-cuerpo"><div class="tarea-txt">${escT(x[1])}</div>
+        <div class="tarea-meta"><span class="tarea-chip">${TAREA_NOMBRE[x[2]]||escT(x[2])}</span>${hecha?'<span>Hecha</span>':`<span class="tarea-plazo ${pz.cls}">${pz.txt}</span>`}${x[5]?`<span>· de ${escT(String(x[5]).split(' ')[0])}</span>`:''}</div></div>
+      <button class="tarea-del" onclick="borrarTarea('${id}')" aria-label="Eliminar tarea"><span class="mi">delete</span></button>
+    </div>`;}).join(''):`<div class="p2-vacio">${vacio}</div>`;
+}
+window.abrirNuevaTarea=()=>{
+  tareaAsignada=''; document.querySelectorAll('#tarea-asignar .toggle-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tarea-texto').value=''; document.getElementById('tarea-error').textContent='';
+  const m=new Date(); m.setDate(m.getDate()+3); document.getElementById('tarea-plazo').value=m.toLocaleDateString('en-CA');
+  abrirModal('modal-nueva-tarea');
+};
+window.setAsignada=k=>{tareaAsignada=k;document.querySelectorAll('#tarea-asignar .toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.k===k));};
+window.guardarTarea=async()=>{
+  const txt=document.getElementById('tarea-texto').value.trim(), plazo=document.getElementById('tarea-plazo').value, err=document.getElementById('tarea-error');
+  err.textContent='';
+  if(!tareaAsignada){err.textContent='Elige a quién se le asigna.';return;}
+  if(!txt){err.textContent='Escribe la tarea.';return;}
+  if(!plazo){err.textContent='Elige el plazo máximo.';return;}
+  const btn=document.getElementById('btn-guardar-tarea'); btnLoading(btn,'Guardando...');
+  try{
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'crearTarea',tarea:txt,asignada:tareaAsignada,plazo,registradoPor:usuarioActual?usuarioActual.nombre:''})});
+    cerrarModal('modal-nueva-tarea'); await cargarTareas(); renderTareas();
+    toast(tareaAsignada===miClaveTarea()?'Tarea guardada':'Tarea asignada a '+TAREA_NOMBRE[tareaAsignada],'success');
+  }catch(e){toast('No se pudo guardar la tarea','error');}
+  btnReset(btn);
+};
+window.marcarTarea=async(id,hecha,btn)=>{
+  if(btn)btn.disabled=true;
+  try{await fetch(API,{method:'POST',body:JSON.stringify({accion:'estadoTarea',id,hecha,registradoPor:usuarioActual?usuarioActual.nombre:''})});await cargarTareas();renderTareas();if(hecha)toast('Tarea hecha','success');}
+  catch(e){toast('No se pudo actualizar','error');if(btn)btn.disabled=false;}
+};
+window.borrarTarea=async id=>{
+  if(!confirm('¿Eliminar esta tarea?'))return;
+  try{await fetch(API,{method:'POST',body:JSON.stringify({accion:'eliminarTarea',id,registradoPor:usuarioActual?usuarioActual.nombre:''})});await cargarTareas();renderTareas();}
+  catch(e){toast('No se pudo eliminar','error');}
+};
+window.addEventListener('tr3db-cambio',e=>{if(e.detail==='Tareas'&&usuarioActual)cargarTareas();});
 let cuentaModo='inv';
 window.abrirCuenta=modo=>{
   cuentaModo=modo; const pin=modo!=='conta';
