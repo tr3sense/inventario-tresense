@@ -1890,7 +1890,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       for (var di = 0; di < ordenD.length; di++) {
         var d = ordenD[di];
         if (dD[d][1] === params.producto && dD[d][3] === params.cliente) {
+          var estAntes = String(dD[d][11] || "");
           hD.getRange(d + 1, 12).setValue(params.estado);
+          if (params.estado === "Listo para enviar" && estAntes !== "Listo para enviar" && dD[d][5] === "domicilio") {
+            avisar("julian", "Nuevo domicilio para ti", (dD[d][3] || "Cliente") + " · " + dD[d][1] +
+              (dD[d][8] ? "\nEntrega: " + fechaCorta(dD[d][8]) : "") + (dD[d][6] ? "\n" + dD[d][6] : ""));
+          }
           if (params.estado === "Entregado") hD.getRange(d + 1, 13).setValue(new Date());
           break;
         }
