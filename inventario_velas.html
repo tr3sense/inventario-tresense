@@ -598,6 +598,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .agenda-card-bot{display:flex;justify-content:space-between;align-items:center;}
 .agenda-estado{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;background:var(--crema);padding:6px 10px;border-radius:12px;}
 .agenda-card.destacada .agenda-estado{background:var(--rosado-light);}
+.dinv-tipos{margin:0 0 14px;}
+.dinv-tipos .toggle-btn{display:flex;align-items:center;justify-content:center;gap:6px;}
+.dinv-tipos .toggle-btn b{font-weight:800;}
 .p2-tareas-btn{position:relative;}
 .p2-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#dbc0bd;color:#5c6d5d;font:800 11px/18px Karla,sans-serif;font-style:normal;text-align:center;display:none;}
 .tarea-item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #f3ebe9;}
@@ -1055,6 +1058,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       <div class="p2-seg">
         <button class="tab-btn active" id="dinv-tab-pendientes" onclick="setDinvTab('pendientes')">Pendientes</button>
         <button class="tab-btn" id="dinv-tab-historial" onclick="setDinvTab('historial')">Historial</button>
+      </div>
+      <div class="toggle-group dinv-tipos">
+        <div class="toggle-btn active" id="dinv-tipo-domicilio" onclick="setDinvTipo('domicilio')"><span class="mi">local_shipping</span> Domicilios<b id="dinv-n-domicilio"></b></div>
+        <div class="toggle-btn" id="dinv-tipo-recogida" onclick="setDinvTipo('recogida')"><span class="mi">storefront</span> Recogidas<b id="dinv-n-recogida"></b></div>
       </div>
       <div id="dinv-panel-pendientes">
         <div class="scroll-box" id="dinv-lista-pendientes"><div class="spinner-wrap"><div class="spinner"></div><div class="spinner-text">Cargando...</div></div></div>
@@ -3331,15 +3338,24 @@ window.cargarDomiciliosInv=async(force)=>{
   }catch(e){document.getElementById('dinv-lista-pendientes').innerHTML='<div style="text-align:center;padding:16px;color:#c9908a;">Error.</div>';}
 };
 
+let dinvTipo='domicilio';
+window.setDinvTipo=t=>{
+  dinvTipo=t;
+  ['domicilio','recogida'].forEach(k=>document.getElementById('dinv-tipo-'+k).classList.toggle('active',k===t));
+  if(document.getElementById('dinv-panel-historial').style.display!=='none')renderDinvHistorial();else renderDinvPendientes();
+};
+function dinvContadores(n){['domicilio','recogida'].forEach(k=>{document.getElementById('dinv-n-'+k).textContent=n[k]?' '+n[k]:'';});}
 function renderDinvPendientes(){
   const estados=['Pendiente','Listo para enviar','En camino'];
-  let html='', count=0;
+  let html='', count=0; const nTipo={domicilio:0,recogida:0};
   for(let i=1;i<datosInv.length;i++){
     if(!datosInv[i][0]||!datosInv[i][1])continue;
     const tipoEnt=datosInv[i][5]||'';
     if(tipoEnt!=='domicilio'&&tipoEnt!=='recogida')continue;
     const estado=(datosInv[i][11]&&typeof datosInv[i][11]==='string'&&datosInv[i][11].indexOf('T')===-1)?datosInv[i][11]:'Pendiente';
     if(estado==='Entregado')continue;
+    nTipo[tipoEnt]++;
+    if(tipoEnt!==dinvTipo)continue;
     count++;
     const fechaEnt=datosInv[i][8]?new Date(datosInv[i][8].toString().substring(0,10)+'T12:00:00'):null;
     const fechaLabel=fechaEnt?fechaEnt.toLocaleDateString('es-CO',{weekday:'short',day:'2-digit',month:'short'}):'Sin fecha';
@@ -3376,13 +3392,14 @@ function renderDinvPendientes(){
       </div>
     </div>`;
   }
-  document.getElementById('dinv-lista-pendientes').innerHTML=count>0?html:'<div style="text-align:center;padding:24px;color:var(--texto-mini);">Sin domicilios pendientes.</div>';
+  dinvContadores(nTipo);
+  document.getElementById('dinv-lista-pendientes').innerHTML=count>0?html:`<div style="text-align:center;padding:24px;color:var(--texto-mini);">${dinvTipo==='domicilio'?'Sin domicilios pendientes.':'Sin recogidas pendientes.'}</div>`;
 }
 
 function renderDinvHistorial(){
   const ahora=new Date();
   const hoy=ahora.toDateString();
-  let html='', totalEntregas=0, totalDom=0;
+  let html='', totalEntregas=0, totalDom=0; const nTipoH={domicilio:0,recogida:0};
   for(let i=1;i<datosInv.length;i++){
     if(!datosInv[i][0]||!datosInv[i][1])continue;
     const tipoH=datosInv[i][5]||'';
@@ -3393,6 +3410,8 @@ function renderDinvHistorial(){
     if(dinvFiltro==='hoy'&&fv.toDateString()!==hoy)continue;
     if(dinvFiltro==='semana'&&(ahora-fv)/(1000*60*60*24)>7)continue;
     if(dinvFiltro==='mes'&&(ahora-fv)/(1000*60*60*24)>30)continue;
+    nTipoH[tipoH]++;
+    if(tipoH!==dinvTipo)continue;
     totalEntregas++;
     totalDom+=datosInv[i][10]||0;
     const fecha=fv.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'});
@@ -3406,9 +3425,10 @@ function renderDinvHistorial(){
       ${tipoH==='domicilio'?`<div style="font-size:12px;color:var(--texto-suave);margin-top:2px;"><span class="mi">location_on</span> ${datosInv[i][8]||''} ${datosInv[i][11]?'· '+datosInv[i][11]:''}</div><div style="font-size:12px;color:var(--verde);margin-top:2px;"><span class="mi">payments</span> ${fmt(datosInv[i][10]||0)}</div>`:''}
     </div>`;
   }
-  document.getElementById('dinv-lista-historial').innerHTML=html||'<div style="text-align:center;padding:24px;color:var(--texto-mini);">Sin entregas en este periodo.</div>';
+  dinvContadores(nTipoH);
+  document.getElementById('dinv-lista-historial').innerHTML=html||`<div style="text-align:center;padding:24px;color:var(--texto-mini);">${dinvTipo==='domicilio'?'Sin domicilios entregados en este periodo.':'Sin recogidas entregadas en este periodo.'}</div>`;
   const labels={hoy:'hoy',semana:'últimos 7 días',mes:'este mes',todo:'total'};
-  document.getElementById('dinv-resumen').innerHTML=totalEntregas>0?`<div class="resumen-dia-box" style="margin-top:8px;"><span class="mi">local_shipping</span> ${totalEntregas} entregas ${labels[dinvFiltro]} · <strong>$${Math.round(totalDom).toLocaleString('es-CO')}</strong></div>`:'';
+  document.getElementById('dinv-resumen').innerHTML=totalEntregas>0?`<div class="resumen-dia-box" style="margin-top:8px;"><span class="mi">${dinvTipo==='domicilio'?'local_shipping':'storefront'}</span> ${totalEntregas} ${dinvTipo==='domicilio'?'domicilios':'recogidas'} ${labels[dinvFiltro]}${dinvTipo==='domicilio'?` · <strong>$${Math.round(totalDom).toLocaleString('es-CO')}</strong>`:''}</div>`:'';
 }
 
 window.abrirNotaDomicilioIdx=function(idx){
