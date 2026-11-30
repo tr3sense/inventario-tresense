@@ -2638,7 +2638,12 @@ window.registrarVenta=async()=>{
       sessionStorage.removeItem('inv_cache');
       clearCacheC('ventas'); clearCacheC('domicilios'); clearCacheC('domicilios_inv');
       await cargarInventario();
-      if(document.getElementById('panel-ventas').style.display!=='none'&&document.getElementById('vpanel-agenda').style.display!=='none')cargarAgenda();
+      if(document.getElementById('panel-ventas').style.display!=='none'){
+        if(document.getElementById('vpanel-agenda').style.display!=='none')cargarAgenda();
+        else if(document.getElementById('vpanel-recientes').style.display!=='none')cargarVentas(true);
+        else if(document.getElementById('vpanel-historial').style.display!=='none')cargarVentasHistorial();
+      }
+      if(document.getElementById('panel-domicilios-inv').style.display!=='none')cargarDomiciliosInv(true);
     }else toast(d.error||'Error al registrar','error');
   }catch(e){toast('Error de conexión','error');}
   btnReset(btn);
@@ -3547,7 +3552,7 @@ window.marcarListoEnviarLegacy=async(idx,producto,cliente,btnEl)=>{
 window.cargarVentas=async(force)=>{
   const cached=getCacheC('ventas');
   if(cached&&!force){datosVentas=cached;renderVentas(cached);return;}
-  document.getElementById('lista-ventas').innerHTML=spinnerHtml('Cargando ventas...');
+  if(!(Array.isArray(datosVentas)&&datosVentas.length>1))document.getElementById('lista-ventas').innerHTML=spinnerHtml('Cargando ventas...');
   try{
     const r=await fetch(API+'?accion=ventas',{redirect:'follow'});
     const d=await r.json();
@@ -4319,18 +4324,19 @@ window.guardarPVU=async()=>{
 /* ===== P2 · ayudas de interfaz (solo presentación; no cambian datos ni reglas) ===== */
 function inicialesP2(n){return (n||'').split(' ').filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join('');}
 window.abrirNuevaVenta=()=>{abrirModal('modal-nueva-venta');};
-let refrescoP2=null;
+let refrescoP2=null, refrescoPendienteP2=false;
 window.addEventListener('tr3db-cambio',()=>{clearTimeout(refrescoP2);refrescoP2=setTimeout(refrescarVistaP2,800);});
 function visibleP2(id){const e=document.getElementById(id);return !!(e&&e.style.display!=='none'&&e.offsetParent!==null);}
 function refrescarVistaP2(){
   if([...document.querySelectorAll('.modal-overlay')].some(m=>m.style.display==='flex'))return;
-  const ok=document.getElementById('success-overlay'); if(ok&&ok.style.display==='flex')return;
+  const ok=document.getElementById('success-overlay'); if(ok&&ok.style.display==='flex'){refrescoPendienteP2=true;return;}
   try{
+    ['ventas','domicilios','domicilios_inv'].forEach(clearCacheC); try{sessionStorage.removeItem('inv_cache');}catch(e){}
     if(visibleP2('app-inventario')){
       cargarInventario();
-      if(visibleP2('panel-ventas')){ if(visibleP2('vpanel-agenda'))cargarAgenda(); else if(visibleP2('vpanel-recientes'))cargarVentas(); else if(visibleP2('vpanel-historial'))cargarVentasHistorial(); }
+      if(visibleP2('panel-ventas')){ if(visibleP2('vpanel-agenda'))cargarAgenda(); else if(visibleP2('vpanel-recientes'))cargarVentas(true); else if(visibleP2('vpanel-historial'))cargarVentasHistorial(); }
       else if(visibleP2('panel-produccion'))cargarProduccion(true);
-      else if(visibleP2('panel-domicilios-inv'))cargarDomiciliosInv();
+      else if(visibleP2('panel-domicilios-inv'))cargarDomiciliosInv(true);
     } else if(visibleP2('app-domicilios')){ cargarDomicilios(true); }
     else if(visibleP2('app-contabilidad')){
       if(visibleP2('cpanel-insumos'))cargarInsumos(true);
@@ -4484,7 +4490,7 @@ window.subirFotoProducto=async inp=>{
     sessionStorage.removeItem('inv_cache'); await cargarInventario(); toast('Foto actualizada','success');
   }catch(e){toast('No se pudo guardar la foto','error');}
 };
-window.cerrarExitoP2=()=>{document.getElementById('success-overlay').style.display='none';};
+window.cerrarExitoP2=()=>{document.getElementById('success-overlay').style.display='none';if(refrescoPendienteP2){refrescoPendienteP2=false;refrescarVistaP2();}};
 function stockDeP2(nombre){for(let i=1;i<(datosInv||[]).length;i++){if(datosInv[i][0]===nombre)return Number(datosInv[i][1])||0;}return null;}
 window.reponerQuedan=()=>{
   const st=stockDeP2(prodReponer); const c=parseInt(document.getElementById('reponer-cantidad').value)||0;
