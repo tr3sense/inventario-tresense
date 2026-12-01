@@ -585,6 +585,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .agenda-grupo{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;margin-bottom:6px;}
 .agenda-etq{font-size:13px;font-weight:700;color:var(--texto-suave);padding-top:16px;text-align:center;border-right:1.5px solid var(--borde);padding-right:6px;}
 .agenda-items{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;}
+.agenda-sec{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--texto-suave);padding:12px 2px 0;}
+.agenda-sec .mi{font-size:18px;}
+.agenda-sec b{background:#f3ebe9;color:#5c6d5d;border-radius:999px;min-width:22px;height:22px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;}
 .agenda-card{border:1.5px solid var(--borde);border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;}
 .agenda-card.destacada{background:var(--rosado);border-color:var(--rosado);}
 .agenda-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
@@ -4800,9 +4803,9 @@ function renderAgenda(){
       <div class="agenda-card-bot"><span class="agenda-estado">${est}</span><span class="agenda-acc"><button class="agenda-edit" onclick="agendaEditar(${it.i})" aria-label="Editar venta"><span class="mi">edit</span></button>${hecho?'':`<button class="agenda-check" onclick="agendaListo(${it.i},this)" aria-label="Marcar listo"><span class="mi">check</span></button>`}</span></div>
     </div>`;
   };
-  const grupo=(et,arr,dest)=>arr.length?`<div class="agenda-grupo"><div class="agenda-etq">${et}</div><div class="agenda-items">${arr.map((x,k)=>card(x,dest&&k===0)).join('')}</div></div>`:'';
+  const grupo=(et,arr,dest,titulo)=>arr.length?`<div class="agenda-grupo"><div class="agenda-etq">${titulo?'':et}</div><div class="agenda-items">${titulo?`<div class="agenda-sec"><span class="mi">${titulo}</span>${et}<b>${arr.length}</b></div>`:''}${arr.map((x,k)=>card(x,dest&&k===0)).join('')}</div></div>`:'';
   let html=grupo(esHoySel?'Hoy':sel.toLocaleDateString('es-CO',{day:'numeric',month:'short'}),items,true);
-  if(esHoySel){html+=grupo('Atrasadas',atrasadas,false);html+=grupo('Sin fecha',sinFecha,!items.length);}
+  if(esHoySel){html+=grupo('Atrasadas',atrasadas,false,'history');html+=grupo('Sin fecha',sinFecha,!items.length,'event_busy');}
   document.getElementById('agenda-lista').innerHTML=html||'<div class="p2-vacio">No hay entregas para este día.</div>';
   let ag=0;for(let i=1;i<(datosInv||[]).length;i++){if(datosInv[i][0]&&Number(datosInv[i][1])<=0)ag++;}
   document.getElementById('agenda-alerta').innerHTML=ag?`<div class="agenda-alerta"><span class="mi">warning</span><span>${ag} producto${ag===1?'':'s'} agotado${ag===1?'':'s'}</span><button onclick="mostrarTab('stock')">Ver stock</button></div>`:'';
