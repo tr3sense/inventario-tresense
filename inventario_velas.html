@@ -150,7 +150,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; c
 /* FORMS */
 .form-group { margin-bottom:14px; }
 .form-label { font-size:13px; font-weight:600; color:var(--verde); margin-bottom:6px; display:block; }
-input[type=text], input[type=number], input[type=tel], input[type=date], input[type=email], input[type=password], textarea {
+input[type=text], input[type=number], input[type=tel], input[type=date], input[type=time], input[type=email], input[type=password], textarea {
   width:100%; padding:13px 14px; border:1.5px solid var(--borde); border-radius:12px; font-size:15px; color:var(--texto); background:var(--crema); outline:none; appearance:none; font-family:inherit;
 }
 select {
@@ -327,7 +327,7 @@ button,input,select,textarea{font-family:inherit;}
 .acceso-tabs{border-radius:16px;}
 .acceso-tab{border-radius:12px;}
 /* Formularios */
-input[type=text],input[type=number],input[type=tel],input[type=date],input[type=email],input[type=password],textarea,select,.login-input{background-color:#fff;border:1px solid var(--borde);border-radius:14px;}
+input[type=text],input[type=number],input[type=tel],input[type=date],input[type=time],input[type=email],input[type=password],textarea,select,.login-input{background-color:#fff;border:1px solid var(--borde);border-radius:14px;}
 .form-label,.login-label{color:var(--texto-suave);font-weight:700;}
 .toggle-btn{background:#fff;border:1px solid var(--borde);border-radius:14px;color:var(--texto);}
 .toggle-btn.active{background:var(--verde);border-color:var(--verde);color:#fff;}
@@ -454,7 +454,7 @@ body{background:#fff;color:var(--verde);font-family:'Karla',-apple-system,BlinkM
 .p2-chips .tab-btn.active{background:var(--verde);border-color:var(--verde);color:#fff;font-weight:800;}
 
 /* ---------- Formularios ---------- */
-input[type=text],input[type=number],input[type=tel],input[type=date],input[type=email],input[type=password],textarea,select,.login-input{background-color:var(--crema);border:none;border-radius:16px;min-height:50px;font-size:15px;color:var(--verde);}
+input[type=text],input[type=number],input[type=tel],input[type=date],input[type=time],input[type=email],input[type=password],textarea,select,.login-input{background-color:var(--crema);border:none;border-radius:16px;min-height:50px;font-size:15px;color:var(--verde);}
 textarea{min-height:80px;}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-offset:0;}
 .form-label,.login-label{color:var(--verde);font-weight:700;font-size:13px;}
@@ -602,6 +602,43 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .dinv-tipos .toggle-btn{display:flex;align-items:center;justify-content:center;gap:6px;}
 .dinv-tipos .toggle-btn b{font-weight:800;}
 .p2-tareas-btn{position:relative;}
+.ficha-link{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:none;background:#f3ebe9;color:#5c6d5d;border-radius:999px;padding:4px 11px 4px 8px;font:700 12px Karla,sans-serif;cursor:pointer;}
+.ficha-link .mi{font-size:15px;}
+.ficha-cab{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 16px;}
+.ficha-foto{width:150px;height:150px;border-radius:24px;border:none;background:#f3ebe9;overflow:hidden;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#5c6d5d;}
+.ficha-foto img{width:100%;height:100%;object-fit:cover;}
+.ficha-foto .mi{font-size:34px;}
+.ficha-nom{font-size:19px;font-weight:800;color:var(--texto);margin-top:12px;}
+.ficha-sub{font-size:13px;color:var(--texto-suave);margin-top:3px;}
+.ficha-lista{background:#f3ebe9;border-radius:18px;padding:4px 16px;}
+.ficha-fila{padding:11px 0;border-bottom:1px solid #fff;}
+.ficha-fila:last-child{border-bottom:none;}
+.ficha-lbl{font-size:11px;font-weight:800;color:#5c6d5d;text-transform:uppercase;letter-spacing:.04em;}
+.ficha-val{font-size:14px;color:var(--texto);margin-top:3px;line-height:1.4;white-space:pre-line;word-wrap:break-word;}
+#ficha-cuerpo textarea{width:100%;resize:vertical;font:inherit;}
+.cal-mes{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px;}
+.cal-titulo{font-size:17px;font-weight:800;color:var(--texto);}
+.cal-flecha{width:38px;height:38px;border-radius:50%;border:none;background:#f3ebe9;color:#5c6d5d;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-dias-sem span{text-align:center;font-size:11px;font-weight:700;color:var(--texto-mini);padding:2px 0 4px;}
+.cal-dia{position:relative;aspect-ratio:1;max-height:44px;border:none;border-radius:12px;background:none;font:600 14px Karla,sans-serif;color:var(--texto);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.cal-dia.hoy{box-shadow:inset 0 0 0 1.5px #5c6d5d;}
+.cal-dia.sel{background:#5c6d5d;color:#fff;}
+.cal-dia i{position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#dbc0bd;}
+.cal-dia.sel i{background:#fff;}
+.cal-dia-titulo{font-size:14px;font-weight:800;color:var(--texto);margin:16px 0 4px;}
+.cal-nota{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #f3ebe9;}
+.cal-nota:last-child{border-bottom:none;}
+.cal-rec{display:inline-flex;align-items:center;gap:3px;background:#f3ebe9;color:#5c6d5d;border-radius:999px;padding:2px 10px 2px 7px;font-weight:700;}
+.cal-rec .mi{font-size:14px;}
+#nota-texto{width:100%;resize:vertical;font:inherit;}
+.cal-switch{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--texto);margin:2px 0 14px;cursor:pointer;}
+.cal-switch input{display:none;}
+.cal-switch-ui{width:40px;height:24px;border-radius:12px;background:#e6dedc;position:relative;transition:background .2s;flex:none;}
+.cal-switch-ui::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;}
+.cal-switch input:checked+.cal-switch-ui{background:#5c6d5d;}
+.cal-switch input:checked+.cal-switch-ui::after{left:19px;}
+.cal-switch .mi{font-size:18px;color:#5c6d5d;}
 .p2-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#dbc0bd;color:#5c6d5d;font:800 11px/18px Karla,sans-serif;font-style:normal;text-align:center;display:none;}
 .tarea-item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #f3ebe9;}
 .tarea-item:last-child{border-bottom:none;}
@@ -773,6 +810,57 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 
 <!-- SUCCESS -->
 <input type="file" id="input-foto-producto" accept="image/*" style="display:none;" onchange="subirFotoProducto(this)">
+<div class="modal-overlay" id="modal-ficha" onclick="if(event.target===this)cerrarModal('modal-ficha')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title">Ficha técnica</div><button class="p2-close" onclick="cerrarModal('modal-ficha')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <div id="ficha-cuerpo"></div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-calendario" onclick="if(event.target===this)cerrarModal('modal-calendario')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title">Calendario</div><button class="p2-close" onclick="cerrarModal('modal-calendario')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <div class="cal-mes">
+      <button class="cal-flecha" onclick="moverMesCal(-1)" aria-label="Mes anterior"><span class="mi">chevron_left</span></button>
+      <div class="cal-titulo" id="cal-titulo"></div>
+      <button class="cal-flecha" onclick="moverMesCal(1)" aria-label="Mes siguiente"><span class="mi">chevron_right</span></button>
+    </div>
+    <div class="cal-grid cal-dias-sem"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-dia-titulo" id="cal-dia-titulo"></div>
+    <div id="cal-notas"></div>
+    <button class="btn btn-verde" style="margin-top:14px;" onclick="abrirNuevaNota()"><span class="mi">add</span> Agregar nota</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-nueva-nota" onclick="if(event.target===this)cerrarModal('modal-nueva-nota')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title">Nueva nota</div><button class="p2-close" onclick="cerrarModal('modal-nueva-nota')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <div class="form-group"><label class="form-label" for="nota-fecha">Fecha</label><input type="date" id="nota-fecha"></div>
+    <div class="form-group"><label class="form-label" for="nota-texto">Nota</label><textarea id="nota-texto" rows="3" maxlength="300" placeholder="Escribe la nota"></textarea></div>
+    <label class="cal-switch"><input type="checkbox" id="nota-rec" onchange="toggleRecNota()"><span class="cal-switch-ui"></span><span class="mi">notifications</span> Activar recordatorio</label>
+    <div id="nota-rec-opc" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Cuándo</label>
+        <div class="toggle-group" id="nota-antes">
+          <div class="toggle-btn active" data-v="0" onclick="setNotaOpc('antes',0)">El mismo día</div>
+          <div class="toggle-btn" data-v="1" onclick="setNotaOpc('antes',1)">1 día antes</div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label" for="nota-hora">Hora</label><input type="time" id="nota-hora" value="08:00"></div>
+      <div class="form-group">
+        <label class="form-label">Avisar a</label>
+        <div class="toggle-group" id="nota-avisar">
+          <div class="toggle-btn active" data-v="yo" onclick="setNotaOpc('avisar','yo')">Solo a mí</div>
+          <div class="toggle-btn" data-v="todas" onclick="setNotaOpc('avisar','todas')">A las tres</div>
+        </div>
+      </div>
+    </div>
+    <p class="pin-error" id="nota-error" style="margin:0 0 8px;"></p>
+    <button class="btn btn-verde" id="btn-guardar-nota" onclick="guardarNota()"><span class="mi">check</span> Guardar nota</button>
+  </div>
+</div>
 <div class="modal-overlay" id="modal-tareas" onclick="if(event.target===this)cerrarModal('modal-tareas')">
   <div class="modal-card">
     <div class="modal-handle"></div>
@@ -994,6 +1082,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
   <div class="p2-top">
     <img src="logo.png" alt="Tr3sense" class="p2-logo">
     <div class="p2-top-acciones">
+      <button class="p2-iconbtn" onclick="abrirCalendario()" aria-label="Calendario" title="Calendario"><span class="mi">calendar_month</span></button>
       <button class="p2-iconbtn p2-tareas-btn" onclick="abrirTareas()" aria-label="Tareas" title="Tareas"><span class="mi">task_alt</span><i class="p2-badge" id="tareas-badge"></i></button>
       <button class="p2-avatar" id="inv-avatar" onclick="abrirCuenta('inv')" aria-label="Mi cuenta" title="Mi cuenta"></button>
     </div>
@@ -1464,7 +1553,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     "Costeo por producto": "costeo",
     "Productos Desarrollo": "desarrollo",
     "Activos Fijos": "activos",
-    "Tareas": "tareas"
+    "Tareas": "tareas",
+    "Notas": "notas"
   };
   const GET_A_HOJA = {
     inventario: "InventarioTresense",
@@ -1473,7 +1563,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     costeoporproducto: "Costeo por producto",
     desarrollo: "Productos Desarrollo",
     activos: "Activos Fijos",
-    tareas: "Tareas"
+    tareas: "Tareas",
+    notas: "Notas"
   };
 
   // ---------- Autenticación con cuenta (correo y contraseña) ----------
@@ -1942,6 +2033,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       return jsonResponse({ ok: false });
     }
 
+    // ===== FICHA TÉCNICA DE PRODUCTO =====
+    if (params.accion === "editarFicha") {
+      var hFi = ss.getSheetByName("InventarioTresense");
+      var dFi = hFi.getDataRange().getValues();
+      for (var fi = 1; fi < dFi.length; fi++) {
+        if (dFi[fi][0] === params.producto) {
+          hFi.getRange(fi + 1, 6).setValue(params.ficha || "");
+          registrarActividad(params.usuario, "Ficha técnica", params.producto, "Actualizada");
+          return jsonResponse({ ok: true });
+        }
+      }
+      return jsonResponse({ ok: false });
+    }
+
     // ===== EDITAR PRECIO =====
     if (params.accion === "editarPrecio") {
       var hP = ss.getSheetByName("InventarioTresense");
@@ -2153,6 +2258,25 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
           registrarActividad(params.registradoPor, params.hecha ? "Tarea hecha" : "Tarea reabierta", dT[t][1], "");
         }
         return jsonResponse({ ok: true });
+      }
+      return jsonResponse({ ok: false });
+    }
+
+    // ===== CALENDARIO: NOTAS =====
+    // Columnas: 0 Id · 1 Fecha · 2 Nota · 3 Hora recordatorio ("" = sin) · 4 Días antes · 5 Avisar a (yo|todas) · 6 Creada por · 7 Clave de quien la creó
+    if (params.accion === "crearNota") {
+      var hN = ss.getSheetByName("Notas");
+      var idN = new Date().toISOString();
+      hN.appendRow([idN, params.fecha || "", params.nota || "", params.hora || "", Number(params.antes) || 0, params.avisarA || "", params.registradoPor || "", params.clave || ""]);
+      registrarActividad(params.registradoPor, "Nota en calendario", params.nota, params.fecha + (params.hora ? " · recordatorio " + params.hora : ""));
+      return jsonResponse({ ok: true, id: idN });
+    }
+    if (params.accion === "eliminarNota") {
+      var hN2 = ss.getSheetByName("Notas");
+      var dN = hN2.getDataRange().getValues();
+      for (var nn = 1; nn < dN.length; nn++) {
+        var idNf = dN[nn][0] instanceof Date ? dN[nn][0].toISOString() : String(dN[nn][0]);
+        if (idNf === String(params.id)) { hN2.deleteRow(nn + 1); return jsonResponse({ ok: true }); }
       }
       return jsonResponse({ ok: false });
     }
@@ -2420,7 +2544,7 @@ window.cargarVentasHistorial=async()=>{
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
 
 function renderProductos(datos){
-  datosInv=datos; precios={};
+  datosInv=datos; invProductos=datos; precios={};
   const sel=document.getElementById('select-producto');
   sel.innerHTML='<option value="">Selecciona un producto...</option>';
   let html='',alertas=[];
@@ -2435,6 +2559,7 @@ function renderProductos(datos){
       <div class="producto-info">
         <div class="producto-nombre">${nombre}</div>
         ${precio>0?`<div class="producto-precio">${fmt(precio)}</div>`:''}
+        <button class="ficha-link" onclick="abrirFicha(${i})"><span class="mi">description</span> Ficha técnica</button>
         ${bajo?'<span class="badge-bajo"><span class="mi">warning</span> Reponer pronto</span>':'<div style="font-size:12px;color:var(--texto-mini);margin-top:2px;">En stock</div>'}
 
       </div>
@@ -4346,6 +4471,135 @@ function refrescarVistaP2(){
     }
   }catch(e){}
 }
+// ===== FICHA TÉCNICA =====
+let invProductos=[], fichaIdx=null;
+const FICHA_CAMPOS=[
+  ['descripcion','Descripción','Qué es y para qué ocasión',true],
+  ['aroma','Aroma / notas olfativas','Ej: lavanda y vainilla'],
+  ['cera','Tipo de cera','Ej: cera de soya'],
+  ['mecha','Mecha','Ej: algodón, madera'],
+  ['recipiente','Recipiente','Ej: frasco de vidrio ámbar'],
+  ['contenido','Peso / contenido','Ej: 180 g'],
+  ['medidas','Medidas','Ej: 8 cm alto × 7 cm diámetro'],
+  ['quemado','Tiempo de quemado','Ej: 35 horas aprox.'],
+  ['composicion','Ingredientes / composición','',true],
+  ['cuidados','Modo de uso y cuidados','',true],
+  ['advertencias','Advertencias','',true]
+];
+function leerFicha(v){if(!v)return {};try{const o=typeof v==='string'?JSON.parse(v):v;return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+window.abrirFicha=i=>{fichaIdx=i;renderFicha(false);abrirModal('modal-ficha');};
+function renderFicha(editar){
+  const d=invProductos[fichaIdx]; if(!d)return;
+  const nombre=d[0], foto=d[4]||'', f=leerFicha(d[5]);
+  const cab=`<div class="ficha-cab">
+    <button class="ficha-foto" onclick="cambiarFotoProducto(${fichaIdx})" aria-label="Cambiar foto">${foto?`<img src="${foto}" alt="${escT(nombre)}">`:'<span class="mi">add_a_photo</span>'}</button>
+    <div class="ficha-nom">${escT(nombre)}</div>
+    <div class="ficha-sub">${Number(d[3])>0?fmt(d[3])+' · ':''}${Number(d[1])||0} uds en stock</div>
+  </div>`;
+  let cuerpo;
+  if(editar){
+    cuerpo=FICHA_CAMPOS.map(([k,l,ph,largo])=>`<div class="form-group"><label class="form-label" for="ficha-${k}">${l}</label>${largo
+      ?`<textarea id="ficha-${k}" rows="2" maxlength="600" placeholder="${ph}">${escT(f[k]||'')}</textarea>`
+      :`<input type="text" id="ficha-${k}" maxlength="120" placeholder="${ph}" value="${escT(f[k]||'')}">`}</div>`).join('')
+      +`<button class="btn btn-verde" id="btn-guardar-ficha" onclick="guardarFicha()"><span class="mi">check</span> Guardar ficha</button>
+        <button class="btn btn-crema" style="margin-top:8px;" onclick="renderFicha(false)">Cancelar</button>`;
+  }else{
+    const llenos=FICHA_CAMPOS.filter(([k])=>String(f[k]||'').trim());
+    cuerpo=(llenos.length?`<div class="ficha-lista">${llenos.map(([k,l])=>`<div class="ficha-fila"><div class="ficha-lbl">${l}</div><div class="ficha-val">${escT(f[k])}</div></div>`).join('')}</div>`
+      :'<div class="p2-vacio">Este producto aún no tiene ficha técnica.</div>')
+      +`<button class="btn btn-verde" style="margin-top:14px;" onclick="renderFicha(true)"><span class="mi">edit</span> ${llenos.length?'Editar ficha':'Completar ficha'}</button>`;
+  }
+  document.getElementById('ficha-cuerpo').innerHTML=cab+cuerpo;
+}
+window.renderFicha=renderFicha;
+window.guardarFicha=async()=>{
+  const d=invProductos[fichaIdx]; if(!d)return;
+  const f={}; FICHA_CAMPOS.forEach(([k])=>{const v=document.getElementById('ficha-'+k).value.trim();if(v)f[k]=v;});
+  const btn=document.getElementById('btn-guardar-ficha'); btnLoading(btn,'Guardando...');
+  try{
+    const r=await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarFicha',producto:d[0],ficha:Object.keys(f).length?JSON.stringify(f):'',usuario:usuarioActual?usuarioActual.nombre:''})});
+    const j=await r.json().catch(()=>({ok:true}));
+    if(j.ok===false)throw new Error('no');
+    d[5]=Object.keys(f).length?JSON.stringify(f):'';
+    sessionStorage.removeItem('inv_cache'); cargarInventario();
+    renderFicha(false); toast('Ficha guardada','success');
+  }catch(e){toast('No se pudo guardar la ficha','error');btnReset(btn);}
+};
+
+// ===== CALENDARIO =====
+let notasDatos=[], calMes=null, calSel='', notaOpc={antes:0,avisar:'yo'};
+function isoHoy(){return new Date().toLocaleDateString('en-CA');}
+function fechaNota(v){return v instanceof Date?v.toLocaleDateString('en-CA'):String(v||'').substring(0,10);}
+function hora12(h){if(!h)return'';const [H,M]=String(h).split(':').map(Number);return (H%12||12)+':'+String(M||0).padStart(2,'0')+(H<12?' a. m.':' p. m.');}
+window.cargarNotas=async()=>{
+  try{const r=await fetch(API+'?accion=notas');const d=await r.json();notasDatos=Array.isArray(d)?d.slice(1).filter(x=>x&&x[2]):[];}catch(e){notasDatos=[];}
+  if(document.getElementById('modal-calendario').style.display==='flex')renderCalendario();
+};
+window.abrirCalendario=()=>{
+  if(!calSel)calSel=isoHoy();
+  const s=new Date(calSel+'T12:00:00'); calMes=new Date(s.getFullYear(),s.getMonth(),1);
+  renderCalendario(); abrirModal('modal-calendario'); cargarNotas();
+};
+window.moverMesCal=n=>{calMes=new Date(calMes.getFullYear(),calMes.getMonth()+n,1);renderCalendario();};
+window.selDiaCal=iso=>{calSel=iso;renderCalendario();};
+function renderCalendario(){
+  const y=calMes.getFullYear(), m=calMes.getMonth();
+  const t=calMes.toLocaleDateString('es-CO',{month:'long',year:'numeric'});
+  document.getElementById('cal-titulo').textContent=t.charAt(0).toUpperCase()+t.slice(1);
+  const conNotas={}; notasDatos.forEach(n=>{conNotas[fechaNota(n[1])]=1;});
+  const hoy=isoHoy(), primero=(new Date(y,m,1).getDay()+6)%7, dias=new Date(y,m+1,0).getDate();
+  let h=''; for(let i=0;i<primero;i++)h+='<span></span>';
+  for(let d=1;d<=dias;d++){
+    const iso=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    h+=`<button class="cal-dia${iso===hoy?' hoy':''}${iso===calSel?' sel':''}" onclick="selDiaCal('${iso}')">${d}${conNotas[iso]?'<i></i>':''}</button>`;
+  }
+  document.getElementById('cal-grid').innerHTML=h;
+  const sd=new Date(calSel+'T12:00:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('cal-dia-titulo').textContent=sd.charAt(0).toUpperCase()+sd.slice(1);
+  const lista=notasDatos.filter(n=>fechaNota(n[1])===calSel);
+  document.getElementById('cal-notas').innerHTML=lista.length?lista.map(n=>{
+    const id=escT(idTarea(n[0]));
+    const rec=n[3]?`<span class="cal-rec"><span class="mi">notifications</span>${Number(n[4])?'1 día antes, ':''}${hora12(n[3])} · ${n[5]==='todas'?'a las tres':'a '+(TAREA_NOMBRE[n[7]]||'quien la creó')}</span>`:'';
+    return `<div class="cal-nota"><div class="tarea-cuerpo"><div class="tarea-txt">${escT(n[2])}</div><div class="tarea-meta">${rec}${n[6]?`<span>de ${escT(String(n[6]).split(' ')[0])}</span>`:''}</div></div>
+      <button class="tarea-del" onclick="borrarNota('${id}')" aria-label="Eliminar nota"><span class="mi">delete</span></button></div>`;
+  }).join(''):'<div class="p2-vacio">Sin notas este día</div>';
+}
+window.toggleRecNota=()=>{document.getElementById('nota-rec-opc').style.display=document.getElementById('nota-rec').checked?'':'none';};
+window.setNotaOpc=(k,v)=>{notaOpc[k]=v;document.querySelectorAll('#nota-'+k+' .toggle-btn').forEach(b=>b.classList.toggle('active',b.dataset.v===String(v)));};
+window.abrirNuevaNota=()=>{
+  document.getElementById('nota-fecha').value=calSel||isoHoy();
+  document.getElementById('nota-texto').value=''; document.getElementById('nota-error').textContent='';
+  document.getElementById('nota-rec').checked=false; toggleRecNota();
+  document.getElementById('nota-hora').value='08:00'; setNotaOpc('antes',0); setNotaOpc('avisar','yo');
+  abrirModal('modal-nueva-nota');
+};
+window.guardarNota=async()=>{
+  const fecha=document.getElementById('nota-fecha').value, nota=document.getElementById('nota-texto').value.trim();
+  const rec=document.getElementById('nota-rec').checked, hora=document.getElementById('nota-hora').value, err=document.getElementById('nota-error');
+  err.textContent='';
+  if(!fecha){err.textContent='Elige la fecha.';return;}
+  if(!nota){err.textContent='Escribe la nota.';return;}
+  if(rec&&!hora){err.textContent='Elige la hora del recordatorio.';return;}
+  if(rec){
+    const cuando=new Date(fecha+'T'+hora+':00'); cuando.setDate(cuando.getDate()-notaOpc.antes);
+    if(cuando<new Date()){err.textContent='Esa hora de recordatorio ya pasó. Elige otra.';return;}
+  }
+  const btn=document.getElementById('btn-guardar-nota'); btnLoading(btn,'Guardando...');
+  try{
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'crearNota',fecha,nota,hora:rec?hora:'',antes:rec?notaOpc.antes:0,avisarA:rec?notaOpc.avisar:'',clave:miClaveTarea(),registradoPor:usuarioActual?usuarioActual.nombre:''})});
+    calSel=fecha; const s=new Date(fecha+'T12:00:00'); calMes=new Date(s.getFullYear(),s.getMonth(),1);
+    cerrarModal('modal-nueva-nota'); await cargarNotas(); renderCalendario();
+    toast(rec?'Nota guardada con recordatorio':'Nota guardada','success');
+  }catch(e){toast('No se pudo guardar la nota','error');}
+  btnReset(btn);
+};
+window.borrarNota=async id=>{
+  if(!confirm('¿Eliminar esta nota?'))return;
+  try{await fetch(API,{method:'POST',body:JSON.stringify({accion:'eliminarNota',id,registradoPor:usuarioActual?usuarioActual.nombre:''})});await cargarNotas();renderCalendario();}
+  catch(e){toast('No se pudo eliminar','error');}
+};
+window.addEventListener('tr3db-cambio',e=>{if(e.detail==='Notas'&&usuarioActual)cargarNotas();});
+
 // ===== TAREAS =====
 const TAREA_NOMBRE={natacha:'Nata',sara:'Sara',juliana:'Juliana'};
 function miClaveTarea(){const n=(usuarioActual&&usuarioActual.nombre||'').toLowerCase();return n.indexOf('natacha')===0?'natacha':n.indexOf('sara')===0?'sara':n.indexOf('juliana')===0?'juliana':'';}
@@ -4482,12 +4736,13 @@ window.cambiarFotoProducto=i=>{fotoProdIdx=i;const inp=document.getElementById('
 function reducirFotoP2(file){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{let lado=360,q=0.78,out='';for(let k=0;k<6;k++){const esc=Math.min(1,lado/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*esc);c.height=Math.round(img.height*esc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<=40000)break;lado=Math.round(lado*0.85);q=Math.max(0.5,q-0.07);}URL.revokeObjectURL(url);res(out);};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'));};img.src=url;});}
 window.subirFotoProducto=async inp=>{
   const f=inp.files&&inp.files[0]; if(!f||fotoProdIdx===null)return;
-  const nombre=datosInv[fotoProdIdx]&&datosInv[fotoProdIdx][0]; if(!nombre)return;
+  const nombre=invProductos[fotoProdIdx]&&invProductos[fotoProdIdx][0]; if(!nombre)return;
   try{
     toast('Guardando foto...','success');
     const foto=await reducirFotoP2(f);
     await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarFoto',producto:nombre,foto:foto,usuario:usuarioActual?usuarioActual.nombre:''})});
     sessionStorage.removeItem('inv_cache'); await cargarInventario(); toast('Foto actualizada','success');
+    if(document.getElementById('modal-ficha').style.display==='flex')renderFicha(false);
   }catch(e){toast('No se pudo guardar la foto','error');}
 };
 window.cerrarExitoP2=()=>{document.getElementById('success-overlay').style.display='none';if(refrescoPendienteP2){refrescoPendienteP2=false;refrescarVistaP2();}};
