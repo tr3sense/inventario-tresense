@@ -18,7 +18,7 @@
 input,select,textarea,button{color:inherit;}
 input,select,textarea{color:var(--texto);}
 .mi{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:1.2em;line-height:1;display:inline-block;vertical-align:-0.22em;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20;user-select:none;}
-.usuario-avatar .mi,.producto-foto-placeholder .mi,.success-icon .mi{font-size:1em;vertical-align:middle;}
+.usuario-avatar .mi,.producto-foto-placeholder .mi{font-size:1em;vertical-align:middle;}
 .pin-key.delete .mi{font-size:1.1em;vertical-align:middle;}
 </style>
 <style>
@@ -52,7 +52,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; c
 .acceso-tabs { display:flex; gap:4px; background:var(--blanco); border-radius:14px; padding:4px; margin-bottom:24px; width:100%; max-width:320px; }
 .acceso-tab { flex:1; padding:11px; border-radius:10px; border:none; font-size:14px; font-weight:600; cursor:pointer; background:transparent; color:var(--texto-suave); transition:all 0.2s; }
 .acceso-tab.active { background:var(--verde); color:var(--blanco); }
-.pin-title { font-size:15px; color:var(--verde); font-weight:600; margin-bottom:20px; }
+
 .pin-dots { display:flex; gap:16px; margin-bottom:28px; }
 .pin-dot { width:15px; height:15px; border-radius:50%; border:2px solid var(--verde); background:transparent; transition:background 0.2s; }
 .pin-dot.filled { background:var(--verde); }
@@ -82,16 +82,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; c
 
 /* HEADER */
 .header { background:var(--verde); border-radius:20px; padding:20px; margin-bottom:14px; text-align:center; }
-.header-conta { background:var(--verde); border-radius:20px; padding:20px; margin-bottom:14px; text-align:center; }
-.header-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-.header-btn { background:none; border:none; cursor:pointer; color:rgba(255,255,255,0.75); font-size:14px; font-weight:600; display:inline-flex; align-items:center; gap:5px; padding:6px; border-radius:8px; }
-.header-btn:active { background:rgba(255,255,255,0.15); }
-.header-btn img { height:20px; filter:brightness(0) invert(1); opacity:0.8; }
-.header-btn-conta { color:var(--verde); }
-.header-btn-conta img { filter:none; opacity:1; }
-.logo-header { width:160px; max-width:72%; margin:0 auto; display:block; filter:brightness(0) invert(1); }
-.logo-header-conta { width:160px; max-width:72%; margin:0 auto; display:block; }
-.header-user { font-size:12px; color:var(--verde); font-weight:600; }
 
 /* CARD */
 .card { background:var(--blanco); border-radius:20px; padding:18px; margin-bottom:14px; border:1px solid var(--borde); }
@@ -133,11 +123,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; c
 .h-item { padding:10px 0; border-bottom:1px solid var(--crema); }
 .h-item:last-child { border-bottom:none; }
 .h-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:1px; }
-.h-produto { font-size:14px; font-weight:700; color:var(--texto); line-height:1.2; }
+
 .h-producto { font-size:15px; font-weight:700; color:var(--texto); }
 .h-cantidad { font-size:13px; color:var(--verde); font-weight:600; white-space:nowrap; }
 .h-cliente { font-size:12px; color:var(--texto-suave); margin-top:1px; }
-.h-hora { font-size:11px; color:var(--texto-mini); }
+
 .badge { display:inline-block; font-size:11px; font-weight:600; padding:3px 9px; border-radius:20px; margin-top:5px; }
 .badge-verde { background:var(--verde-light); color:var(--verde); }
 .badge-amarillo { background:var(--amarillo-light); color:#9a7d1a; }
@@ -188,7 +178,7 @@ textarea { resize:none; height:70px; font-size:14px; }
 
 /* SUCCESS */
 #success-overlay { position:fixed; inset:0; background:rgba(92,109,93,0.93); z-index:500; display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px; }
-.success-icon { font-size:72px; animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+
 .success-msg { color:var(--blanco); font-size:20px; font-weight:700; margin-top:16px; text-align:center; }
 .success-sub { color:#cdd8b0; font-size:14px; margin-top:8px; }
 .success-total { color:var(--amarillo); font-size:18px; font-weight:700; margin-top:6px; }
@@ -202,21 +192,11 @@ textarea { resize:none; height:70px; font-size:14px; }
 .modal-handle { width:40px; height:4px; background:var(--borde); border-radius:2px; margin:0 auto 18px; }
 .modal-title { font-size:17px; font-weight:700; color:var(--verde); margin-bottom:18px; }
 
-/* CONTABILIDAD */
-.insumo-card { background:var(--crema); border-radius:14px; padding:14px; margin-bottom:10px; }
-.insumo-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
 .insumo-nombre { font-size:14px; font-weight:700; color:var(--texto); }
-.insumo-detalle { font-size:12px; color:var(--texto-suave); margin-top:3px; }
+
 .badge-tipo { display:inline-block; font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px; }
 .badge-mp { background:var(--verde-light); color:var(--verde); }
 .badge-cif { background:var(--amarillo-light); color:#9a7d1a; }
-
-/* COSTEO CARDS */
-.ing-card { background:var(--crema); border-radius:14px; padding:12px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-.ing-info { flex:1; }
-.ing-nombre { font-size:13px; font-weight:700; color:var(--texto); }
-.ing-detalle { font-size:12px; color:var(--texto-suave); margin-top:2px; }
-.ing-total { font-size:14px; font-weight:700; color:var(--verde); white-space:nowrap; }
 
 /* RESUMEN COSTEO */
 .res-costeo { background:var(--verde-light); border-radius:14px; padding:14px; margin-top:12px; }
@@ -228,25 +208,12 @@ textarea { resize:none; height:70px; font-size:14px; }
 .prod-activo-nombre { font-size:15px; font-weight:700; color:var(--blanco); }
 .prod-activo-estado { font-size:11px; color:rgba(255,255,255,0.7); margin-top:2px; }
 
-/* METODO MOE */
-.metodo-selector { display:flex; gap:8px; margin-bottom:14px; }
-.metodo-btn { flex:1; padding:14px 8px; border-radius:14px; border:2px solid var(--borde); background:var(--crema); text-align:center; cursor:pointer; transition:all 0.2s; }
-.metodo-btn.active { border-color:var(--verde); background:var(--verde-light); }
-.metodo-btn-icon { font-size:22px; display:block; margin-bottom:4px; }
-.metodo-btn-label { font-size:12px; font-weight:700; color:var(--verde); }
-.metodo-btn-sub { font-size:11px; color:var(--texto-suave); margin-top:2px; }
-
 /* DESARROLLO CARDS */
 .des-card { background:var(--crema); border-radius:16px; padding:16px; margin-bottom:12px; }
 .des-card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
 .des-card-nombre { font-size:16px; font-weight:700; color:var(--texto); }
-.des-card-acciones { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 
-/* ACTIVOS */
-.activo-card { background:var(--crema); border-radius:14px; padding:14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-.activo-info { flex:1; }
 .activo-nombre { font-size:14px; font-weight:700; color:var(--texto); }
-.activo-detalle { font-size:12px; color:var(--texto-suave); margin-top:2px; }
 
 /* ULTIMO UPDATE */
 .ultimo-update { font-size:11px; color:var(--texto-mini); text-align:center; margin-top:8px; }
@@ -271,26 +238,16 @@ textarea { resize:none; height:70px; font-size:14px; }
 .sk-line.w70{width:70%} .sk-line.w40{width:40%;height:10px}
 @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
 
-.sep { height:1px; background:var(--crema); margin:8px 0; }
-/* Inventario header */
-.inv-header { padding:14px 20px 18px; }
-.inv-logo { width:150px; margin-bottom:10px; }
-.inv-usuario-label { text-align:center; color:rgba(255,255,255,0.75); font-size:13px; font-weight:600; letter-spacing:0.3px; }
-@media (min-width:600px) {
-  .inv-header { padding:24px 28px 26px; }
-  .inv-logo { width:190px; margin-top:4px; margin-bottom:18px; }
-  .inv-usuario-label { font-size:14px; letter-spacing:0.5px; }
-}
 @media (min-width:600px) {
   #app-inventario .header, #app-domicilios .header { padding:20px 28px 22px; }
-  #app-inventario .logo-header, #app-domicilios .logo-header { width:170px !important; margin-bottom:14px !important; }
+
 }
 .usuario-btn { width:100%; padding:14px 18px; background:var(--blanco); border:1.5px solid var(--borde); border-radius:14px; text-align:left; cursor:pointer; display:flex; align-items:center; gap:12px; transition:all 0.2s; }
 .usuario-btn:active { background:var(--verde-light); border-color:var(--verde); transform:scale(0.98); }
 .usuario-avatar { width:40px; height:40px; border-radius:50%; background:var(--verde-light); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
-.usuario-info { flex:1; }
+
 .usuario-nombre { font-size:15px; font-weight:600; color:var(--texto); }
-.usuario-rol { font-size:12px; color:var(--texto-suave); margin-top:2px; }
+
 .spinner-wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px; gap:12px; }
 .spinner { width:32px; height:32px; border:3px solid var(--verde-light); border-top-color:var(--verde); border-radius:50%; animation:spin 0.8s linear infinite; }
 @keyframes spin { to{transform:rotate(360deg)} }
@@ -311,11 +268,9 @@ textarea { resize:none; height:70px; font-size:14px; }
 body{font-family:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size-adjust:0.5;background:var(--fondo);}
 button,input,select,textarea{font-family:inherit;}
 /* Encabezados claros */
-.header,.header-conta{background:transparent!important;border:none;}
-.logo-header{filter:none!important;}
-.header-btn{color:var(--texto)!important;background:#fff;border:1px solid var(--borde);border-radius:999px;padding:8px 14px;}
-.header-btn img{filter:none!important;opacity:1;}
-#inv-usuario,.inv-usuario-label{color:var(--texto-suave)!important;}
+.header{background:transparent!important;border:none;}
+
+#inv-usuario{color:var(--texto-suave)!important;}
 /* Tarjetas */
 .card{border:none;border-radius:22px;box-shadow:0 1px 3px rgba(63,77,64,.05);}
 .card-title{font-size:18px;font-weight:800;color:var(--texto);text-transform:none;letter-spacing:-.2px;}
@@ -359,7 +314,7 @@ input[type=text],input[type=number],input[type=tel],input[type=date],input[type=
 .resumen-dia-box,.res-costeo{background:var(--azul-light);color:var(--texto);}
 .res-costeo-row.h,.rv-row.total{color:var(--texto);}
 .h-financiero,.info-box{color:var(--texto);}
-.insumo-card,.ing-card,.des-card,.activo-card{border-radius:18px;}
+.des-card{border-radius:18px;}
 .h-item,.skeleton-item{border-bottom-color:#f1ece8;}
 .prod-activo-banner{border-radius:18px;}
 /* Acceso */
@@ -605,10 +560,34 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .dinv-tipos .toggle-btn{display:flex;align-items:center;justify-content:center;gap:6px;}
 .dinv-tipos .toggle-btn b{font-weight:800;}
 .p2-tareas-btn{position:relative;}
+.comp-subir{width:100%;border:1.5px dashed #dbc0bd;background:#fff;color:#5c6d5d;border-radius:16px;padding:14px;font:700 14px Karla,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;}
+.comp-sel{display:flex;align-items:center;gap:12px;background:#f3ebe9;border-radius:16px;padding:10px 12px;}
+.comp-sel img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;}
+.comp-pdf{font-size:30px;color:#5c6d5d;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;flex:none;}
+.comp-sel-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--texto-suave);}
+.comp-sel-info b{font-size:14px;color:var(--texto);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.comp-sel-info a{color:#5c6d5d;font-weight:700;}
+.comp-chip{align-self:flex-start;width:auto;margin-top:6px;border:none;background:#f3ebe9;color:#5c6d5d;border-radius:999px;padding:4px 11px 4px 8px;font:700 12px Karla,sans-serif;display:inline-flex;align-items:center;gap:4px;cursor:pointer;}
+.comp-chip .mi{font-size:15px;}
+.comp-img{width:100%;border-radius:16px;display:block;margin-bottom:12px;}
+.comp-desc{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;}
+.comp-pdf-ver{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:18px 0 20px;color:var(--texto);}
+.comp-pdf-ver .mi{font-size:56px;color:#5c6d5d;}
+/* Márgenes laterales más angostos en celular: más espacio para el contenido */
+@media (max-width:480px){
+  body{padding-left:6px;padding-right:6px;}
+  .p2-pad{padding-left:12px;padding-right:12px;}
+  .p2-top{padding-left:14px;padding-right:14px;}
+  #app-inventario>.card,#app-contabilidad .card,#app-domicilios .card:not(.p2-card-seg){padding-left:12px;padding-right:12px;}
+  .p2-chips{padding-left:12px!important;padding-right:12px!important;}
+}
 /* Revisión visual: nada encima de nada, textos completos */
 .toast{bottom:calc(96px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.35;box-sizing:border-box;}
 .modal-card{padding-bottom:calc(24px + env(safe-area-inset-bottom));}
-.p2-seg .tab-btn{white-space:nowrap;min-width:0;}
+.p2-seg .tab-btn{white-space:nowrap;min-width:max-content;flex:1 1 auto;padding:0 8px;}
+.p2-seg{gap:2px;}
+@media (max-width:430px){ .p2-seg .tab-btn{font-size:13px;padding:0 7px;} }
+@media (max-width:370px){ .p2-seg .tab-btn{font-size:12.5px;padding:0 5px;} }
 .p2-chips{flex-wrap:wrap;overflow-x:visible;row-gap:8px;}
 .agenda-estado{white-space:nowrap;}
 .agenda-card-bot{gap:8px;}
@@ -620,7 +599,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
   .p2-iconbtn,.p2-avatar{width:40px;height:40px;}
   .p2-iconbtn .mi{font-size:20px;}
   .p2-logo{height:26px;}
-  .p2-seg .tab-btn{font-size:13px;padding:0 4px;}
   .agenda-grupo{grid-template-columns:40px minmax(0,1fr);gap:8px;}
   .agenda-estado{font-size:12px;padding:6px 8px;}
 }
@@ -645,7 +623,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .tiempo-nom{font-size:15px;font-weight:800;color:var(--texto);}
 .tiempo-det{font-size:12px;color:var(--texto-suave);margin-top:3px;line-height:1.4;}
 .tiempo-det .mi{font-size:14px;vertical-align:-2px;margin-right:2px;}
-#panel-produccion .p2-seg .tab-btn{white-space:nowrap;padding-left:4px;padding-right:4px;}
+
 .tiempo-ir{color:var(--texto-mini);}
 .paso-fila{border-bottom:1px solid #f3ebe9;padding:10px 0;}
 .paso-nom{width:100%;margin-bottom:6px;}
@@ -879,6 +857,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 
 <!-- SUCCESS -->
 <input type="file" id="input-foto-producto" accept="image/*" style="display:none;" onchange="subirFotoProducto(this)">
+<div class="modal-overlay" id="modal-comp" onclick="if(event.target===this)cerrarModal('modal-comp')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title" id="comp-titulo">Comprobante</div><button class="p2-close" onclick="cerrarModal('modal-comp')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <div id="comp-ver"></div>
+  </div>
+</div>
 <div class="modal-overlay" id="modal-tiempos" onclick="if(event.target===this)cerrarModal('modal-tiempos')">
   <div class="modal-card">
     <div class="modal-handle"></div>
@@ -1118,6 +1103,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       </div>
     </div>
     <input type="hidden" id="insumo-disponibilidad" value="existente">
+    <div class="form-group"><label class="form-label">Comprobante de pago o factura</label>
+      <div id="comp-box"></div>
+      <input type="file" id="input-comp" accept="image/*,application/pdf" style="display:none;" onchange="compElegido(this)">
+    </div>
     <div class="info-box">Costo unitario: <strong id="ins-unit-preview">$0</strong></div>
     <button class="btn btn-verde" onclick="guardarInsumo()">Guardar</button>
     <button class="btn btn-crema" onclick="cerrarModal('modal-insumo')">Cancelar</button>
@@ -1145,18 +1134,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 </div>
 
 <!-- MODAL PVU -->
-<div class="modal-overlay" id="modal-pvu">
-  <div class="modal-card">
-    <div class="modal-handle"></div>
-    <div class="modal-title" id="modal-pvu-title">Precio de venta</div>
-    <input type="hidden" id="pvu-producto">
-    <input type="hidden" id="pvu-costo">
-    <div class="form-group"><label class="form-label">Precio de Venta Unitario — PVU ($)</label><input type="number" id="pvu-valor" oninput="calcPVUMargen()" placeholder="Ej: 25000"></div>
-    <div class="info-box">Costo total: <strong id="pvu-costo-display">$0</strong><br>Margen: <strong id="pvu-margen-display">—</strong></div>
-    <button class="btn btn-verde" onclick="guardarPVU()">Guardar</button>
-    <button class="btn btn-crema" onclick="cerrarModal('modal-pvu')">Cancelar</button>
-  </div>
-</div>
 
 <!-- MODAL ACTIVO -->
 <div class="modal-overlay" id="modal-activo">
@@ -1773,6 +1750,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     },
     probar: function () { relay({ accion: "enviarPush", destino: "yo", titulo: "Tr3sense", cuerpo: "Las notificaciones funcionan en este celular." }); }
   };
+  // ---------- Comprobantes de compras (foto o PDF), uno por documento ----------
+  function compDoc(id) { return db.collection("hojas").doc("comprobantes").collection("filas").doc(String(id)); }
+  window.tr3Comp = {
+    guardar: async function (id, c) {
+      const u = await authReady;
+      await compDoc(id).set({ data: c.data, tipo: c.tipo, nombre: c.nombre || "", ts: new Date().toISOString(), por: String(u.email || "") });
+    },
+    leer: async function (id) { const d = await compDoc(id).get(); return d.exists ? d.data() : null; },
+    borrar: async function (id) { try { await compDoc(id).delete(); } catch (e) {} }
+  };
+
   // Al entrar, se renueva el registro de este celular con la cuenta que entró
   firebase.auth().onAuthStateChanged(function (u) {
     if (u && !u.isAnonymous && window.tr3Push.estado() === "activo") setTimeout(function () { pushGuardarToken().catch(function () {}); }, 2500);
@@ -2212,7 +2200,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     if (params.accion === "agregarInsumo") {
       var hI = ss.getSheetByName("Insumos");
       var unit = params.q > 0 ? params.valorTotal / params.q : 0;
-      hI.appendRow([params.nombre, params.q, params.valorTotal, params.unidad, params.tipo, unit, params.disponibilidad || "existente", params.proveedor || ""]);
+      hI.appendRow([params.nombre, params.q, params.valorTotal, params.unidad, params.tipo, unit, params.disponibilidad || "existente", params.proveedor || "", params.comprobante || ""]);
       registrarActividad(params.usuario, "Compra agregada", params.nombre, params.tipo);
       return jsonResponse({ ok: true });
     }
@@ -2228,6 +2216,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       hIe.getRange(f, 6).setValue(unitE);
       hIe.getRange(f, 7).setValue(params.disponibilidad || "existente");
       hIe.getRange(f, 8).setValue(params.proveedor || "");
+      if (params.comprobante !== undefined) hIe.getRange(f, 9).setValue(params.comprobante || "");
       registrarActividad(params.usuario, "Compra editada", params.nombre, params.tipo);
       return jsonResponse({ ok: true });
     }
@@ -2611,14 +2600,6 @@ window.mostrarAcceso=tipo=>{
 };
 
 // Mostrar/ocultar pestaña contabilidad según usuario
-function actualizarAccesoContabilidad(){
-  const tabConta=document.getElementById('tab-cnt-btn');
-  if(usuarioActual&&usuarioActual.rol!=='admin'){
-    tabConta.style.display='none';
-  } else {
-    tabConta.style.display='block';
-  }
-}
 
 // PIN
 window.pinPress=n=>{
@@ -3018,6 +2999,7 @@ function renderInsumos(d){
         <div class="cont-det">${d[i][1]} ${d[i][3]} · Total ${fmt(d[i][2]||0)} · ${fmt(d[i][5]||0)}/${d[i][3]}</div>
         ${d[i][7]?`<div class="cont-det">Proveedor: ${d[i][7]}</div>`:''}
         <div class="cont-disp${inexistente?' no':''}"><span class="mi">${inexistente?'block':'check_circle'}</span> ${inexistente?'Inexistente':'Existente'}</div>
+        ${d[i][8]?`<button class="comp-chip" onclick="verComprobante('${String(d[i][8]).replace(/[^\w-]/g,'')}','${escT(String(d[i][0])).replace(/'/g,'')}')"><span class="mi">receipt_long</span> Ver comprobante</button>`:''}
       </div>
       <button class="p2-roundbtn" onclick="abrirModalInsumo(${i})" aria-label="Editar"><span class="mi">edit</span></button>
     </div>`;
@@ -3049,12 +3031,14 @@ window.abrirModalInsumo=fila=>{
     document.getElementById('ins-unit-preview').textContent=fmt(d[5]||0);
     document.getElementById('modal-insumo-title').textContent='Editar compra';
     setInsumoDisp(d[6]||'existente');
+    compReset(d[8]||'');
   }else{
     document.getElementById('insumo-fila').value='';
     ['insumo-nombre','insumo-q','insumo-valor','insumo-proveedor'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('ins-unit-preview').textContent='$0';
     document.getElementById('modal-insumo-title').textContent='Agregar compra';
     setInsumoDisp('existente');
+    compReset('');
   }
   abrirModal('modal-insumo');
 };
@@ -3077,9 +3061,91 @@ window.guardarInsumo=async()=>{
   if(fila)p.fila=parseInt(fila)+1;
   const btn=document.querySelector('#modal-insumo .btn-verde');
   btnLoading(btn,'Guardando...');
-  try{await fetch(API,{method:'POST',body:JSON.stringify(p)});cerrarModal('modal-insumo');clearCacheC('insumos');cargarInsumos(true);toast('Guardado','success');}
-  catch(e){toast('Error','error');}
+  try{
+    const viejo=compActual;
+    if(compNuevo){
+      if(!window.tr3Comp)throw new Error('sin-comp');
+      const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      await tr3Comp.guardar(id,compNuevo); p.comprobante=id;
+    }else if(compQuitar){p.comprobante='';}
+    else if(!fila){p.comprobante='';}
+    await fetch(API,{method:'POST',body:JSON.stringify(p)});
+    if(viejo&&(compNuevo||compQuitar)&&window.tr3Comp)tr3Comp.borrar(viejo);
+    cerrarModal('modal-insumo');clearCacheC('insumos');cargarInsumos(true);toast('Guardado','success');
+  }
+  catch(e){toast(String(e&&e.message)==='sin-comp'?'No se pudo subir el comprobante':'Error al guardar','error');}
   btnReset(btn);
+};
+
+// ===== COMPROBANTE DE COMPRA (foto o PDF) =====
+let compNuevo=null, compActual='', compQuitar=false;
+function compReset(id){compNuevo=null;compActual=id||'';compQuitar=false;pintarComp();}
+function pintarComp(){
+  const box=document.getElementById('comp-box');
+  if(compNuevo){
+    box.innerHTML=`<div class="comp-sel">${compNuevo.tipo==='pdf'?'<span class="mi comp-pdf">picture_as_pdf</span>':`<img src="${compNuevo.data}" alt="">`}
+      <div class="comp-sel-info"><b>${escT(compNuevo.nombre||'Comprobante')}</b><span>Listo para guardar</span></div>
+      <button type="button" class="tarea-del" onclick="compQuitarSel()" aria-label="Quitar"><span class="mi">close</span></button></div>`;
+  }else if(compActual&&!compQuitar){
+    box.innerHTML=`<div class="comp-sel"><span class="mi comp-pdf">receipt_long</span>
+      <div class="comp-sel-info"><b>Comprobante adjunto</b><span><a href="#" onclick="verComprobante('${compActual}','');return false;">Ver</a> · <a href="#" onclick="compElegir();return false;">Cambiar</a></span></div>
+      <button type="button" class="tarea-del" onclick="compQuitar=true;pintarComp()" aria-label="Quitar comprobante"><span class="mi">delete</span></button></div>`;
+  }else{
+    box.innerHTML=`<button type="button" class="comp-subir" onclick="compElegir()"><span class="mi">attach_file</span> Subir foto o PDF</button>`;
+  }
+}
+window.compElegir=()=>{const i=document.getElementById('input-comp');i.value='';i.click();};
+window.compQuitarSel=()=>{compNuevo=null;pintarComp();};
+async function reducirComprobante(file){
+  const dataUrl=await new Promise((ok,mal)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=mal;r.readAsDataURL(file);});
+  const img=await new Promise((ok,mal)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=mal;im.src=dataUrl;});
+  let lado=1600, cal=0.72, out='';
+  for(let k=0;k<6;k++){
+    const esc=Math.min(1,lado/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*esc);c.height=Math.round(img.height*esc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    out=c.toDataURL('image/jpeg',cal);
+    if(out.length<=600000)break;
+    lado=Math.round(lado*0.8);cal=Math.max(0.5,cal-0.05);
+  }
+  return out;
+}
+window.compElegido=async inp=>{
+  const f=inp.files&&inp.files[0]; if(!f)return;
+  try{
+    if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+      const d=await new Promise((ok,mal)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=mal;r.readAsDataURL(f);});
+      if(d.length>900000){toast('El PDF pesa mucho (máximo unos 650 KB). Sube una foto o captura de la factura.','error');return;}
+      compNuevo={data:d,tipo:'pdf',nombre:f.name};
+    }else{
+      compNuevo={data:await reducirComprobante(f),tipo:'image',nombre:f.name||'Foto'};
+    }
+    compQuitar=false; pintarComp();
+  }catch(e){toast('No se pudo leer el archivo','error');}
+};
+window.verComprobante=async(id,nombre)=>{
+  document.getElementById('comp-titulo').textContent=nombre?'Comprobante · '+nombre:'Comprobante';
+  const box=document.getElementById('comp-ver');
+  box.innerHTML=spinnerHtml('Cargando comprobante...');
+  abrirModal('modal-comp');
+  try{
+    const c=window.tr3Comp?await tr3Comp.leer(id):null;
+    if(!c){box.innerHTML='<div class="p2-vacio">No se encontró el comprobante.</div>';return;}
+    const nom=(c.nombre||'comprobante').replace(/[^\w.\- ]/g,'');
+    if(c.tipo==='pdf'){
+      box.innerHTML=`<div class="comp-pdf-ver"><span class="mi">picture_as_pdf</span><b>${escT(c.nombre||'Factura en PDF')}</b></div>
+        <button class="btn btn-verde" onclick="abrirCompPdf()"><span class="mi">open_in_new</span> Abrir PDF</button>`;
+      window._compPdf=c.data;
+    }else{
+      box.innerHTML=`<img class="comp-img" src="${c.data}" alt="Comprobante">
+        <a class="btn btn-crema comp-desc" href="${c.data}" download="${nom.replace(/\.[a-z0-9]+$/i,'')||'comprobante'}.jpg"><span class="mi">download</span> Descargar</a>`;
+    }
+  }catch(e){box.innerHTML='<div class="p2-vacio">No se pudo cargar el comprobante.</div>';}
+};
+window.abrirCompPdf=()=>{
+  try{const b64=window._compPdf.split(',')[1];const bin=atob(b64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    window.open(URL.createObjectURL(new Blob([arr],{type:'application/pdf'})),'_blank');}
+  catch(e){toast('No se pudo abrir el PDF','error');}
 };
 
 // COSTEO
@@ -3682,22 +3748,6 @@ window.regresarAProducir=async function(i,btnEl){
   }catch(e){toast('Error','error');if(btnEl)btnReset(btnEl);}
 };
 
-window.marcarListoEnviarProd=async function(i){
-  if(!d){toast('Error','error');return;}
-  try{
-    await fetch(API,{method:'POST',body:JSON.stringify({
-      accion:'actualizarEstadoDomicilio',
-      estado:'Listo para enviar',
-      producto:d[1], cliente:d[3], telefono:d[4]||'',
-      direccion:d[6]||'', zona:d[7]||'',
-      fotoBase64:'', registradoPor:usuarioActual?usuarioActual.nombre:''
-    })});
-    clearCacheC('produccion'); clearCacheC('domicilios_inv'); clearCacheC('domicilios');
-    await cargarProduccion(true);
-    toast('Listo para enviar a Julian','success');
-  }catch(e){toast('Error','error');}
-};
-
 // DOMICILIOS EN INVENTARIO
 let dinvTab='pendientes', dinvFiltro='hoy', dinvDatos=[];
 
@@ -3825,16 +3875,6 @@ function renderDinvHistorial(){
   document.getElementById('dinv-resumen').innerHTML=totalEntregas>0?`<div class="resumen-dia-box" style="margin-top:8px;"><span class="mi">${dinvTipo==='domicilio'?'local_shipping':'storefront'}</span> ${totalEntregas} ${dinvTipo==='domicilio'?'domicilios':'recogidas'} ${labels[dinvFiltro]}${dinvTipo==='domicilio'?` · <strong>$${Math.round(totalDom).toLocaleString('es-CO')}</strong>`:''}</div>`:'';
 }
 
-window.abrirNotaDomicilioIdx=function(idx){
-  idx=parseInt(idx);
-  var d=dinvDatos[idx]||datosInv[idx];
-  if(!d){alert('Error: índice '+idx+' no encontrado en '+dinvDatos.length+' registros');return;}
-  document.getElementById('nota-dom-producto').value=d[0]||'';
-  document.getElementById('nota-dom-cliente').value=d[5]||'';
-  document.getElementById('nota-dom-title').textContent='Nota — '+(d[3]||'Cliente');
-  document.getElementById('nota-dom-texto').value=d[18]||'';
-  document.getElementById('modal-nota-dom').style.display='flex';
-};
 window.guardarNotaDomicilio=async()=>{
   const producto=document.getElementById('nota-dom-producto').value;
   const cliente=document.getElementById('nota-dom-cliente').value;
@@ -3859,24 +3899,6 @@ window.guardarNotaDomicilio=async()=>{
 window.togglePanelDom=function(i){
   var p=document.getElementById('panel-dom-'+i);
   if(p) p.style.display=p.style.display==='none'?'block':'none';
-};
-
-window.marcarEntregadoRecogida=async(idx,producto,cliente,btnEl)=>{
-  if(!confirm(`¿Marcar como entregado el pedido de ${cliente}?`))return;
-  if(btnEl)btnLoading(btnEl,'Marcando...');
-  try{
-    await fetch(API,{method:'POST',body:JSON.stringify({
-      accion:'actualizarEstadoDomicilio',
-      estado:'Entregado',
-      producto, cliente, telefono:'', direccion:'', zona:'',
-      fotoBase64:'', registradoPor:usuarioActual?usuarioActual.nombre:''
-    })});
-    sessionStorage.removeItem('inv_cache');
-    clearCacheC('domicilios');
-    await cargarInventario();
-    renderDinvPendientes();
-    toast('Pedido marcado como entregado','success');
-  }catch(e){toast('Error','error');if(btnEl)btnReset(btnEl);}
 };
 
 window.soloNota=async function(i,btnEl){
@@ -3917,23 +3939,6 @@ window.guardarNotaEntregado=async function(i,btnEl){
     clearCacheC('domicilios_inv'); clearCacheC('domicilios'); clearCacheC('produccion');
     await cargarDomiciliosInv(true);
     toast('Nota guardada y entregado','success');
-  }catch(e){toast('Error','error');if(btnEl)btnReset(btnEl);}
-};
-
-window.marcarListoEnviarLegacy=async(idx,producto,cliente,btnEl)=>{
-  if(btnEl)btnLoading(btnEl,'Marcando...');
-  try{
-    await fetch(API,{method:'POST',body:JSON.stringify({
-      accion:'actualizarEstadoDomicilio',
-      estado:'Listo para enviar',
-      producto, cliente, telefono:'', direccion:'', zona:'',
-      fotoBase64:'', registradoPor:usuarioActual?usuarioActual.nombre:''
-    })});
-    sessionStorage.removeItem('inv_cache');
-    clearCacheC('domicilios');
-    await cargarInventario();
-    renderDinvPendientes();
-    toast('Marcado como listo para enviar','success');
   }catch(e){toast('Error','error');if(btnEl)btnReset(btnEl);}
 };
 
@@ -4685,30 +4690,6 @@ window.guardarPUVContadora=async()=>{
   btnReset(btn);
 };
 
-window.calcPVUMargen=()=>{
-  const pvu=parseFloat(document.getElementById('pvu-valor').value)||0;
-  const costo=parseFloat(document.getElementById('pvu-costo').value)||0;
-  document.getElementById('pvu-margen-display').textContent=pvu>0?Math.round(((pvu-costo)/pvu)*100)+'%':'—';
-};
-window.abrirModalPVU=(producto,pvu,costo)=>{
-  document.getElementById('pvu-producto').value=producto;
-  document.getElementById('pvu-costo').value=costo||0;
-  document.getElementById('pvu-valor').value=pvu||'';
-  document.getElementById('pvu-costo-display').textContent=fmt(costo||0);
-  document.getElementById('pvu-margen-display').textContent=pvu>0?Math.round(((pvu-(costo||0))/pvu)*100)+'%':'—';
-  document.getElementById('modal-pvu-title').textContent='PVU — '+producto;
-  abrirModal('modal-pvu');
-};
-window.guardarPVU=async()=>{
-  const producto=document.getElementById('pvu-producto').value;
-  const pvu=parseFloat(document.getElementById('pvu-valor').value);
-  if(!pvu){toast('Escribe el PVU','error');return;}
-  const btn=document.querySelector('#modal-pvu .btn-verde');
-  btnLoading(btn,'Guardando...');
-  try{await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarPVU',usuario:usuarioActual?usuarioActual.nombre:'',producto,pvu})});cerrarModal('modal-pvu');cargarDesarrollo();toast('PVU guardado','success');}
-  catch(e){toast('Error','error');}
-  btnReset(btn);
-};
 </script>
 
 <script>
