@@ -560,6 +560,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .dinv-tipos .toggle-btn{display:flex;align-items:center;justify-content:center;gap:6px;}
 .dinv-tipos .toggle-btn b{font-weight:800;}
 .p2-tareas-btn{position:relative;}
+.nav-ico-wrap{position:relative;display:inline-flex;}
+.nav-badge{position:absolute;top:-5px;right:-10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#dbc0bd;color:#5c6d5d;font:800 11px/18px Karla,sans-serif;font-style:normal;text-align:center;display:none;box-sizing:border-box;}
+.dom-aviso{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;background:#5c6d5d;color:#fff;border-radius:18px;padding:12px 14px;margin:0 0 14px;}
+.dom-aviso-ico{font-size:24px;color:#fff;}
+.dom-aviso-txt{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.35;opacity:.95;}
+.dom-aviso-txt b{font-size:14px;opacity:1;}
+.dom-aviso-ok{border:none;border-radius:999px;background:#fff;color:#5c6d5d;font:700 12px Karla,sans-serif;padding:7px 14px;cursor:pointer;flex:none;margin-left:auto;}
+.ent-nota{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;font-size:13px;}
+.ent-nota .mi{font-size:17px;}
 .comp-subir{width:100%;border:1.5px dashed #dbc0bd;background:#fff;color:#5c6d5d;border-radius:16px;padding:14px;font:700 14px Karla,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;}
 .comp-sel{display:flex;align-items:center;gap:12px;background:#f3ebe9;border-radius:16px;padding:10px 12px;}
 .comp-sel img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;}
@@ -1182,7 +1191,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       <button class="tab-btn active" id="tab-stock" onclick="mostrarTab('stock')"><span class="mi">inventory_2</span>Stock</button>
       <button class="p2-nav-mas" onclick="abrirNuevaVenta()" aria-label="Nueva venta"><span class="mi">add</span></button>
       <button class="tab-btn" id="tab-produccion" onclick="mostrarTab('produccion')"><span class="mi">construction</span>Producción</button>
-      <button class="tab-btn" id="tab-domicilios-inv" onclick="mostrarTab('domicilios-inv')"><span class="mi">local_shipping</span>Domicilios</button>
+      <button class="tab-btn" id="tab-domicilios-inv" onclick="mostrarTab('domicilios-inv')"><span class="nav-ico-wrap"><span class="mi">local_shipping</span><i class="nav-badge" id="dom-badge"></i></span>Domicilios</button>
     </nav>
     <div id="panel-stock">
       <div class="p2-head"><h1 class="p2-h1">Stock</h1><span class="p2-spot"><svg viewBox="0 0 32 32" width="48" height="48" aria-hidden="true"><g fill="none"><path fill="#dbc0bd" d="M19.629 30h-7.913c-.78 0-1.412-.631-1.412-1.412V15.47c0-.78.632-1.412 1.412-1.412h7.913c.78 0 1.412.632 1.412 1.412v13.118c0 .78-.632 1.412-1.412 1.412"/><path fill="#5c6d5d" d="M16.479 9.732h-1.613v2.372h1.613z"/><path fill="#f3ebe9" d="M20.54 11.45h-9.735c-.997 0-1.805.808-1.805 1.804v4.643c0 .79.634 1.433 1.42 1.448c.812.015 1.476-.674 1.476-1.486v-2.345c0-.252.204-.455.456-.455h2.94c.192 0 .348.155.348.348v.764c0 .812.665 1.501 1.476 1.486a1.447 1.447 0 0 0 1.42-1.448v-.695a.456.456 0 1 1 .912 0v4.638c0 .812.664 1.502 1.476 1.486a1.447 1.447 0 0 0 1.42-1.448v-6.935c0-.997-.807-1.806-1.803-1.806"/><path fill="#dbc0bd" d="m18.258 5.571l-1.85-3.15a.854.854 0 0 0-1.472 0l-1.855 3.16q-.036.058-.07.12L13 5.716a3.04 3.04 0 0 0-.373 1.585a3.066 3.066 0 0 0 3.004 2.927a3.047 3.047 0 0 0 2.627-4.658"/><path fill="#f9f6f3" d="M15.673 9.036a1.663 1.663 0 1 0 0-3.326a1.663 1.663 0 0 0 0 3.326"/></g></svg></span></div>
@@ -1201,6 +1210,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
         <button class="tab-btn" id="vtab-entregas" onclick="setVentasTab('entregas')">Entregas</button>
       </div>
       <div id="vpanel-entregas" style="display:none;">
+        <p class="p2-sub ent-nota"><span class="mi">storefront</span> Pedidos para recoger. Los domicilios se gestionan en Domicilios.</p>
         <div class="toggle-group dinv-tipos">
           <div class="toggle-btn active" id="ent-tab-pend" onclick="setEntregasTab('pend')"><span class="mi">schedule</span> Por entregar<b id="ent-n-pend"></b></div>
           <div class="toggle-btn" id="ent-tab-ok" onclick="setEntregasTab('ok')"><span class="mi">task_alt</span> Entregados<b id="ent-n-ok"></b></div>
@@ -1264,10 +1274,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
         <button class="tab-btn active" id="dinv-tab-pendientes" onclick="setDinvTab('pendientes')">Pendientes</button>
         <button class="tab-btn" id="dinv-tab-historial" onclick="setDinvTab('historial')">Historial</button>
       </div>
-      <div class="toggle-group dinv-tipos">
-        <div class="toggle-btn active" id="dinv-tipo-domicilio" onclick="setDinvTipo('domicilio')"><span class="mi">local_shipping</span> Domicilios<b id="dinv-n-domicilio"></b></div>
-        <div class="toggle-btn" id="dinv-tipo-recogida" onclick="setDinvTipo('recogida')"><span class="mi">storefront</span> Recogidas<b id="dinv-n-recogida"></b></div>
-      </div>
+      <div id="dom-aviso-entregados"></div>
       <div id="dinv-panel-pendientes">
         <div class="scroll-box" id="dinv-lista-pendientes"><div class="spinner-wrap"><div class="spinner"></div><div class="spinner-text">Cargando...</div></div></div>
       </div>
@@ -2627,7 +2634,7 @@ async function checkPin(){
     document.getElementById('inv-avatar').textContent=inicialesP2(usuario.nombre);
     // Volver al selector para próxima vez
     setTimeout(()=>{volverUsuarios();},500);
-    cargarInventario(); mostrarTab('ventas'); resetInact(); cargarTareas();
+    cargarInventario(); mostrarTab('ventas'); resetInact(); cargarTareas(); revisarEntregadosDom();
   } else {
     intentos++;
     for(let i=0;i<4;i++)document.getElementById('dot-'+i).classList.add('error');
@@ -3783,12 +3790,8 @@ window.cargarDomiciliosInv=async(force)=>{
 };
 
 let dinvTipo='domicilio';
-window.setDinvTipo=t=>{
-  dinvTipo=t;
-  ['domicilio','recogida'].forEach(k=>document.getElementById('dinv-tipo-'+k).classList.toggle('active',k===t));
-  if(document.getElementById('dinv-panel-historial').style.display!=='none')renderDinvHistorial();else renderDinvPendientes();
-};
-function dinvContadores(n){['domicilio','recogida'].forEach(k=>{document.getElementById('dinv-n-'+k).textContent=n[k]?' '+n[k]:'';});}
+
+function dinvContadores(n){}
 function renderDinvPendientes(){
   const estados=['Pendiente','Listo para enviar','En camino'];
   let html='', count=0; const nTipo={domicilio:0,recogida:0};
@@ -4810,6 +4813,34 @@ window.guardarNotaP=async()=>{
   catch(e){btnReset(btn);toast('No se pudo guardar','error');}
 };
 window.borrarNotaP=async id=>{if(!confirm('¿Eliminar esta nota?'))return;try{await fetch(API,{method:'POST',body:JSON.stringify({accion:'eliminarNotaP',id,clave:miClaveTarea()})});if(notaPEdit===id)cancelarEdicionNotaP();await cargarMisNotas();}catch(e){toast('No se pudo eliminar','error');}};
+// ===== DOMICILIOS: AVISO DE ENTREGADOS POR JULIAN =====
+let domNuevos=[];
+function claveVistoDom(){return 'tr3_dom_visto_'+(miClaveTarea()||'x');}
+function fechaEntregado(v){if(!v)return 0;const d=v instanceof Date?v:new Date(v);return isNaN(d)?0:d.getTime();}
+window.revisarEntregadosDom=async()=>{
+  if(!usuarioActual||!miClaveTarea())return;
+  let d=[];try{const r=await fetch(API+'?accion=ventas');d=await r.json();}catch(e){return;}
+  if(!Array.isArray(d))return;
+  let visto=0;try{visto=Number(localStorage.getItem(claveVistoDom()))||0;}catch(e){}
+  if(!visto){visto=Date.now();try{localStorage.setItem(claveVistoDom(),String(visto));}catch(e){}}
+  domNuevos=[];
+  for(let i=1;i<d.length;i++){const r=d[i];if(!r||!r[1]||r[5]!=='domicilio'||r[11]!=='Entregado')continue;const t=fechaEntregado(r[12]);if(t>visto)domNuevos.push({r,t});}
+  domNuevos.sort((a,b)=>b.t-a.t);
+  pintarAvisoDom();
+};
+function pintarAvisoDom(){
+  const n=domNuevos.length, b=document.getElementById('dom-badge');
+  if(b){b.textContent=n||'';b.style.display=n?'block':'none';}
+  const box=document.getElementById('dom-aviso-entregados'); if(!box)return;
+  box.innerHTML=n?`<div class="dom-aviso">
+    <span class="mi dom-aviso-ico">task_alt</span>
+    <div class="dom-aviso-txt"><b>${n===1?'Julian entregó 1 domicilio':'Julian entregó '+n+' domicilios'}</b>
+      ${domNuevos.slice(0,4).map(x=>`<span>${escT(x.r[3]||'Cliente')} · ${escT(x.r[1])} · ${new Date(x.t).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</span>`).join('')}${n>4?`<span>y ${n-4} más</span>`:''}</div>
+    <button class="dom-aviso-ok" onclick="marcarVistoDom()">Entendido</button></div>`:'';
+}
+window.marcarVistoDom=()=>{try{localStorage.setItem(claveVistoDom(),String(Date.now()));}catch(e){}domNuevos=[];pintarAvisoDom();};
+window.addEventListener('tr3db-cambio',e=>{if(e.detail==='Ventas')revisarEntregadosDom();});
+
 // ===== VENTAS: ENTREGAS =====
 let entregasTab='pend', entregasDatos=[];
 window.setEntregasTab=t=>{entregasTab=t;['pend','ok'].forEach(k=>document.getElementById('ent-tab-'+k).classList.toggle('active',k===t));renderEntregas();};
@@ -4823,7 +4854,7 @@ function fechaEnt(v){if(!v)return null;const s=v instanceof Date?v.toISOString()
 function renderEntregas(){
   const hoy=new Date();hoy.setHours(12,0,0,0);
   const pend=[],ok=[];
-  for(let i=1;i<entregasDatos.length;i++){const r=entregasDatos[i];if(!r||!r[1])continue;(r[11]==='Entregado'?ok:pend).push({i,r,fe:fechaEnt(r[8])});}
+  for(let i=1;i<entregasDatos.length;i++){const r=entregasDatos[i];if(!r||!r[1]||r[5]==='domicilio')continue;(r[11]==='Entregado'?ok:pend).push({i,r,fe:fechaEnt(r[8])});}
   document.getElementById('ent-n-pend').textContent=pend.length?' '+pend.length:'';
   document.getElementById('ent-n-ok').textContent=ok.length?' '+ok.length:'';
   const estTxt=e=>e==='Producido'?'<span class="mi">check_circle</span> Listo':e==='Listo para enviar'?'<span class="mi">inventory_2</span> Listo para enviar':e==='En camino'?'<span class="mi">local_shipping</span> En camino':'<span class="mi">construction</span> Por producir';
@@ -4842,10 +4873,10 @@ function renderEntregas(){
     pend.sort((a,b)=>(a.fe?a.fe.getTime():9e15)-(b.fe?b.fe.getTime():9e15));
     const grupos=[['Atrasados','history',pend.filter(x=>x.fe&&x.fe<hoy)],['Hoy','today',pend.filter(x=>x.fe&&x.fe.toDateString()===hoy.toDateString())],['Próximos','event_upcoming',pend.filter(x=>x.fe&&x.fe>hoy&&x.fe.toDateString()!==hoy.toDateString())],['Sin fecha','event_busy',pend.filter(x=>!x.fe)]];
     grupos.forEach(([t,ic,arr])=>{if(arr.length)html+=`<div class="agenda-sec"><span class="mi">${ic}</span>${t}<b>${arr.length}</b></div><div class="agenda-items">${arr.map(x=>card(x,true)).join('')}</div>`;});
-    html=html||'<div class="p2-vacio">Todo está entregado.</div>';
+    html=html||'<div class="p2-vacio">No hay recogidas pendientes.</div>';
   }else{
     ok.sort((a,b)=>{const fa=a.r[12]?new Date(a.r[12]):a.fe,fb=b.r[12]?new Date(b.r[12]):b.fe;return (fb?fb.getTime():0)-(fa?fa.getTime():0);});
-    html=ok.length?`<div class="agenda-items">${ok.slice(0,50).map(x=>card(x,false)).join('')}</div>`+(ok.length>50?'<p class="p2-sub" style="text-align:center;">Se muestran los 50 más recientes.</p>':''):'<div class="p2-vacio">Aún no hay entregas.</div>';
+    html=ok.length?`<div class="agenda-items">${ok.slice(0,50).map(x=>card(x,false)).join('')}</div>`+(ok.length>50?'<p class="p2-sub" style="text-align:center;">Se muestran los 50 más recientes.</p>':''):'<div class="p2-vacio">Aún no hay recogidas entregadas.</div>';
   }
   document.getElementById('lista-entregas').innerHTML=html;
 }
