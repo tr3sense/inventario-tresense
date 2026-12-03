@@ -605,6 +605,72 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .dinv-tipos .toggle-btn{display:flex;align-items:center;justify-content:center;gap:6px;}
 .dinv-tipos .toggle-btn b{font-weight:800;}
 .p2-tareas-btn{position:relative;}
+/* Revisión visual: nada encima de nada, textos completos */
+.toast{bottom:calc(96px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.35;box-sizing:border-box;}
+.modal-card{padding-bottom:calc(24px + env(safe-area-inset-bottom));}
+.p2-seg .tab-btn{white-space:nowrap;min-width:0;}
+.p2-chips{flex-wrap:wrap;overflow-x:visible;row-gap:8px;}
+.agenda-estado{white-space:nowrap;}
+.agenda-card-bot{gap:8px;}
+#dinv-lista-pendientes .h-top,#dinv-lista-historial .h-top{flex-wrap:wrap;gap:6px;}
+#dinv-lista-pendientes .h-producto,#dinv-lista-historial .h-producto{flex:1 1 150px;}
+@media (max-width:380px){
+  .p2-top{padding-left:16px;padding-right:16px;}
+  .p2-top-acciones{gap:6px;}
+  .p2-iconbtn,.p2-avatar{width:40px;height:40px;}
+  .p2-iconbtn .mi{font-size:20px;}
+  .p2-logo{height:26px;}
+  .p2-seg .tab-btn{font-size:13px;padding:0 4px;}
+  .agenda-grupo{grid-template-columns:40px minmax(0,1fr);gap:8px;}
+  .agenda-estado{font-size:12px;padding:6px 8px;}
+}
+.prod-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:#f3ebe9;border-radius:18px;padding:12px 14px;margin:0 0 14px;}
+.prod-intro div{display:flex;flex-direction:column;gap:2px;}
+.prod-intro b{font-size:14px;color:var(--texto);}
+.prod-intro div>span{font-size:12px;color:var(--texto-suave);line-height:1.35;}
+.prod-intro .icon-btn{flex:none;}
+.prod-total{background:var(--rosado);border-radius:22px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--verde);}
+.prod-total:empty{display:none;}
+.prod-total span{font-size:12px;font-weight:700;display:block;}
+.prod-total b{font-size:22px;font-weight:800;}
+.prod-total .mi{font-size:26px!important;}
+.activo-foto{width:88px;height:88px;border-radius:18px;border:none;background:#f3ebe9;color:#5c6d5d;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;cursor:pointer;}
+.activo-foto img{width:100%;height:100%;object-fit:cover;}
+.activo-foto .mi{font-size:28px;}
+.activo-mini{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none;margin-right:10px;}
+.tiempo-card{width:100%;display:flex;align-items:center;gap:12px;border:1.5px solid var(--borde);background:#fff;border-radius:20px;padding:10px 12px;margin-bottom:10px;text-align:left;cursor:pointer;font:inherit;}
+.tiempo-foto{width:46px;height:46px;border-radius:14px;background:#f3ebe9;color:#5c6d5d;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;}
+.tiempo-foto img{width:100%;height:100%;object-fit:cover;}
+.tiempo-info{flex:1;min-width:0;}
+.tiempo-nom{font-size:15px;font-weight:800;color:var(--texto);}
+.tiempo-det{font-size:12px;color:var(--texto-suave);margin-top:3px;line-height:1.4;}
+.tiempo-det .mi{font-size:14px;vertical-align:-2px;margin-right:2px;}
+#panel-produccion .p2-seg .tab-btn{white-space:nowrap;padding-left:4px;padding-right:4px;}
+.tiempo-ir{color:var(--texto-mini);}
+.paso-fila{border-bottom:1px solid #f3ebe9;padding:10px 0;}
+.paso-nom{width:100%;margin-bottom:6px;}
+.paso-fila2{display:flex;align-items:center;gap:6px;}
+.paso-fila2 input{width:76px;flex:none;}
+.paso-fila2 select{width:auto;flex:none;}
+.paso-cat{display:flex;background:#f3ebe9;border-radius:999px;padding:3px;margin-left:auto;}
+.paso-cat button{border:none;background:none;border-radius:999px;padding:6px 10px;font:700 12px Karla,sans-serif;color:#5c6d5d;cursor:pointer;}
+.paso-cat button.on{background:#5c6d5d;color:#fff;}
+.tiempos-total{background:#f3ebe9;border-radius:16px;padding:10px 14px;margin:14px 0 6px;display:flex;flex-direction:column;gap:6px;}
+.tiempos-total div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--texto-suave);}
+.tiempos-total b{color:#5c6d5d;text-align:right;}
+.tarifa-fila{border-bottom:1px solid #f3ebe9;padding:10px 0;}
+.tarifa-fila>input{width:100%;margin-bottom:6px;}
+.tarifa-fila2{display:flex;gap:6px;align-items:center;}
+.tarifa-fila2 input{flex:1;min-width:0;}
+.tarifa-fila2 select{width:auto;flex:none;}
+#misnotas-texto{width:100%;resize:vertical;font:inherit;}
+.notap{background:#f3ebe9;border-radius:16px;padding:12px 14px;margin-bottom:8px;}
+.notap-txt{font-size:14px;line-height:1.4;color:var(--texto);white-space:pre-line;word-wrap:break-word;cursor:pointer;}
+.notap-pie{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--texto-mini);}
+.notap-pie span{display:flex;gap:10px;align-items:center;}
+.ent-btn{border:none;border-radius:999px;background:#5c6d5d;color:#fff;font:700 13px Karla,sans-serif;padding:9px 14px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;}
+.ent-btn .mi{font-size:18px;}
+.ent-atras{background:#dbc0bd;color:#5c6d5d;border-radius:999px;padding:1px 8px;font-weight:700;}
 .ficha-link{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:none;background:#f3ebe9;color:#5c6d5d;border-radius:999px;padding:4px 11px 4px 8px;font:700 12px Karla,sans-serif;cursor:pointer;}
 .ficha-link .mi{font-size:15px;}
 .ficha-cab{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 16px;}
@@ -813,6 +879,41 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 
 <!-- SUCCESS -->
 <input type="file" id="input-foto-producto" accept="image/*" style="display:none;" onchange="subirFotoProducto(this)">
+<div class="modal-overlay" id="modal-tiempos" onclick="if(event.target===this)cerrarModal('modal-tiempos')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title" id="tiempos-titulo">Tiempos</div><button class="p2-close" onclick="cerrarModal('modal-tiempos')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <p class="p2-sub" style="margin:-6px 0 14px;">Tiempos estimados. MOD = mano de obra directa (hacer la vela). MOI = mano de obra indirecta (empacar).</p>
+    <div class="form-group"><label class="form-label" for="tiempos-unidades">¿Cuántas unidades salen en este tiempo?</label><input type="number" id="tiempos-unidades" min="1" value="1" oninput="calcTiemposModal()"></div>
+    <div id="tiempos-pasos"></div>
+    <button class="btn btn-crema" style="margin-top:4px;" onclick="agregarPasoTiempo()"><span class="mi">add</span> Agregar paso</button>
+    <div class="tiempos-total" id="tiempos-total"></div>
+    <button class="btn btn-verde" id="btn-guardar-tiempos" onclick="guardarTiempos()"><span class="mi">check</span> Guardar tiempos</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-tarifas" onclick="if(event.target===this)cerrarModal('modal-tarifas')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title">Mano de obra y energía</div><button class="p2-close" onclick="cerrarModal('modal-tarifas')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <p class="p2-sub" style="margin:-6px 0 14px;">Valor por hora de cada concepto. Se aplica a las horas MOD, MOI o a todas.</p>
+    <div id="tarifas-lista"></div>
+    <button class="btn btn-crema" style="margin-top:4px;" onclick="agregarTarifa()"><span class="mi">add</span> Agregar concepto</button>
+    <button class="btn btn-verde" id="btn-guardar-tarifas" onclick="guardarTarifas()"><span class="mi">check</span> Guardar</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-misnotas" onclick="if(event.target===this)cerrarModal('modal-misnotas')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="p2-sheet-head"><div class="modal-title">Mis notas</div><button class="p2-close" onclick="cerrarModal('modal-misnotas')" aria-label="Cerrar"><span class="mi">close</span></button></div>
+    <p class="p2-sub" style="margin:-6px 0 12px;"><span class="mi" style="font-size:15px;vertical-align:-3px;">lock</span> Solo tú ves tus notas.</p>
+    <textarea id="misnotas-texto" rows="3" maxlength="1000" placeholder="Escribe una nota..."></textarea>
+    <div class="p2-btn-row" style="margin-top:8px;">
+      <button class="btn btn-crema" id="btn-cancelar-notap" style="display:none;" onclick="cancelarEdicionNotaP()">Cancelar</button>
+      <button class="btn btn-verde" id="btn-guardar-notap" onclick="guardarNotaP()"><span class="mi">check</span> Guardar nota</button>
+    </div>
+    <div id="misnotas-lista" style="margin-top:14px;"></div>
+  </div>
+</div>
 <div class="modal-overlay" id="modal-ficha" onclick="if(event.target===this)cerrarModal('modal-ficha')">
   <div class="modal-card">
     <div class="modal-handle"></div>
@@ -1000,14 +1101,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     <div class="modal-handle"></div>
     <div class="modal-title" id="modal-insumo-title">Compra</div>
     <input type="hidden" id="insumo-fila">
-    <div class="form-group"><label class="form-label">Nombre</label><input type="text" id="insumo-nombre" placeholder="Ej: Cera Molde"></div>
+    <div class="form-group"><label class="form-label">Nombre / referencia</label><input type="text" id="insumo-nombre" placeholder="Ej: Cera Molde"></div>
     <div class="form-group"><label class="form-label">Proveedor</label><input type="text" id="insumo-proveedor" placeholder="Ej: Distribuidora XYZ"></div>
-    <div class="form-group"><label class="form-label">Q — cantidad del paquete</label><input type="number" id="insumo-q" step="0.01" oninput="calcInsUnit()" placeholder="Ej: 1000"></div>
+    <div class="form-group"><label class="form-label">Cantidad total</label><input type="number" id="insumo-q" step="0.01" oninput="calcInsUnit()" placeholder="Ej: 1000"></div>
     <div class="form-group"><label class="form-label">Valor total ($)</label><input type="number" id="insumo-valor" oninput="calcInsUnit()" placeholder="Ej: 40000"></div>
-    <div class="form-group"><label class="form-label">Unidad</label>
+    <div class="form-group"><label class="form-label">Unidad de medida</label>
       <select id="insumo-unidad"><option value="gr">gr</option><option value="cm">cm</option><option value="un">un</option><option value="ml">ml</option></select>
     </div>
-    <div class="form-group"><label class="form-label">Tipo</label>
+    <div class="form-group"><label class="form-label">Categoría</label>
       <select id="insumo-tipo"><option value="MP">MP — Materia Prima</option><option value="CIF">CIF — Costo Indirecto</option></select>
     </div>
     <div class="form-group"><label class="form-label">Disponibilidad</label>
@@ -1063,11 +1164,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     <div class="modal-handle"></div>
     <div class="modal-title" id="modal-activo-title">Activo Fijo</div>
     <input type="hidden" id="activo-fila">
-    <div class="form-group"><label class="form-label">Nombre</label><input type="text" id="activo-nombre" placeholder="Ej: Gramera"></div>
+    <div class="form-group"><label class="form-label">Foto</label>
+      <button type="button" class="activo-foto" id="activo-foto-btn" onclick="elegirFotoActivo()" aria-label="Agregar foto"><span class="mi">add_a_photo</span></button>
+      <input type="file" accept="image/*" id="input-foto-activo" style="display:none;" onchange="fotoActivoElegida(this)">
+      <input type="hidden" id="activo-foto">
+    </div>
+    <div class="form-group"><label class="form-label">Nombre / referencia</label><input type="text" id="activo-nombre" placeholder="Ej: Gramera"></div>
     <div class="form-group"><label class="form-label">Proveedor</label><input type="text" id="activo-proveedor" placeholder="Ej: Homecenter"></div>
     <div class="form-group"><label class="form-label">Fecha compra</label><input type="date" id="activo-fecha"></div>
-    <div class="form-group"><label class="form-label">Valor ($)</label><input type="number" id="activo-valor" placeholder="Ej: 20000"></div>
-    <div class="form-group"><label class="form-label">Cantidad</label><input type="number" id="activo-cantidad" value="1" min="1"></div>
+    <div class="form-group"><label class="form-label">Valor total ($)</label><input type="number" id="activo-valor" placeholder="Ej: 20000"></div>
+    <div class="form-group"><label class="form-label">Cantidad total</label><input type="number" id="activo-cantidad" value="1" min="1"></div>
     <div class="form-group"><label class="form-label">Disponibilidad</label>
       <div class="toggle-group">
         <div class="toggle-btn active" id="act-btn-existente" onclick="setActivoDisp('existente')"><span class="mi">check_circle</span> Existente</div>
@@ -1085,6 +1191,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
   <div class="p2-top">
     <img src="logo.png" alt="Tr3sense" class="p2-logo">
     <div class="p2-top-acciones">
+      <button class="p2-iconbtn" onclick="abrirMisNotas()" aria-label="Mis notas" title="Mis notas"><span class="mi">sticky_note_2</span></button>
       <button class="p2-iconbtn" onclick="abrirCalendario()" aria-label="Calendario" title="Calendario"><span class="mi">calendar_month</span></button>
       <button class="p2-iconbtn p2-tareas-btn" onclick="abrirTareas()" aria-label="Tareas" title="Tareas"><span class="mi">task_alt</span><i class="p2-badge" id="tareas-badge"></i></button>
       <button class="p2-avatar" id="inv-avatar" onclick="abrirCuenta('inv')" aria-label="Mi cuenta" title="Mi cuenta"></button>
@@ -1114,6 +1221,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
         <button class="tab-btn active" id="vtab-agenda" onclick="setVentasTab('agenda')">Agenda</button>
         <button class="tab-btn" id="vtab-recientes" onclick="setVentasTab('recientes')">Recientes</button>
         <button class="tab-btn" id="vtab-historial" onclick="setVentasTab('historial')">Historial</button>
+        <button class="tab-btn" id="vtab-entregas" onclick="setVentasTab('entregas')">Entregas</button>
+      </div>
+      <div id="vpanel-entregas" style="display:none;">
+        <div class="toggle-group dinv-tipos">
+          <div class="toggle-btn active" id="ent-tab-pend" onclick="setEntregasTab('pend')"><span class="mi">schedule</span> Por entregar<b id="ent-n-pend"></b></div>
+          <div class="toggle-btn" id="ent-tab-ok" onclick="setEntregasTab('ok')"><span class="mi">task_alt</span> Entregados<b id="ent-n-ok"></b></div>
+        </div>
+        <div id="lista-entregas"></div>
       </div>
       <div id="vpanel-agenda"><div id="agenda-dias" class="agenda-dias"></div><div id="agenda-lista"></div><div id="agenda-alerta"></div></div>
       <div id="vpanel-recientes" style="display:none;">
@@ -1135,6 +1250,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     <div id="panel-produccion" style="display:none;">
       <div class="p2-head"><h1 class="p2-h1">Producción</h1><span class="p2-spot"><svg viewBox="0 0 36 36" width="48" height="48" aria-hidden="true"><path fill="#5c6d5d" d="M20 21.5a1.5 1.5 0 0 1-3 0v-3a1.5 1.5 0 1 1 3 0z"/><path fill="#f3ebe9" d="M27.138 33.817C27.183 35.022 26.206 36 25 36H12.183A2.183 2.183 0 0 1 10 33.817V21c0-1.205.115-2.183 2.183-2.183S15 23 25 21c1.091 0 2.183.978 2.138 2.183z"/><path fill="#dbc0bd" d="M18.687 18.538c-2.595 0-6.962-1.934-6.962-5.898c0-3.988 4.351-5.414 7.005-11.401c.751-1.693.999-1.107 1.86-.076c2.06 2.463 5.058 7.483 5.058 11.574c-.001 4.641-4.64 5.801-6.961 5.801"/><path fill="#fff" d="M18.687 17.447c-4.184 0-3.482-5.802 0-9.283c2.321 1.16 5.801 9.283 0 9.283"/><path fill="#dbc0bd" d="M11 29a1 1 0 1 1-2 0v-7a1 1 0 1 1 2 0zm4 3a1 1 0 1 1-2 0v-7a1 1 0 1 1 2 0zm0-11a1 1 0 1 1-2 0v-1a1 1 0 1 1 2 0z"/></svg></span></div>
 
+      <div class="p2-seg">
+        <button class="tab-btn active" id="ptab-pedidos" onclick="setProdTab('pedidos')">Pedidos</button>
+        <button class="tab-btn" id="ptab-compras" onclick="setProdTab('compras')">Compras</button>
+        <button class="tab-btn" id="ptab-proceso" onclick="setProdTab('proceso')">En proceso</button>
+        <button class="tab-btn" id="ptab-activos" onclick="setProdTab('activos')">Activos</button>
+      </div>
+      <div id="ppanel-compras" style="display:none;">
+        <div class="prod-intro"><div><b>Materia prima</b><span>Lo que compran para producir. Se conecta con Compras de contabilidad.</span></div><button class="icon-btn p2-agregar" onclick="abrirModalInsumo()"><span class="mi">add</span> Agregar</button></div>
+        <div id="lista-insumos-prod"></div>
+      </div>
+      <div id="ppanel-proceso" style="display:none;">
+        <div class="prod-intro"><div><b>Producto en proceso</b><span>Tiempo estimado de cada producto, desde que empiezan hasta que queda listo. Contabilidad lo usa para calcular la mano de obra.</span></div></div>
+        <div id="lista-tiempos"></div>
+      </div>
+      <div id="ppanel-activos" style="display:none;">
+        <div class="prod-intro"><div><b>Activos fijos</b><span>Herramientas y equipos del taller. Se conecta con contabilidad.</span></div><button class="icon-btn p2-agregar" onclick="abrirModalActivo()"><span class="mi">add</span> Agregar</button></div>
+        <div id="lista-activos-prod"></div>
+        <div id="total-activos-prod" class="prod-total"></div>
+      </div>
+      <div id="ppanel-pedidos">
       <!-- Por producir -->
       <div style="font-size:11px;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;padding-left:2px;"><span class="mi">construction</span> Por producir</div>
       <div id="lista-por-producir"><div class="spinner-wrap"><div class="spinner"></div><div class="spinner-text">Cargando...</div></div></div>
@@ -1143,6 +1278,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       <!-- Listos -->
       <div style="font-size:11px;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;padding-left:2px;"><span class="mi">check_circle</span> Listos — Pendiente de envío</div>
       <div id="lista-listos-prod"></div>
+      </div>
     </div>
 
     <div id="panel-domicilios-inv" style="display:none;">
@@ -1235,7 +1371,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       <button class="tab-btn" id="ctab-costeo" onclick="mostrarTabConta('costeo')">Costeo</button>
       <button class="tab-btn" id="ctab-puv" onclick="mostrarTabConta('puv')">PUV</button>
       <button class="tab-btn" id="ctab-desarrollo" onclick="mostrarTabConta('desarrollo')">Desarrollo</button>
-      <button class="tab-btn" id="ctab-activos" onclick="mostrarTabConta('activos')">Activos Fijos</button>
+      <button class="tab-btn" id="ctab-activos" onclick="mostrarTabConta('activos')">Activos fijos</button>
     </div>
   </div>
 
@@ -1288,12 +1424,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 
       <!-- MOE -->
       <div class="card">
-        <div class="card-title">Mano de Obra & Energía</div>
-        <div class="form-group"><label class="form-label">Horas trabajadas</label><input type="number" id="input-horas" step="0.25" placeholder="Ej: 2" oninput="calcMOE()"></div>
-        <div class="info-box">
-          M.O Directa: <strong id="moe-mo">$0</strong> · Energía: <strong id="moe-energia">$0</strong><br>
-          Total M.O + E: <strong id="moe-total">$0</strong>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div class="card-title" style="margin-bottom:0;">Mano de obra y energía</div>
+          <button class="icon-btn p2-agregar" onclick="abrirTarifas()"><span class="mi">tune</span> Tarifas</button>
         </div>
+        <div class="info-box" id="moe-origen"></div>
+        <div class="form-group" id="moe-manual"><label class="form-label">Horas de mano de obra directa (por unidad)</label><input type="number" id="input-horas" step="0.25" placeholder="Ej: 2" oninput="calcMOE()"></div>
+        <div id="moe-lineas"></div>
+        <div class="info-box">Total mano de obra y energía: <strong id="moe-total">$0</strong></div>
       </div>
 
       <!-- CUV RESUMEN EN COSTEO -->
@@ -1305,6 +1443,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
           <div class="res-costeo-row"><span>M.O Directa + Energía</span><span id="rcf-moe">$0</span></div>
           <div style="font-size:11px;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px;">CIF</div>
           <div class="res-costeo-row"><span>Costos Indirectos</span><span id="rcf-cif">$0</span></div>
+          <div class="res-costeo-row" id="rcf-moi-row" style="display:none;"><span>Mano de obra indirecta (MOI)</span><span id="rcf-moi">$0</span></div>
           <div class="res-costeo-row h"><span>CUV Total</span><span id="rcf-cmv">$0</span></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:12px;">
@@ -1557,7 +1696,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     "Productos Desarrollo": "desarrollo",
     "Activos Fijos": "activos",
     "Tareas": "tareas",
-    "Notas": "notas"
+    "Notas": "notas",
+    "Tiempos": "tiempos",
+    "Tarifas": "tarifas",
+    "NotasPersonales": "notas_personales"
   };
   const GET_A_HOJA = {
     inventario: "InventarioTresense",
@@ -1567,7 +1709,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     desarrollo: "Productos Desarrollo",
     activos: "Activos Fijos",
     tareas: "Tareas",
-    notas: "Notas"
+    notas: "Notas",
+    tiempos: "Tiempos",
+    tarifas: "Tarifas",
+    notas_personales: "NotasPersonales"
   };
 
   // ---------- Autenticación con cuenta (correo y contraseña) ----------
@@ -2219,7 +2364,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 
     // ===== ACTIVOS FIJOS =====
     if (params.accion === "agregarActivo") {
-      ss.getSheetByName("Activos Fijos").appendRow([params.nombre, params.fechaCompra || "", params.valor, params.cantidad || 1, params.proveedor || "", params.disponibilidad || "existente"]);
+      ss.getSheetByName("Activos Fijos").appendRow([params.nombre, params.fechaCompra || "", params.valor, params.cantidad || 1, params.proveedor || "", params.disponibilidad || "existente", params.foto || ""]);
       registrarActividad(params.usuario, "Activo agregado", params.nombre, "$" + Math.round(params.valor));
       return jsonResponse({ ok: true });
     }
@@ -2232,6 +2377,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       hAc.getRange(fa, 4).setValue(params.cantidad || 1);
       hAc.getRange(fa, 5).setValue(params.proveedor || "");
       hAc.getRange(fa, 6).setValue(params.disponibilidad || "existente");
+      if (params.foto !== undefined) hAc.getRange(fa, 7).setValue(params.foto || "");
       registrarActividad(params.usuario, "Activo editado", params.nombre, "$" + Math.round(params.valor));
       return jsonResponse({ ok: true });
     }
@@ -2260,6 +2406,57 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
           hT2.getRange(t + 1, 7).setValue(params.hecha ? new Date().toISOString() : "");
           registrarActividad(params.registradoPor, params.hecha ? "Tarea hecha" : "Tarea reabierta", dT[t][1], "");
         }
+        return jsonResponse({ ok: true });
+      }
+      return jsonResponse({ ok: false });
+    }
+
+    // ===== PRODUCCIÓN: TIEMPOS POR PRODUCTO =====
+    // Columnas: 0 Producto · 1 Pasos (JSON: unidades + pasos {paso, min, cat}) · 2 Actualizado · 3 Por
+    if (params.accion === "guardarTiempos") {
+      var hTi = ss.getSheetByName("Tiempos");
+      var dTi = hTi.getDataRange().getValues();
+      var ahoraTi = new Date().toISOString();
+      for (var ti = 1; ti < dTi.length; ti++) {
+        if (dTi[ti][0] === params.producto) {
+          hTi.getRange(ti + 1, 2).setValue(params.pasos || "");
+          hTi.getRange(ti + 1, 3).setValue(ahoraTi);
+          hTi.getRange(ti + 1, 4).setValue(params.usuario || "");
+          registrarActividad(params.usuario, "Tiempos de producción", params.producto, "Actualizados");
+          return jsonResponse({ ok: true });
+        }
+      }
+      hTi.appendRow([params.producto, params.pasos || "", ahoraTi, params.usuario || ""]);
+      registrarActividad(params.usuario, "Tiempos de producción", params.producto, "Creados");
+      return jsonResponse({ ok: true });
+    }
+    // ===== COSTEO: TARIFAS DE MANO DE OBRA Y ENERGÍA =====
+    // Columnas: 0 Concepto · 1 Valor por hora · 2 Aplica (MOD|MOI|Todas)
+    if (params.accion === "guardarTarifas") {
+      var hTa = ss.getSheetByName("Tarifas");
+      var nTa = hTa.getDataRange().getValues().length;
+      for (var ta = nTa; ta >= 2; ta--) hTa.deleteRow(ta);
+      var lista = [];
+      try { lista = JSON.parse(params.tarifas || "[]"); } catch (e) { lista = []; }
+      lista.forEach(function (t) { hTa.appendRow([t.concepto || "", Number(t.valor) || 0, t.aplica || "MOD"]); });
+      registrarActividad(params.usuario, "Tarifas de costeo", "Mano de obra y energía", lista.length + " conceptos");
+      return jsonResponse({ ok: true });
+    }
+    // ===== NOTAS PERSONALES (cada una ve solo las suyas en la app) =====
+    // Columnas: 0 Id · 1 Clave de la dueña · 2 Texto · 3 Actualizada
+    if (params.accion === "crearNotaP") {
+      var idP = new Date().toISOString();
+      ss.getSheetByName("NotasPersonales").appendRow([idP, params.clave || "", params.texto || "", idP]);
+      return jsonResponse({ ok: true, id: idP });
+    }
+    if (params.accion === "editarNotaP" || params.accion === "eliminarNotaP") {
+      var hNp = ss.getSheetByName("NotasPersonales");
+      var dNp = hNp.getDataRange().getValues();
+      for (var np = 1; np < dNp.length; np++) {
+        var idNp = dNp[np][0] instanceof Date ? dNp[np][0].toISOString() : String(dNp[np][0]);
+        if (idNp !== String(params.id) || String(dNp[np][1]) !== String(params.clave)) continue;
+        if (params.accion === "eliminarNotaP") hNp.deleteRow(np + 1);
+        else { hNp.getRange(np + 1, 3).setValue(params.texto || ""); hNp.getRange(np + 1, 4).setValue(new Date().toISOString()); }
         return jsonResponse({ ok: true });
       }
       return jsonResponse({ ok: false });
@@ -2525,11 +2722,12 @@ window.mostrarTab=tab=>{
 window.setVentasTab=tab=>{
   setVentasHeadP2(tab);
   if(tab==='agenda') cargarAgenda();
-  ['agenda','recientes','historial'].forEach(t=>{
+  ['agenda','recientes','historial','entregas'].forEach(t=>{
     document.getElementById('vtab-'+t).classList.toggle('active',t===tab);
     document.getElementById('vpanel-'+t).style.display=t===tab?'block':'none';
   });
   if(tab==='historial') cargarVentasHistorial();
+  if(tab==='entregas') cargarEntregas();
 };
 
 window.cargarVentasHistorial=async()=>{
@@ -2770,6 +2968,7 @@ window.registrarVenta=async()=>{
         if(document.getElementById('vpanel-agenda').style.display!=='none')cargarAgenda();
         else if(document.getElementById('vpanel-recientes').style.display!=='none')cargarVentas(true);
         else if(document.getElementById('vpanel-historial').style.display!=='none')cargarVentasHistorial();
+        else if(document.getElementById('vpanel-entregas').style.display!=='none')cargarEntregas();
       }
       if(document.getElementById('panel-domicilios-inv').style.display!=='none')cargarDomiciliosInv(true);
     }else toast(d.error||'Error al registrar','error');
@@ -2823,7 +3022,7 @@ function renderInsumos(d){
       <button class="p2-roundbtn" onclick="abrirModalInsumo(${i})" aria-label="Editar"><span class="mi">edit</span></button>
     </div>`;
   }
-  document.getElementById('lista-insumos').innerHTML=html||'<div style="text-align:center;padding:24px;color:var(--texto-mini);">Sin compras registradas.</div>';
+  ['lista-insumos','lista-insumos-prod'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html||'<div style="text-align:center;padding:24px;color:var(--texto-mini);">Sin compras registradas.</div>';});
 }
 
 window.setInsumoDisp=disp=>{
@@ -2899,7 +3098,7 @@ window.crearProducto=async()=>{
     document.getElementById('lista-ingredientes').innerHTML='<div style="text-align:center;padding:16px;color:var(--texto-mini);font-size:13px;">Agrega el primer ingrediente</div>';
     document.getElementById('res-ingredientes').style.display='none';
     document.getElementById('res-costeo-final').style.display='none';
-    mpTotal=0;cifTotal=0;moeTotal=0;
+    mpTotal=0;cifTotal=0;moeTotal=0;moiTotal=0;
     // Revisar borrador guardado
     const borrador=localStorage.getItem(borradorKey);
     if(borrador){
@@ -2908,6 +3107,7 @@ window.crearProducto=async()=>{
     }
     if(insumosG.length===0)await cargarInsumos();
     await cargarIngredientesProducto();
+    tiemposG=null; calcMOE();
     toast('Producto creado','success');
   }catch(e){toast('Error','error');}
 };
@@ -3065,37 +3265,92 @@ window.eliminarIngrediente=async()=>{
   catch(e){toast('Error','error');btnReset(btn);}
 };
 
-// MOE — solo por horas
-window.calcMOE=()=>{
-  const horas=parseFloat(document.getElementById('input-horas').value)||0;
-  const mo=Math.round(horas*HORA_BASE);
-  const energia=Math.round(horas*HORA_BASE*0.1); // 10% del valor hora como energía
-  moeTotal=mo+energia;
-  document.getElementById('moe-mo').textContent=fmt(mo);
-  document.getElementById('moe-energia').textContent=fmt(energia);
-  document.getElementById('moe-total').textContent=fmt(moeTotal);
+// MOE — horas desde Producción (tiempos por producto) × tarifas editables
+let moiTotal=0, tarifasG=null, tiemposG=null;
+const TARIFAS_BASE=[{concepto:'Mano de obra directa',valor:HORA_BASE,aplica:'MOD'},{concepto:'Mano de obra indirecta',valor:HORA_BASE,aplica:'MOI'},{concepto:'Energía',valor:Math.round(HORA_BASE*0.1),aplica:'Todas'}];
+async function cargarTarifasData(){
+  try{const r=await fetch(API+'?accion=tarifas');const d=await r.json();const l=(Array.isArray(d)?d.slice(1):[]).filter(x=>x&&x[0]).map(x=>({concepto:String(x[0]),valor:Number(x[1])||0,aplica:x[2]||'MOD'}));tarifasG=l.length?l:TARIFAS_BASE.slice();}
+  catch(e){if(!tarifasG)tarifasG=TARIFAS_BASE.slice();}
+  return tarifasG;
+}
+async function cargarTiemposData(){
+  try{const r=await fetch(API+'?accion=tiempos');const d=await r.json();tiemposG={};(Array.isArray(d)?d.slice(1):[]).forEach(x=>{if(x&&x[0])tiemposG[x[0]]=leerTiempos(x[1]);});}
+  catch(e){if(!tiemposG)tiemposG={};}
+  return tiemposG;
+}
+function leerTiempos(v){try{const o=typeof v==='string'?JSON.parse(v):v;if(o&&Array.isArray(o.pasos))return {unidades:Math.max(1,Number(o.unidades)||1),pasos:o.pasos};}catch(e){}return null;}
+function horasTiempos(t){
+  if(!t)return null; let mod=0,moi=0;
+  t.pasos.forEach(p=>{const h=(Number(p.min)||0)/60; if(p.cat==='MOI')moi+=h; else mod+=h;});
+  return {mod:mod/t.unidades, moi:moi/t.unidades, totalTanda:mod+moi, unidades:t.unidades};
+}
+function fmtHoras(h){const m=Math.round(h*60);if(m<60)return m+' min';const hh=Math.floor(m/60),mm=m%60;return hh+' h'+(mm?' '+mm+' min':'');}
+window.calcMOE=async()=>{
+  if(!tarifasG)await cargarTarifasData();
+  if(!tiemposG)await cargarTiemposData();
+  const ht=horasTiempos(tiemposG&&tiemposG[prodActivo]);
+  let mod,moi;
+  if(ht&&(ht.mod+ht.moi)>0){
+    mod=ht.mod; moi=ht.moi;
+    document.getElementById('moe-manual').style.display='none';
+    document.getElementById('moe-origen').innerHTML=`<span class="mi">schedule</span> Tiempos de Producción · por unidad: <strong>MOD ${fmtHoras(mod)}</strong> · <strong>MOI ${fmtHoras(moi)}</strong>`;
+  }else{
+    mod=parseFloat(document.getElementById('input-horas').value)||0; moi=0;
+    document.getElementById('moe-manual').style.display='';
+    document.getElementById('moe-origen').innerHTML='<span class="mi">info</span> Este producto aún no tiene tiempos en Inventario → Producción → En proceso. Mientras tanto escribe las horas.';
+  }
+  let dir=0, ind=0;
+  document.getElementById('moe-lineas').innerHTML=tarifasG.map(t=>{
+    const h=t.aplica==='MOI'?moi:t.aplica==='Todas'?mod+moi:mod;
+    const c=Math.round(h*(Number(t.valor)||0));
+    if(t.aplica==='MOI')ind+=c; else dir+=c;
+    return `<div class="res-costeo-row"><span>${escT(t.concepto)} <small style="color:var(--texto-mini);">${fmtHoras(h)} × ${fmt(t.valor)}/h</small></span><span>${fmt(c)}</span></div>`;
+  }).join('');
+  moeTotal=dir; moiTotal=ind;
+  document.getElementById('moe-total').textContent=fmt(dir+ind);
   calcCosteoResumen();
 };
 window.calcCosteoResumen=()=>{
-  const cuv=mpTotal+cifTotal+moeTotal;
-  if(mpTotal>0||cifTotal>0||moeTotal>0){
+  const cuv=mpTotal+cifTotal+moeTotal+moiTotal;
+  if(mpTotal>0||cifTotal>0||moeTotal>0||moiTotal>0){
     document.getElementById('res-costeo-final').style.display='block';
     document.getElementById('rcf-mp').textContent=fmt(mpTotal);
     document.getElementById('rcf-cif').textContent=fmt(cifTotal);
     document.getElementById('rcf-moe').textContent=fmt(moeTotal);
+    document.getElementById('rcf-moi-row').style.display=moiTotal>0?'':'none';
+    document.getElementById('rcf-moi').textContent=fmt(moiTotal);
     document.getElementById('rcf-cmv').textContent=fmt(cuv);
   }
+};
+window.abrirTarifas=async()=>{if(!tarifasG)await cargarTarifasData();tarifasEdit=tarifasG.map(t=>Object.assign({},t));pintarTarifas();abrirModal('modal-tarifas');};
+let tarifasEdit=[];
+function pintarTarifas(){
+  document.getElementById('tarifas-lista').innerHTML=tarifasEdit.map((t,i)=>`<div class="tarifa-fila">
+    <input type="text" value="${escT(t.concepto)}" placeholder="Concepto" oninput="tarifasEdit[${i}].concepto=this.value">
+    <div class="tarifa-fila2"><input type="number" value="${t.valor}" placeholder="Valor por hora" oninput="tarifasEdit[${i}].valor=Number(this.value)||0">
+    <select onchange="tarifasEdit[${i}].aplica=this.value">${['MOD','MOI','Todas'].map(a=>`<option value="${a}"${t.aplica===a?' selected':''}>${a==='Todas'?'MOD + MOI':a}</option>`).join('')}</select>
+    <button class="tarea-del" onclick="tarifasEdit.splice(${i},1);pintarTarifas()" aria-label="Quitar"><span class="mi">delete</span></button></div>
+  </div>`).join('')||'<div class="p2-vacio">Sin conceptos.</div>';
+}
+window.agregarTarifa=()=>{tarifasEdit.push({concepto:'',valor:0,aplica:'MOD'});pintarTarifas();};
+window.guardarTarifas=async()=>{
+  const l=tarifasEdit.filter(t=>String(t.concepto).trim());
+  const btn=document.getElementById('btn-guardar-tarifas'); btnLoading(btn,'Guardando...');
+  try{await fetch(API,{method:'POST',body:JSON.stringify({accion:'guardarTarifas',tarifas:JSON.stringify(l),usuario:usuarioActual?usuarioActual.nombre:''})});
+    tarifasG=l; cerrarModal('modal-tarifas'); if(prodActivo)calcMOE(); toast('Tarifas guardadas','success');}
+  catch(e){toast('No se pudieron guardar','error');}
+  btnReset(btn);
 };
 
 window.guardarBorrador=async()=>{
   if(!prodActivo){toast('Crea un producto primero','error');return;}
-  const cuv=mpTotal+cifTotal+moeTotal;
+  const cuv=mpTotal+cifTotal+moeTotal+moiTotal;
   const borrador={producto:prodActivo,mp:mpTotal,cif:cifTotal,moe:moeTotal,cuv,metodo:'horas',horas:document.getElementById('input-horas').value,fecha:new Date().toISOString()};
   localStorage.setItem(borradorKey,JSON.stringify(borrador));
   const btn=document.querySelector('.btn-crema[onclick="guardarBorrador()"]');
   btnLoading(btn,'Guardando...');
   try{
-    await fetch(API,{method:'POST',body:JSON.stringify({accion:'guardarBorrador',usuario:usuarioActual?usuarioActual.nombre:'',producto:prodActivo,mp:mpTotal,cif:cifTotal,moe:moeTotal,cmv:cuv,pvu:0,margen:0,estado:'Borrador'})});
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'guardarBorrador',usuario:usuarioActual?usuarioActual.nombre:'',producto:prodActivo,mp:mpTotal,cif:cifTotal+moiTotal,moe:moeTotal,cmv:cuv,pvu:0,margen:0,estado:'Borrador'})});
     toast('Borrador guardado — puedes salir y continuar después','success');
   }catch(e){toast('Borrador guardado localmente','success');}
   btnReset(btn);
@@ -3103,12 +3358,12 @@ window.guardarBorrador=async()=>{
 
 window.enviarADesarrollo=async()=>{
   if(!prodActivo){toast('Crea un producto primero','error');return;}
-  const cuv=mpTotal+cifTotal+moeTotal;
+  const cuv=mpTotal+cifTotal+moeTotal+moiTotal;
   if(!cuv){toast('Agrega al menos una MP, CIF o MOE','error');return;}
   const btn=document.querySelector('.btn-amarillo[onclick="enviarADesarrollo()"]');
   btnLoading(btn,'Enviando...');
   try{
-    await fetch(API,{method:'POST',body:JSON.stringify({accion:'guardarBorrador',usuario:usuarioActual?usuarioActual.nombre:'',producto:prodActivo,mp:mpTotal,cif:cifTotal,moe:moeTotal,cmv:cuv,pvu:0,margen:0,estado:'En desarrollo'})});
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'guardarBorrador',usuario:usuarioActual?usuarioActual.nombre:'',producto:prodActivo,mp:mpTotal,cif:cifTotal+moiTotal,moe:moeTotal,cmv:cuv,pvu:0,margen:0,estado:'En desarrollo'})});
     localStorage.removeItem(borradorKey);
     const nombreProd=prodActivo;
     limpiarProductoActivo();
@@ -3204,6 +3459,7 @@ window.continuarCosteo=async nombre=>{
   document.getElementById('prod-activo-wrap').style.display='block';
   if(insumosG.length===0)await cargarInsumos();
   await cargarIngredientesProducto();
+  tiemposG=null; calcMOE();
   mostrarTabConta('costeo');
   toast('Continuando costeo de '+nombre,'success');
 };
@@ -3221,7 +3477,9 @@ async function cargarActivos(force){
   }catch(e){document.getElementById('lista-activos').innerHTML='<div style="text-align:center;padding:16px;color:#c9908a;">Error.</div>';}
 }
 
+let activosG=[];
 function renderActivos(d){
+  activosG=d;
   let html='',total=0;
   for(let i=1;i<d.length;i++){
     if(!d[i][0])continue;
@@ -3231,6 +3489,7 @@ function renderActivos(d){
     const inexistente=disp==='inexistente';
     if(!inexistente)total+=val*cant;
     html+=`<div class="cont-row" style="${inexistente?'opacity:0.55;':''}">
+      ${d[i][6]?`<img class="activo-mini" src="${d[i][6]}" alt="">`:''}
       <div class="cont-row-info">
         <span class="cont-nombre">${d[i][0]}</span>
         <div class="cont-det">${fmt(val)} · Cant: ${cant}${prov?' · '+prov:''}</div>
@@ -3240,8 +3499,8 @@ function renderActivos(d){
       <button class="p2-roundbtn" onclick="abrirModalActivo(${i},'${d[i][0].replace(/'/g,"\\'")}','${d[i][1]||''}',${val},${cant},'${prov.replace(/'/g,"\\'")}','${disp}')" aria-label="Editar"><span class="mi">edit</span></button>
     </div>`;
   }
-  document.getElementById('lista-activos').innerHTML=html||'<div style="text-align:center;padding:24px;color:var(--texto-mini);">Sin activos.</div>';
-  document.getElementById('total-activos').innerHTML='<span class="mi">payments</span><div><span>Total inversión (activos existentes)</span><b>'+fmt(total)+'</b></div>';
+  ['lista-activos','lista-activos-prod'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html||'<div style="text-align:center;padding:24px;color:var(--texto-mini);">Sin activos.</div>';});
+  ['total-activos','total-activos-prod'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<span class="mi">payments</span><div><span>Total inversión (activos existentes)</span><b>'+fmt(total)+'</b></div>';});
 }
 window.setActivoDisp=disp=>{
   document.getElementById('activo-disponibilidad').value=disp;
@@ -3256,6 +3515,7 @@ window.abrirModalActivo=(fila,nombre,fecha,valor,cantidad,proveedor,disp)=>{
   document.getElementById('activo-valor').value=valor||'';
   document.getElementById('activo-cantidad').value=cantidad||1;
   document.getElementById('modal-activo-title').textContent=fila!==undefined?'Editar activo fijo':'Agregar activo fijo';
+  pintarFotoActivo(fila!==undefined&&activosG[fila]?(activosG[fila][6]||''):'');
   setActivoDisp(disp||'existente');
   abrirModal('modal-activo');
 };
@@ -3271,6 +3531,7 @@ window.guardarActivo=async()=>{
     cantidad:document.getElementById('activo-cantidad').value||1,
     proveedor:document.getElementById('activo-proveedor').value.trim(),
     disponibilidad:document.getElementById('activo-disponibilidad').value,
+    foto:document.getElementById('activo-foto').value,
     usuario:usuarioActual?usuarioActual.nombre:''
   };
   if(fila)p.fila=parseInt(fila)+1;
@@ -3910,7 +4171,7 @@ function renderPendientesP2(){
   const sel=dias[domDia], arr=porDia[domDia];
   const etq=sel.toDateString()===hoy.toDateString()?'Hoy':sel.toLocaleDateString('es-CO',{day:'numeric',month:'short'});
   const tarjetas=arr.map(({i,d},k)=>`<div class="agenda-card${k===0?' destacada':''}">
-      <div class="agenda-card-top"><div><div class="agenda-cliente">${d[3]||'Cliente'}</div><div class="agenda-prod">${d[1]} · ${d[2]} uds</div></div><span class="badge ${d[11]==='En camino'?'badge-amarillo':'badge-rosado'}" style="margin-top:0;">${d[11]||'Listo para enviar'}</span></div>
+      <div class="agenda-card-top"><div><div class="agenda-cliente">${d[3]||'Cliente'}</div><div class="agenda-prod">${d[1]} · ${d[2]} uds</div></div></div>
       <div class="agenda-meta"><span class="mi">call</span> ${d[4]||''}</div>
       <div class="agenda-meta"><span class="mi">location_on</span> ${d[6]||''}</div>
       <div class="agenda-meta"><span class="mi">local_shipping</span> ${d[7]||''} · <span class="mi">payments</span> $${Math.round(d[10]||0).toLocaleString('es-CO')}</div>
@@ -4287,6 +4548,8 @@ window.enviarReporteTelegram=async()=>{
 window.toast=function(msg,tipo){
   const t=document.getElementById('toast');
   t.textContent=msg;t.className='toast show '+(tipo||'');
+  const conMenu=[...document.querySelectorAll('.p2-nav')].some(n=>n.getBoundingClientRect().height>0);
+  t.style.bottom=conMenu?'':'calc(24px + env(safe-area-inset-bottom))';
   setTimeout(()=>t.className='toast',3500);
 };
 // PUV — Precio Unitario de Venta
@@ -4462,8 +4725,8 @@ function refrescarVistaP2(){
     ['ventas','domicilios','domicilios_inv'].forEach(clearCacheC); try{sessionStorage.removeItem('inv_cache');}catch(e){}
     if(visibleP2('app-inventario')){
       cargarInventario();
-      if(visibleP2('panel-ventas')){ if(visibleP2('vpanel-agenda'))cargarAgenda(); else if(visibleP2('vpanel-recientes'))cargarVentas(true); else if(visibleP2('vpanel-historial'))cargarVentasHistorial(); }
-      else if(visibleP2('panel-produccion'))cargarProduccion(true);
+      if(visibleP2('panel-ventas')){ if(visibleP2('vpanel-agenda'))cargarAgenda(); else if(visibleP2('vpanel-recientes'))cargarVentas(true); else if(visibleP2('vpanel-historial'))cargarVentasHistorial(); else if(visibleP2('vpanel-entregas'))cargarEntregas(); }
+      else if(visibleP2('panel-produccion')){ if(visibleP2('ppanel-pedidos'))cargarProduccion(true); else if(visibleP2('ppanel-proceso'))cargarTiempos(); }
       else if(visibleP2('panel-domicilios-inv'))cargarDomiciliosInv(true);
     } else if(visibleP2('app-domicilios')){ cargarDomicilios(true); }
     else if(visibleP2('app-contabilidad')){
@@ -4474,6 +4737,146 @@ function refrescarVistaP2(){
     }
   }catch(e){}
 }
+// ===== PRODUCCIÓN: PESTAÑAS =====
+window.setProdTab=t=>{
+  ['pedidos','compras','proceso','activos'].forEach(k=>{document.getElementById('ptab-'+k).classList.toggle('active',k===t);document.getElementById('ppanel-'+k).style.display=k===t?'block':'none';});
+  if(t==='pedidos')cargarProduccion();
+  if(t==='compras'){if(!document.getElementById('lista-insumos-prod').innerHTML)document.getElementById('lista-insumos-prod').innerHTML=spinnerHtml('Cargando compras...');cargarInsumos();}
+  if(t==='proceso')cargarTiempos();
+  if(t==='activos'){if(!document.getElementById('lista-activos-prod').innerHTML)document.getElementById('lista-activos-prod').innerHTML=spinnerHtml('Cargando activos...');cargarActivos();}
+};
+// ===== PRODUCCIÓN: TIEMPOS POR PRODUCTO =====
+const PASOS_BASE=[['Derretir la cera','MOD'],['Tinturar','MOD'],['Aplicar olor','MOD'],['Enmoldar','MOD'],['Curado hasta desmolde','MOD'],['Rechupe (aplicar más cera)','MOD'],['Empaquetado','MOI']];
+let tiemposProd='', tiemposEdit=[], tiemposLista=[];
+window.cargarTiempos=async()=>{
+  const box=document.getElementById('lista-tiempos');
+  if(!box.innerHTML)box.innerHTML=spinnerHtml('Cargando tiempos...');
+  if(!invProductos||invProductos.length<2){try{await cargarInventario();}catch(e){}}
+  await cargarTiemposData();
+  const prods=(invProductos||[]).slice(1).filter(x=>x&&x[0]);
+  tiemposLista=prods.map(x=>String(x[0]));
+  box.innerHTML=prods.length?prods.map((x,k)=>{
+    const h=horasTiempos(tiemposG[x[0]]); const ok=h&&h.totalTanda>0;
+    return `<button class="tiempo-card" onclick="abrirTiempos(tiemposLista[${k}])">
+      <div class="tiempo-foto">${x[4]?`<img src="${x[4]}" alt="">`:'<span class="mi">local_fire_department</span>'}</div>
+      <div class="tiempo-info"><div class="tiempo-nom">${escT(x[0])}</div>
+        <div class="tiempo-det">${ok?`<span class="mi">schedule</span> ${fmtHoras(h.totalTanda)}${h.unidades>1?' · '+h.unidades+' uds':''} · MOD ${fmtHoras(h.mod)} · MOI ${fmtHoras(h.moi)} por unidad`:'<span class="mi">add_circle</span> Sin tiempos estimados'}</div></div>
+      <span class="mi tiempo-ir">chevron_right</span></button>`;}).join(''):'<div class="p2-vacio">No hay productos en stock.</div>';
+};
+window.abrirTiempos=nombre=>{
+  tiemposProd=nombre;
+  const t=tiemposG&&tiemposG[nombre];
+  tiemposEdit=t?t.pasos.map(p=>({paso:p.paso,min:Number(p.min)||0,cat:p.cat==='MOI'?'MOI':'MOD',unidad:(Number(p.min)||0)>=120&&(Number(p.min)%60===0)?'h':'min'})):PASOS_BASE.map(([paso,cat])=>({paso,min:0,cat,unidad:paso.indexOf('Curado')===0?'h':'min'}));
+  document.getElementById('tiempos-unidades').value=t?t.unidades:1;
+  document.getElementById('tiempos-titulo').textContent=nombre;
+  pintarPasosTiempo(); abrirModal('modal-tiempos');
+};
+function pintarPasosTiempo(){
+  document.getElementById('tiempos-pasos').innerHTML=tiemposEdit.map((p,i)=>{
+    const v=p.unidad==='h'?+(p.min/60).toFixed(2):p.min;
+    return `<div class="paso-fila">
+      <input type="text" class="paso-nom" value="${escT(p.paso)}" placeholder="Paso" oninput="tiemposEdit[${i}].paso=this.value">
+      <div class="paso-fila2">
+        <input type="number" min="0" step="any" value="${v||''}" placeholder="0" oninput="setMinPaso(${i},this.value)">
+        <select onchange="setUnidadPaso(${i},this.value)"><option value="min"${p.unidad!=='h'?' selected':''}>min</option><option value="h"${p.unidad==='h'?' selected':''}>horas</option></select>
+        <div class="paso-cat">${['MOD','MOI'].map(c=>`<button class="${p.cat===c?'on':''}" onclick="tiemposEdit[${i}].cat='${c}';pintarPasosTiempo()">${c}</button>`).join('')}</div>
+        <button class="tarea-del" onclick="tiemposEdit.splice(${i},1);pintarPasosTiempo()" aria-label="Quitar paso"><span class="mi">delete</span></button>
+      </div></div>`;}).join('');
+  calcTiemposModal();
+}
+window.setMinPaso=(i,v)=>{const n=parseFloat(v)||0;tiemposEdit[i].min=tiemposEdit[i].unidad==='h'?Math.round(n*60):Math.round(n);calcTiemposModal();};
+window.setUnidadPaso=(i,u)=>{tiemposEdit[i].unidad=u;pintarPasosTiempo();};
+window.agregarPasoTiempo=()=>{tiemposEdit.push({paso:'',min:0,cat:'MOD',unidad:'min'});pintarPasosTiempo();};
+window.calcTiemposModal=()=>{
+  const u=Math.max(1,parseInt(document.getElementById('tiempos-unidades').value)||1);
+  const h=horasTiempos({unidades:u,pasos:tiemposEdit});
+  document.getElementById('tiempos-total').innerHTML=`<div><span>Desde que empiezan hasta que queda listo</span><b>${fmtHoras(h.totalTanda)}</b></div><div><span>Por unidad</span><b>MOD ${fmtHoras(h.mod)} · MOI ${fmtHoras(h.moi)}</b></div>`;
+};
+window.guardarTiempos=async()=>{
+  const u=Math.max(1,parseInt(document.getElementById('tiempos-unidades').value)||1);
+  const pasos=tiemposEdit.filter(p=>String(p.paso).trim()).map(p=>({paso:String(p.paso).trim(),min:Number(p.min)||0,cat:p.cat}));
+  const btn=document.getElementById('btn-guardar-tiempos'); btnLoading(btn,'Guardando...');
+  try{
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'guardarTiempos',producto:tiemposProd,pasos:JSON.stringify({unidades:u,pasos}),usuario:usuarioActual?usuarioActual.nombre:''})});
+    if(!tiemposG)tiemposG={}; tiemposG[tiemposProd]={unidades:u,pasos};
+    cerrarModal('modal-tiempos'); cargarTiempos(); toast('Tiempos guardados','success');
+  }catch(e){toast('No se pudieron guardar','error');}
+  btnReset(btn);
+};
+window.addEventListener('tr3db-cambio',e=>{if(e.detail==='Tiempos'){tiemposG=null;if(document.getElementById('ppanel-proceso')&&document.getElementById('ppanel-proceso').style.display==='block')cargarTiempos();if(prodActivo&&document.getElementById('app-contabilidad')&&document.getElementById('app-contabilidad').style.display!=='none')calcMOE();}if(e.detail==='Tarifas'){tarifasG=null;}});
+// ===== ACTIVOS: FOTO =====
+function pintarFotoActivo(foto){document.getElementById('activo-foto').value=foto||'';document.getElementById('activo-foto-btn').innerHTML=foto?`<img src="${foto}" alt="">`:'<span class="mi">add_a_photo</span>';}
+window.elegirFotoActivo=()=>{const i=document.getElementById('input-foto-activo');i.value='';i.click();};
+window.fotoActivoElegida=async inp=>{const f=inp.files&&inp.files[0];if(!f)return;try{pintarFotoActivo(await reducirFotoP2(f));}catch(e){toast('No se pudo leer la foto','error');}};
+// ===== MIS NOTAS (privadas) =====
+let misNotas=[], notaPEdit='';
+window.abrirMisNotas=()=>{cancelarEdicionNotaP();pintarMisNotas();abrirModal('modal-misnotas');cargarMisNotas();};
+async function cargarMisNotas(){
+  try{const r=await fetch(API+'?accion=notas_personales');const d=await r.json();const yo=miClaveTarea();misNotas=(Array.isArray(d)?d.slice(1):[]).filter(x=>x&&x[2]&&String(x[1])===yo).sort((a,b)=>String(idTarea(b[3])).localeCompare(String(idTarea(a[3]))));}catch(e){}
+  pintarMisNotas();
+}
+function pintarMisNotas(){
+  document.getElementById('misnotas-lista').innerHTML=misNotas.length?misNotas.map(n=>{const id=escT(idTarea(n[0]));const f=new Date(idTarea(n[3]));
+    return `<div class="notap"><div class="notap-txt" onclick="editarNotaP('${id}')">${escT(n[2])}</div><div class="notap-pie"><span>${isNaN(f)?'':f.toLocaleDateString('es-CO',{day:'numeric',month:'short'})}</span><span><button class="tarea-del" onclick="editarNotaP('${id}')" aria-label="Editar"><span class="mi">edit</span></button><button class="tarea-del" onclick="borrarNotaP('${id}')" aria-label="Eliminar"><span class="mi">delete</span></button></span></div></div>`;}).join(''):'<div class="p2-vacio">Aún no tienes notas.</div>';
+}
+window.editarNotaP=id=>{const n=misNotas.find(x=>idTarea(x[0])===id);if(!n)return;notaPEdit=id;document.getElementById('misnotas-texto').value=n[2];document.getElementById('btn-cancelar-notap').style.display='';document.getElementById('btn-guardar-notap').innerHTML='<span class="mi">check</span> Guardar cambios';document.getElementById('misnotas-texto').focus();};
+window.cancelarEdicionNotaP=()=>{notaPEdit='';document.getElementById('misnotas-texto').value='';document.getElementById('btn-cancelar-notap').style.display='none';document.getElementById('btn-guardar-notap').innerHTML='<span class="mi">check</span> Guardar nota';};
+window.guardarNotaP=async()=>{
+  const t=document.getElementById('misnotas-texto').value.trim(); if(!t){toast('Escribe la nota','error');return;}
+  const btn=document.getElementById('btn-guardar-notap'); btnLoading(btn,'Guardando...');
+  try{await fetch(API,{method:'POST',body:JSON.stringify(notaPEdit?{accion:'editarNotaP',id:notaPEdit,clave:miClaveTarea(),texto:t}:{accion:'crearNotaP',clave:miClaveTarea(),texto:t})});
+    btnReset(btn); cancelarEdicionNotaP(); await cargarMisNotas(); toast('Nota guardada','success');}
+  catch(e){btnReset(btn);toast('No se pudo guardar','error');}
+};
+window.borrarNotaP=async id=>{if(!confirm('¿Eliminar esta nota?'))return;try{await fetch(API,{method:'POST',body:JSON.stringify({accion:'eliminarNotaP',id,clave:miClaveTarea()})});if(notaPEdit===id)cancelarEdicionNotaP();await cargarMisNotas();}catch(e){toast('No se pudo eliminar','error');}};
+// ===== VENTAS: ENTREGAS =====
+let entregasTab='pend', entregasDatos=[];
+window.setEntregasTab=t=>{entregasTab=t;['pend','ok'].forEach(k=>document.getElementById('ent-tab-'+k).classList.toggle('active',k===t));renderEntregas();};
+window.cargarEntregas=async()=>{
+  const box=document.getElementById('lista-entregas');
+  if(!entregasDatos.length)box.innerHTML=spinnerHtml('Cargando entregas...');
+  try{clearCacheC('ventas');const r=await fetch(API+'?accion=ventas');const d=await r.json();entregasDatos=Array.isArray(d)?d:[];datosVentas=entregasDatos;setCacheC('ventas',d);}catch(e){}
+  renderEntregas();
+};
+function fechaEnt(v){if(!v)return null;const s=v instanceof Date?v.toISOString().slice(0,10):String(v).slice(0,10);const d=new Date(s+'T12:00:00');return isNaN(d)?null:d;}
+function renderEntregas(){
+  const hoy=new Date();hoy.setHours(12,0,0,0);
+  const pend=[],ok=[];
+  for(let i=1;i<entregasDatos.length;i++){const r=entregasDatos[i];if(!r||!r[1])continue;(r[11]==='Entregado'?ok:pend).push({i,r,fe:fechaEnt(r[8])});}
+  document.getElementById('ent-n-pend').textContent=pend.length?' '+pend.length:'';
+  document.getElementById('ent-n-ok').textContent=ok.length?' '+ok.length:'';
+  const estTxt=e=>e==='Producido'?'<span class="mi">check_circle</span> Listo':e==='Listo para enviar'?'<span class="mi">inventory_2</span> Listo para enviar':e==='En camino'?'<span class="mi">local_shipping</span> En camino':'<span class="mi">construction</span> Por producir';
+  const card=(it,acc)=>{const r=it.r,tot=(Number(r[9])||0)*(Number(r[2])||0)+(Number(r[10])||0);
+    const tipo=r[5]==='domicilio'?'<span class="mi">local_shipping</span> Domicilio':'<span class="mi">storefront</span> Recogida';
+    let cuando='';
+    if(acc){if(it.fe){const dd=Math.round((it.fe-hoy)/864e5);cuando=dd<0?`<span class="ent-atras">Atrasado ${-dd} día${dd===-1?'':'s'}</span>`:dd===0?'Hoy':dd===1?'Mañana':it.fe.toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'});}else cuando='Sin fecha';}
+    else{const fx=r[12]?new Date(r[12]):it.fe;cuando=fx&&!isNaN(fx)?'Entregado el '+fx.toLocaleDateString('es-CO',{day:'numeric',month:'short'}):'Entregado';}
+    return `<div class="agenda-card">
+      <div class="agenda-card-top"><div><div class="agenda-cliente">${escT(r[3]||'Cliente')}</div><div class="agenda-prod">${escT(r[1])} · ${r[2]}</div></div>${tot>0?`<div class="agenda-total">${fmt(tot)}</div>`:''}</div>
+      <div class="agenda-meta">${tipo} · <span class="mi">event</span> ${cuando}</div>
+      <div class="agenda-card-bot">${acc?`<span class="agenda-estado">${estTxt(r[11])}</span><button class="ent-btn" onclick="marcarEntregado(${it.i},this)"><span class="mi">task_alt</span> Entregado</button>`:`<span class="agenda-estado"><span class="mi">task_alt</span> Entregado</span>`}</div>
+    </div>`;};
+  let html='';
+  if(entregasTab==='pend'){
+    pend.sort((a,b)=>(a.fe?a.fe.getTime():9e15)-(b.fe?b.fe.getTime():9e15));
+    const grupos=[['Atrasados','history',pend.filter(x=>x.fe&&x.fe<hoy)],['Hoy','today',pend.filter(x=>x.fe&&x.fe.toDateString()===hoy.toDateString())],['Próximos','event_upcoming',pend.filter(x=>x.fe&&x.fe>hoy&&x.fe.toDateString()!==hoy.toDateString())],['Sin fecha','event_busy',pend.filter(x=>!x.fe)]];
+    grupos.forEach(([t,ic,arr])=>{if(arr.length)html+=`<div class="agenda-sec"><span class="mi">${ic}</span>${t}<b>${arr.length}</b></div><div class="agenda-items">${arr.map(x=>card(x,true)).join('')}</div>`;});
+    html=html||'<div class="p2-vacio">Todo está entregado.</div>';
+  }else{
+    ok.sort((a,b)=>{const fa=a.r[12]?new Date(a.r[12]):a.fe,fb=b.r[12]?new Date(b.r[12]):b.fe;return (fb?fb.getTime():0)-(fa?fa.getTime():0);});
+    html=ok.length?`<div class="agenda-items">${ok.slice(0,50).map(x=>card(x,false)).join('')}</div>`+(ok.length>50?'<p class="p2-sub" style="text-align:center;">Se muestran los 50 más recientes.</p>':''):'<div class="p2-vacio">Aún no hay entregas.</div>';
+  }
+  document.getElementById('lista-entregas').innerHTML=html;
+}
+window.marcarEntregado=async(i,btn)=>{
+  const r=entregasDatos[i]; if(!r)return;
+  if(!confirm('¿Marcar el pedido de '+(r[3]||'esta clienta')+' como entregado?'))return;
+  btnLoading(btn,'...');
+  try{await fetch(API,{method:'POST',body:JSON.stringify({accion:'actualizarEstadoDomicilio',estado:'Entregado',producto:r[1],cliente:r[3],telefono:r[4]||'',direccion:r[6]||'',zona:r[7]||'',fotoBase64:'',registradoPor:usuarioActual?usuarioActual.nombre:'',filaInv:i})});
+    ['ventas','domicilios','domicilios_inv'].forEach(clearCacheC); await cargarEntregas(); toast('Pedido entregado','success');}
+  catch(e){toast('No se pudo actualizar','error');btnReset(btn);}
+};
+
 // ===== FICHA TÉCNICA =====
 let invProductos=[], fichaIdx=null;
 const FICHA_CAMPOS=[
