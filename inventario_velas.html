@@ -560,6 +560,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .dinv-tipos .toggle-btn{display:flex;align-items:center;justify-content:center;gap:6px;}
 .dinv-tipos .toggle-btn b{font-weight:800;}
 .p2-tareas-btn{position:relative;}
+.reparto{background:#f3ebe9;border-radius:18px;padding:12px 14px;margin:0 0 16px;}
+.reparto-tit{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--texto);margin-bottom:6px;}
+.reparto-tit small{font-weight:600;color:var(--texto-mini);font-size:12px;}
+.reparto-fila{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #fff;}
+.reparto-fila.off .reparto-nom{opacity:.55;}
+.reparto-nom{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.reparto-nom b{font-size:14px;color:var(--texto);}
+.reparto-nom span{font-size:12px;color:var(--texto-suave);line-height:1.35;}
+.reparto-sw{margin:0;flex-direction:column;gap:3px;align-items:center;}
+.reparto-sw em{font-style:normal;font-size:10px;font-weight:700;color:var(--texto-mini);}
+.prod-por-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.asig-chip{display:inline-flex;align-items:center;gap:3px;background:#f3ebe9;color:#5c6d5d;border-radius:999px;padding:2px 9px 2px 6px;font-size:11px;font-weight:800;margin-bottom:4px;}
+.asig-chip.mio{background:#5c6d5d;color:#fff;}
+.asig-chip .mi{font-size:13px;}
+.prod-acc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.asig-pasar{border:1.5px solid var(--borde);background:#fff;color:#5c6d5d;border-radius:999px;padding:7px 12px;font:700 12px Karla,sans-serif;display:inline-flex;align-items:center;gap:4px;cursor:pointer;}
+.asig-pasar .mi{font-size:16px;}
 .nav-ico-wrap{position:relative;display:inline-flex;}
 .nav-badge{position:absolute;top:-5px;right:-10px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#dbc0bd;color:#5c6d5d;font:800 11px/18px Karla,sans-serif;font-style:normal;text-align:center;display:none;box-sizing:border-box;}
 .dom-aviso{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;background:#5c6d5d;color:#fff;border-radius:18px;padding:12px 14px;margin:0 0 14px;}
@@ -1257,8 +1274,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
         <div id="total-activos-prod" class="prod-total"></div>
       </div>
       <div id="ppanel-pedidos">
+      <div id="reparto-box"></div>
       <!-- Por producir -->
-      <div style="font-size:11px;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;padding-left:2px;"><span class="mi">construction</span> Por producir</div>
+      <div class="prod-por-head"><div style="font-size:11px;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:1px;padding-left:2px;"><span class="mi">construction</span> Por producir</div>
+        <div class="paso-cat" id="prod-filtro"><button id="pf-mios" onclick="setProdFiltro('mios')">Míos</button><button id="pf-todos" onclick="setProdFiltro('todos')">Todos</button></div></div>
       <div id="lista-por-producir"><div class="spinner-wrap"><div class="spinner"></div><div class="spinner-text">Cargando...</div></div></div>
       <!-- Separador -->
       <div style="height:1px;background:var(--borde);margin:16px 0;"></div>
@@ -1683,7 +1702,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     "Notas": "notas",
     "Tiempos": "tiempos",
     "Tarifas": "tarifas",
-    "NotasPersonales": "notas_personales"
+    "NotasPersonales": "notas_personales",
+    "Reparto": "reparto"
   };
   const GET_A_HOJA = {
     inventario: "InventarioTresense",
@@ -1696,7 +1716,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     notas: "Notas",
     tiempos: "Tiempos",
     tarifas: "Tarifas",
-    notas_personales: "NotasPersonales"
+    notas_personales: "NotasPersonales",
+    reparto: "Reparto"
   };
 
   // ---------- Autenticación con cuenta (correo y contraseña) ----------
@@ -1975,6 +1996,46 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
     }
   }
 
+  // ===== REPARTO DE PEDIDOS (columna 17 de Ventas = a quién le toca producirlo) =====
+  var REPARTO = ["natacha", "juliana"];
+  var REPARTO_NOM = { natacha: "Nata", juliana: "Juliana" };
+  function minutosPorUnidad_(ss) {
+    var m = {}, tot = 0, n = 0;
+    try {
+      var t = ss.getSheetByName("Tiempos").getDataRange().getValues();
+      for (var i = 1; i < t.length; i++) {
+        var o = {}; try { o = JSON.parse(t[i][1] || "{}"); } catch (e) {}
+        if (!o || !o.pasos) continue;
+        var u = Math.max(1, Number(o.unidades) || 1), sm = 0;
+        o.pasos.forEach(function (p) { sm += Number(p.min) || 0; });
+        if (sm > 0) { m[t[i][0]] = sm / u; tot += sm / u; n++; }
+      }
+    } catch (e) {}
+    return { m: m, prom: n ? tot / n : 0 };
+  }
+  function puntos_(mp, producto, cant) { cant = Number(cant) || 0; return mp.prom ? cant * (mp.m[producto] || mp.prom) : cant; }
+  function porProducir_(estado) { estado = String(estado || ""); return !estado || estado === "Pendiente"; }
+  function disponibles_(ss) {
+    var no = {};
+    try { var r = ss.getSheetByName("Reparto").getDataRange().getValues(); for (var i = 1; i < r.length; i++) if (String(r[i][1]) === "no") no[r[i][0]] = 1; } catch (e) {}
+    var l = REPARTO.filter(function (k) { return !no[k]; });
+    return l.length ? l : REPARTO.slice();
+  }
+  function elegirResponsable_(dV, mp, disp) {
+    var carga = {}, mes = {}, ahora = new Date();
+    disp.forEach(function (k) { carga[k] = 0; mes[k] = 0; });
+    for (var i = 1; i < dV.length; i++) {
+      var r = dV[i], k = r[16];
+      if (!r[1] || carga[k] === undefined) continue;
+      var pt = puntos_(mp, r[1], r[2]);
+      if (porProducir_(r[11])) carga[k] += pt;
+      else { var f = r[0] instanceof Date ? r[0] : new Date(r[0]); if (!isNaN(f) && f.getMonth() === ahora.getMonth() && f.getFullYear() === ahora.getFullYear()) mes[k] += pt; }
+    }
+    var mejor = disp[0];
+    disp.forEach(function (k) { if (carga[k] < carga[mejor] || (carga[k] === carga[mejor] && mes[k] < mes[mejor])) mejor = k; });
+    return mejor;
+  }
+
   function procesar(ss, params) {
     // ===== REGISTRAR VENTA =====
     if (!params.accion) {
@@ -1992,12 +2053,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
           var costoDomicilio = Number(params.costoDomicilio) || 0;
           var subtotal = precio * cantidad;
           var total = subtotal + costoDomicilio;
+          var asignadaV = elegirResponsable_(hVentas.getDataRange().getValues(), minutosPorUnidad_(ss), disponibles_(ss));
           hVentas.appendRow([
             new Date(), params.producto, cantidad, params.nombre || "", params.telefono || "",
             params.tipoEntrega || "", params.direccion || "", params.zonaEntrega || "",
             params.fechaEntrega || "", precio, costoDomicilio > 0 ? costoDomicilio : "",
-            "", "", params.registradoPor || "", params.nota || "", ""
+            "", "", params.registradoPor || "", params.nota || "", "", asignadaV
           ]);
+          avisar(asignadaV, "Nuevo pedido para producir", cantidad + " × " + params.producto + (params.nombre ? " · " + params.nombre : "") + (params.fechaEntrega ? "\nEntrega: " + fechaCorta(params.fechaEntrega) : ""));
           var emoji = nuevoStock <= minimo ? "🔴" : "🟢";
           var mensaje = emoji + " *Venta registrada*\n\nProducto: " + params.producto + "\nVendido: " + cantidad + " unidad(es)\nStock restante: *" + nuevoStock + "*\n";
           if (precio > 0) {
@@ -2405,6 +2468,53 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
         return jsonResponse({ ok: true });
       }
       return jsonResponse({ ok: false });
+    }
+
+    // ===== REPARTO: acciones =====
+    if (params.accion === "repartirPendientes") {
+      var hRp = ss.getSheetByName("Ventas");
+      var dRp = hRp.getDataRange().getValues();
+      var mpR = minutosPorUnidad_(ss), dispR = disponibles_(ss), nuevos = {}, nR = 0;
+      var sinAsignar = [];
+      for (var rp = 1; rp < dRp.length; rp++) if (dRp[rp][1] && porProducir_(dRp[rp][11]) && REPARTO.indexOf(dRp[rp][16]) < 0) sinAsignar.push(rp);
+      sinAsignar.sort(function (a, b) { return String(dRp[a][8] || "9999").localeCompare(String(dRp[b][8] || "9999")); });
+      sinAsignar.forEach(function (fila) {
+        var k = elegirResponsable_(dRp, mpR, dispR);
+        hRp.getRange(fila + 1, 17).setValue(k); dRp[fila][16] = k;
+        nuevos[k] = (nuevos[k] || 0) + 1; nR++;
+      });
+      Object.keys(nuevos).forEach(function (k) { avisar(k, "Pedidos para producir", "Te asignaron " + nuevos[k] + (nuevos[k] === 1 ? " pedido" : " pedidos") + " para producir."); });
+      if (nR) registrarActividad(params.registradoPor, "Reparto de pedidos", nR + " pedidos", JSON.stringify(nuevos));
+      return jsonResponse({ ok: true, repartidos: nR });
+    }
+    if (params.accion === "reasignarPedido") {
+      if (REPARTO.indexOf(params.asignada) < 0) return jsonResponse({ ok: false });
+      var hRa = ss.getSheetByName("Ventas");
+      var dRa = hRa.getDataRange().getValues();
+      var fRa = Number(params.filaInv);
+      if (!(fRa > 0 && fRa < dRa.length && dRa[fRa][1] === params.producto && dRa[fRa][3] === params.cliente)) return jsonResponse({ ok: false });
+      hRa.getRange(fRa + 1, 17).setValue(params.asignada);
+      avisar(params.asignada, "Te pasaron un pedido", dRa[fRa][2] + " × " + dRa[fRa][1] + (dRa[fRa][3] ? " · " + dRa[fRa][3] : ""));
+      registrarActividad(params.registradoPor, "Pedido reasignado", dRa[fRa][1], "Ahora: " + REPARTO_NOM[params.asignada]);
+      return jsonResponse({ ok: true });
+    }
+    if (params.accion === "setDisponible") {
+      if (REPARTO.indexOf(params.clave) < 0) return jsonResponse({ ok: false });
+      var hDi = ss.getSheetByName("Reparto");
+      var dDi = hDi.getDataRange().getValues(), filaDi = -1;
+      for (var di2 = 1; di2 < dDi.length; di2++) if (dDi[di2][0] === params.clave) filaDi = di2;
+      var valDi = params.disponible === "no" ? "no" : "si";
+      if (filaDi > 0) { hDi.getRange(filaDi + 1, 2).setValue(valDi); hDi.getRange(filaDi + 1, 3).setValue(new Date().toISOString()); }
+      else hDi.appendRow([params.clave, valDi, new Date().toISOString()]);
+      var movidos = 0;
+      if (valDi === "no" && params.pasarPendientes) {
+        var otra = REPARTO.filter(function (k) { return k !== params.clave; })[0];
+        var hVd = ss.getSheetByName("Ventas"), dVd = hVd.getDataRange().getValues();
+        for (var vd = 1; vd < dVd.length; vd++) if (dVd[vd][1] && dVd[vd][16] === params.clave && porProducir_(dVd[vd][11])) { hVd.getRange(vd + 1, 17).setValue(otra); movidos++; }
+        if (movidos) avisar(otra, "Pedidos para producir", "Te pasaron " + movidos + (movidos === 1 ? " pedido" : " pedidos") + " de " + REPARTO_NOM[params.clave] + ".");
+      }
+      registrarActividad(params.registradoPor, "Disponibilidad", REPARTO_NOM[params.clave], valDi === "no" ? "No disponible" : "Disponible");
+      return jsonResponse({ ok: true, movidos: movidos });
     }
 
     // ===== PRODUCCIÓN: TIEMPOS POR PRODUCTO =====
@@ -3655,13 +3765,70 @@ window.cargarProduccion=async(force)=>{
     const d=await r.json();
     prodDatos=d;
     setCacheC('produccion',d);
+    if(!tiemposG)await cargarTiemposData();
+    await cargarRepartoDisp();
+    const sinAsignar=d.some((x,i)=>i>0&&x&&x[1]&&x[2]&&(!x[11]||x[11]==='Pendiente')&&!REP_NOM[x[16]]);
+    if(sinAsignar&&!repartiendo&&usuarioActual){
+      repartiendo=true;
+      try{const rr=await fetch(API,{method:'POST',body:JSON.stringify({accion:'repartirPendientes',registradoPor:usuarioActual.nombre})});const jj=await rr.json().catch(()=>({}));
+        if(jj.repartidos){repartiendo=false;toast(jj.repartidos+(jj.repartidos===1?' pedido repartido':' pedidos repartidos'),'success');return cargarProduccion(true);}}catch(e){}
+      repartiendo=false;
+    }
     renderProduccion(d);
   }catch(e){document.getElementById('lista-por-producir').innerHTML='<div style="text-align:center;padding:16px;color:#c9908a;">Error cargando.</div>';}
+};
+
+// ===== REPARTO (cliente) =====
+const REP_NOM={natacha:'Nata',juliana:'Juliana'};
+let repartoDisp={natacha:'si',juliana:'si'}, prodFiltro='', repartiendo=false;
+function minUnidadCliente(){const m={};let tot=0,n=0;if(tiemposG)Object.keys(tiemposG).forEach(k=>{const t=tiemposG[k];if(!t)return;let s=0;t.pasos.forEach(p=>s+=Number(p.min)||0);if(s>0){m[k]=s/t.unidades;tot+=s/t.unidades;n++;}});return {m,prom:n?tot/n:0};}
+function puntosCliente(mp,prod,cant){cant=Number(cant)||0;return mp.prom?cant*(mp.m[prod]||mp.prom):cant;}
+async function cargarRepartoDisp(){try{const r=await fetch(API+'?accion=reparto');const d=await r.json();(Array.isArray(d)?d.slice(1):[]).forEach(x=>{if(x&&REP_NOM[x[0]])repartoDisp[x[0]]=x[1]==='no'?'no':'si';});}catch(e){}}
+function pintarReparto(datos){
+  const box=document.getElementById('reparto-box'); if(!box)return;
+  const mp=minUnidadCliente(), conTiempo=mp.prom>0, ahora=new Date();
+  const est={natacha:{pend:0,pendU:0,mes:0,mesU:0},juliana:{pend:0,pendU:0,mes:0,mesU:0}};
+  for(let i=1;i<datos.length;i++){const r=datos[i];if(!r||!r[1]||!est[r[16]])continue;const e=est[r[16]];const pt=puntosCliente(mp,r[1],r[2]),u=Number(r[2])||0;const st=String(r[11]||'');
+    if(!st||st==='Pendiente'){e.pend+=pt;e.pendU+=u;}else{const f=new Date(r[0]);if(!isNaN(f)&&f.getMonth()===ahora.getMonth()&&f.getFullYear()===ahora.getFullYear()){e.mes+=pt;e.mesU+=u;}}}
+  const fmtT=m=>fmtHoras(m/60);
+  box.innerHTML=`<div class="reparto">
+    <div class="reparto-tit"><span class="mi">balance</span> Reparto de pedidos <small>${conTiempo?'por tiempo de trabajo':'por unidades'}</small></div>
+    ${['natacha','juliana'].map(k=>{const e=est[k],on=repartoDisp[k]!=='no';return `<div class="reparto-fila${on?'':' off'}">
+      <div class="reparto-nom"><b>${REP_NOM[k]}</b><span>${e.pendU} uds pendientes${conTiempo?' · '+fmtT(e.pend):''} · este mes ${e.mesU} uds${conTiempo?' · '+fmtT(e.mes):''}</span></div>
+      <label class="cal-switch reparto-sw" title="${on?'Disponible':'No disponible'}"><input type="checkbox" ${on?'checked':''} onchange="cambiarDisponible('${k}',this)"><span class="cal-switch-ui"></span><em>${on?'Disponible':'No disponible'}</em></label>
+    </div>`;}).join('')}
+  </div>`;
+}
+window.cambiarDisponible=async(k,chk)=>{
+  const quiere=chk.checked?'si':'no'; let pasar=false;
+  if(quiere==='no'){
+    const pend=(prodDatos||[]).filter((r,i)=>i>0&&r&&r[1]&&r[16]===k&&(!r[11]||r[11]==='Pendiente')).length;
+    const otra=k==='natacha'?'Juliana':'Nata';
+    if(!confirm(REP_NOM[k]+' quedará como no disponible y los pedidos nuevos irán a '+otra+'.'+(pend?'\n\n¿Pasar también sus '+pend+' pedidos pendientes a '+otra+'?\n(Aceptar = sí, Cancelar = no cambiar nada)':''))){chk.checked=true;return;}
+    pasar=pend>0;
+  }
+  chk.disabled=true;
+  try{const r=await fetch(API,{method:'POST',body:JSON.stringify({accion:'setDisponible',clave:k,disponible:quiere,pasarPendientes:pasar,registradoPor:usuarioActual?usuarioActual.nombre:''})});const j=await r.json().catch(()=>({}));
+    repartoDisp[k]=quiere; toast(quiere==='no'?REP_NOM[k]+' no disponible'+(j.movidos?' · '+j.movidos+' pedidos pasados':''):REP_NOM[k]+' disponible de nuevo','success'); cargarProduccion(true);}
+  catch(e){toast('No se pudo cambiar','error');chk.checked=!chk.checked;}
+  chk.disabled=false;
+};
+window.setProdFiltro=f=>{prodFiltro=f;['mios','todos'].forEach(k=>document.getElementById('pf-'+k).classList.toggle('on',k===f));if(prodDatos)renderProduccion(prodDatos);};
+window.pasarPedido=async(i,a,btn)=>{
+  const d=prodDatos[i]; if(!d)return;
+  btnLoading(btn,'...');
+  try{const r=await fetch(API,{method:'POST',body:JSON.stringify({accion:'reasignarPedido',filaInv:i,producto:d[1],cliente:d[3],asignada:a,registradoPor:usuarioActual?usuarioActual.nombre:''})});const j=await r.json().catch(()=>({ok:true}));
+    if(j.ok===false)throw new Error('x'); toast('Pedido pasado a '+REP_NOM[a],'success'); cargarProduccion(true);}
+  catch(e){toast('No se pudo pasar el pedido','error');btnReset(btn);}
 };
 
 function renderProduccion(datos){
   const porProducir=[], listos=[];
   const hoy=new Date();
+  const yo=miClaveTarea();
+  if(!prodFiltro){prodFiltro=REP_NOM[yo]?'mios':'todos';}
+  const fbox=document.getElementById('prod-filtro'); if(fbox){fbox.style.display=REP_NOM[yo]?'':'none';['mios','todos'].forEach(k=>document.getElementById('pf-'+k).classList.toggle('on',k===prodFiltro));}
+  pintarReparto(datos);
 
   for(let i=1;i<datos.length;i++){
     const d=datos[i];
@@ -3670,9 +3837,9 @@ function renderProduccion(datos){
     if(estado==='Entregado'||estado==='En camino')continue;
     const fechaEntRaw=d[8]?d[8].toString():'';
     const fechaEnt=fechaEntRaw?new Date(fechaEntRaw.substring(0,10)+'T12:00:00'):null;
-    const item={idx:i, producto:d[1], cantidad:d[2], cliente:d[3]||'', fechaEnt, nota:d[14]||'', estado, tipo:d[5]||''};
+    const item={idx:i, producto:d[1], cantidad:d[2], cliente:d[3]||'', fechaEnt, nota:d[14]||'', estado, tipo:d[5]||'', asig:REP_NOM[d[16]]?d[16]:''};
     if(estado==='Producido'||estado==='Listo para enviar') listos.push(item);
-    else porProducir.push(item);
+    else if(!(prodFiltro==='mios'&&REP_NOM[yo]&&item.asig&&item.asig!==yo)) porProducir.push(item);
   }
 
   // Ordenar por fecha más próxima
@@ -3693,10 +3860,12 @@ function renderProduccion(datos){
           ${badgeListo}
           <button class="icon-btn" style="font-size:12px;color:var(--texto-suave);" onclick="regresarAProducir(${p.idx},this)"><span class="mi">undo</span> Regresar</button>
         </div>`
-      :`<button class="icon-btn" style="background:var(--verde);color:#fff;border-color:var(--verde);transition:all 0.2s;" onclick="marcarProducido(${p.idx},this)"><span class="mi">check_circle</span> Listo</button>`;
+      :`<div class="prod-acc"><button class="icon-btn" style="background:var(--verde);color:#fff;border-color:var(--verde);transition:all 0.2s;" onclick="marcarProducido(${p.idx},this)"><span class="mi">check_circle</span> Listo</button>
+          ${p.asig?`<button class="asig-pasar" onclick="pasarPedido(${p.idx},'${p.asig==='natacha'?'juliana':'natacha'}',this)"><span class="mi">swap_horiz</span> Pasar a ${p.asig==='natacha'?'Juliana':'Nata'}</button>`:''}</div>`;
     return `<div class="h-item">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
         <div>
+          ${p.asig?`<span class="asig-chip${p.asig===miClaveTarea()?' mio':''}"><span class="mi">person</span> ${REP_NOM[p.asig]}</span>`:''}
           <div class="h-producto">${p.producto}</div>
           <div style="font-size:13px;color:var(--verde);font-weight:600;">× ${p.cantidad} uds</div>
           <div style="font-size:12px;color:var(--texto-suave);margin-top:1px;"><span class="mi">person</span> ${p.cliente} · ${p.tipo==='domicilio'?'<span class="mi">local_shipping</span> Domicilio':'<span class="mi">storefront</span> Recogida'}</div>
@@ -3729,7 +3898,7 @@ window.marcarProducido=async function(i,btnEl){
       estado:'Producido',
       producto:d[1], cliente:d[3], telefono:d[4]||'',
       direccion:d[6]||'', zona:d[7]||'',
-      fotoBase64:'', registradoPor:usuarioActual?usuarioActual.nombre:''
+      fotoBase64:'', registradoPor:usuarioActual?usuarioActual.nombre:'', filaInv:i
     })});
     clearCacheC('produccion'); clearCacheC('domicilios_inv'); clearCacheC('domicilios');
     await cargarProduccion(true);
@@ -3747,7 +3916,7 @@ window.regresarAProducir=async function(i,btnEl){
       estado:'Pendiente',
       producto:d[1], cliente:d[3], telefono:d[4]||'',
       direccion:d[6]||'', zona:d[7]||'',
-      fotoBase64:'', registradoPor:usuarioActual?usuarioActual.nombre:''
+      fotoBase64:'', registradoPor:usuarioActual?usuarioActual.nombre:'', filaInv:i
     })});
     clearCacheC('produccion'); clearCacheC('domicilios_inv'); clearCacheC('domicilios');
     await cargarProduccion(true);
@@ -3776,14 +3945,15 @@ window.setDinvFiltro=filtro=>{
   renderDinvHistorial();
 };
 
+let dinvV=[];
 window.cargarDomiciliosInv=async(force)=>{
   const cached=getCacheC('domicilios_inv');
-  if(cached&&!force){window._dinvDatos=cached;datosInv=cached;renderDinvPendientes();return;}
+  if(cached&&!force){window._dinvDatos=cached;dinvV=cached;renderDinvPendientes();return;}
   document.getElementById('dinv-lista-pendientes').innerHTML=spinnerHtml('Cargando...');
   try{
     const r=await fetch(API+'?accion=ventas');
     const d=await r.json();
-    window._dinvDatos=d; datosInv=d;
+    window._dinvDatos=d; dinvV=d;
     setCacheC('domicilios_inv',d);
     renderDinvPendientes();
   }catch(e){document.getElementById('dinv-lista-pendientes').innerHTML='<div style="text-align:center;padding:16px;color:#c9908a;">Error.</div>';}
@@ -3795,38 +3965,38 @@ function dinvContadores(n){}
 function renderDinvPendientes(){
   const estados=['Pendiente','Listo para enviar','En camino'];
   let html='', count=0; const nTipo={domicilio:0,recogida:0};
-  for(let i=1;i<datosInv.length;i++){
-    if(!datosInv[i][0]||!datosInv[i][1])continue;
-    const tipoEnt=datosInv[i][5]||'';
+  for(let i=1;i<dinvV.length;i++){
+    if(!dinvV[i][0]||!dinvV[i][1])continue;
+    const tipoEnt=dinvV[i][5]||'';
     if(tipoEnt!=='domicilio'&&tipoEnt!=='recogida')continue;
-    const estado=(datosInv[i][11]&&typeof datosInv[i][11]==='string'&&datosInv[i][11].indexOf('T')===-1)?datosInv[i][11]:'Pendiente';
+    const estado=(dinvV[i][11]&&typeof dinvV[i][11]==='string'&&dinvV[i][11].indexOf('T')===-1)?dinvV[i][11]:'Pendiente';
     if(estado==='Entregado')continue;
     nTipo[tipoEnt]++;
     if(tipoEnt!==dinvTipo)continue;
     count++;
-    const fechaEnt=datosInv[i][8]?new Date(datosInv[i][8].toString().substring(0,10)+'T12:00:00'):null;
+    const fechaEnt=dinvV[i][8]?new Date(dinvV[i][8].toString().substring(0,10)+'T12:00:00'):null;
     const fechaLabel=fechaEnt?fechaEnt.toLocaleDateString('es-CO',{weekday:'short',day:'2-digit',month:'short'}):'Sin fecha';
     const esHoy=fechaEnt&&fechaEnt.toDateString()===new Date().toDateString();
     const badgeColor=estado==='Producido'?'badge-amarillo':estado==='En camino'?'badge-amarillo':'badge-rosado';
     const estadoLabel=estado==='Producido'?'<span class="mi">check_circle</span> Listo':estado;
     const tipoLabel=tipoEnt==='domicilio'?'<span class="mi">local_shipping</span> Domicilio':'<span class="mi">storefront</span> Recogida';
     html+=`<div class="h-item">
-      <div style="font-size:10px;color:var(--texto-mini);margin-bottom:0;">Creación: ${new Date(datosInv[i][0]).toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'})}</div>
+      <div style="font-size:10px;color:var(--texto-mini);margin-bottom:0;">Creación: ${new Date(dinvV[i][0]).toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'})}</div>
       <div class="h-top">
-        <span class="h-producto">${datosInv[i][3]||'Cliente'}</span>
+        <span class="h-producto">${dinvV[i][3]||'Cliente'}</span>
         <div style="display:flex;flex-direction:row;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
           <span class="badge ${tipoEnt==='domicilio'?'badge-rosado':'badge-verde'}">${tipoLabel}</span>
           <span class="badge ${badgeColor}">${estadoLabel||estado}</span>
         </div>
       </div>
-      <div style="font-size:12px;color:var(--texto-suave);margin-top:2px;"><span class="mi">spa</span> ${datosInv[i][1]} · ${datosInv[i][2]} uds</div>
-      <div style="font-size:12px;color:var(--texto-suave);"><span class="mi">call</span> ${datosInv[i][4]||''}</div>
-      ${(datosInv[i][6]||datosInv[i][7])?`<div style="font-size:12px;color:var(--verde);margin-top:3px;"><span class="mi">location_on</span> ${datosInv[i][6]||''} ${datosInv[i][7]?'· <span class="mi">map</span> '+datosInv[i][7]:''}</div>`:''}
+      <div style="font-size:12px;color:var(--texto-suave);margin-top:2px;"><span class="mi">spa</span> ${dinvV[i][1]} · ${dinvV[i][2]} uds</div>
+      <div style="font-size:12px;color:var(--texto-suave);"><span class="mi">call</span> ${dinvV[i][4]||''}</div>
+      ${(dinvV[i][6]||dinvV[i][7])?`<div style="font-size:12px;color:var(--verde);margin-top:3px;"><span class="mi">location_on</span> ${dinvV[i][6]||''} ${dinvV[i][7]?'· <span class="mi">map</span> '+dinvV[i][7]:''}</div>`:''}
       <div style="font-size:12px;color:var(--texto-suave);"><span class="mi">event</span> ${fechaLabel}${esHoy?' · <strong style="color:var(--verde);">Hoy</strong>':''}</div>
-      ${datosInv[i][15]?`<div style="font-size:12px;color:var(--texto-suave);margin-top:4px;font-style:italic;"><span class="mi">sticky_note_2</span> ${datosInv[i][15]}</div>`:''}
+      ${dinvV[i][15]?`<div style="font-size:12px;color:var(--texto-suave);margin-top:4px;font-style:italic;"><span class="mi">sticky_note_2</span> ${dinvV[i][15]}</div>`:''}
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
         <div id="panel-dom-${i}" style="display:none;margin-top:8px;background:var(--crema);border-radius:12px;padding:12px;">
-          <div class="form-group" style="margin-bottom:8px;"><label class="form-label" style="font-size:12px;"><span class="mi">sticky_note_2</span> Nota para el domiciliario</label><textarea id="nota-dom-${i}" style="width:100%;padding:10px;border:1.5px solid var(--borde);border-radius:10px;font-size:14px;resize:none;height:60px;background:var(--blanco);font-family:inherit;">${datosInv[i][15]||''}</textarea></div>
+          <div class="form-group" style="margin-bottom:8px;"><label class="form-label" style="font-size:12px;"><span class="mi">sticky_note_2</span> Nota para el domiciliario</label><textarea id="nota-dom-${i}" style="width:100%;padding:10px;border:1.5px solid var(--borde);border-radius:10px;font-size:14px;resize:none;height:60px;background:var(--blanco);font-family:inherit;">${dinvV[i][15]||''}</textarea></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             ${tipoEnt==='domicilio'&&estado!=='Entregado'&&estado!=='En camino'?'<button class=\"btn btn-verde\" style=\"margin-top:0;padding:10px;\" onclick=\"guardarNotaListoEnviar('+i+',this)\"><span class="mi">inventory_2</span> Listo para enviar</button>':''}
             ${tipoEnt==='recogida'&&estado!=='Entregado'?'<button class=\"btn btn-verde\" style=\"margin-top:0;padding:10px;\" onclick=\"guardarNotaEntregado('+i+',this)\"><span class="mi">check_circle</span> Entregado</button>':''}
@@ -3847,29 +4017,29 @@ function renderDinvHistorial(){
   const ahora=new Date();
   const hoy=ahora.toDateString();
   let html='', totalEntregas=0, totalDom=0; const nTipoH={domicilio:0,recogida:0};
-  for(let i=1;i<datosInv.length;i++){
-    if(!datosInv[i][0]||!datosInv[i][1])continue;
-    const tipoH=datosInv[i][5]||'';
+  for(let i=1;i<dinvV.length;i++){
+    if(!dinvV[i][0]||!dinvV[i][1])continue;
+    const tipoH=dinvV[i][5]||'';
     if(tipoH!=='domicilio'&&tipoH!=='recogida')continue;
-    const estadoH=(datosInv[i][11]&&typeof datosInv[i][11]==='string'&&datosInv[i][11].indexOf('T')===-1)?datosInv[i][11]:'';
+    const estadoH=(dinvV[i][11]&&typeof dinvV[i][11]==='string'&&dinvV[i][11].indexOf('T')===-1)?dinvV[i][11]:'';
     if(estadoH!=='Entregado')continue;
-    const fv=new Date(datosInv[i][0]);
+    const fv=new Date(dinvV[i][0]);
     if(dinvFiltro==='hoy'&&fv.toDateString()!==hoy)continue;
     if(dinvFiltro==='semana'&&(ahora-fv)/(1000*60*60*24)>7)continue;
     if(dinvFiltro==='mes'&&(ahora-fv)/(1000*60*60*24)>30)continue;
     nTipoH[tipoH]++;
     if(tipoH!==dinvTipo)continue;
     totalEntregas++;
-    totalDom+=datosInv[i][10]||0;
+    totalDom+=dinvV[i][10]||0;
     const fecha=fv.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'});
     html+=`<div class="h-item">
-      <div style="font-size:10px;color:var(--texto-mini);margin-bottom:0;">Creación: ${new Date(datosInv[i][0]).toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'})}</div>
+      <div style="font-size:10px;color:var(--texto-mini);margin-bottom:0;">Creación: ${new Date(dinvV[i][0]).toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'})}</div>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-        <span style="font-size:15px;font-weight:700;color:var(--texto);">${datosInv[i][3]||'Cliente'}</span>
+        <span style="font-size:15px;font-weight:700;color:var(--texto);">${dinvV[i][3]||'Cliente'}</span>
         <span class="badge badge-verde"><span class="mi">check_circle</span> Entregado</span>
       </div>
-      <div style="font-size:12px;color:var(--texto-suave);margin-top:4px;"><span class="mi">spa</span> ${datosInv[i][1]} · ${tipoH==='domicilio'?'<span class="mi">local_shipping</span> Domicilio':'<span class="mi">storefront</span> Recogida'} · <span class="mi">event</span> ${fecha}</div>
-      ${tipoH==='domicilio'?`<div style="font-size:12px;color:var(--texto-suave);margin-top:2px;"><span class="mi">location_on</span> ${datosInv[i][8]||''} ${datosInv[i][11]?'· '+datosInv[i][11]:''}</div><div style="font-size:12px;color:var(--verde);margin-top:2px;"><span class="mi">payments</span> ${fmt(datosInv[i][10]||0)}</div>`:''}
+      <div style="font-size:12px;color:var(--texto-suave);margin-top:4px;"><span class="mi">spa</span> ${dinvV[i][1]} · ${tipoH==='domicilio'?'<span class="mi">local_shipping</span> Domicilio':'<span class="mi">storefront</span> Recogida'} · <span class="mi">event</span> ${fecha}</div>
+      ${tipoH==='domicilio'?`<div style="font-size:12px;color:var(--texto-suave);margin-top:2px;"><span class="mi">location_on</span> ${dinvV[i][6]||''} ${dinvV[i][7]?'· '+dinvV[i][7]:''}</div><div style="font-size:12px;color:var(--verde);margin-top:2px;"><span class="mi">payments</span> ${fmt(dinvV[i][10]||0)}</div>`:''}
     </div>`;
   }
   dinvContadores(nTipoH);
@@ -3905,26 +4075,26 @@ window.togglePanelDom=function(i){
 };
 
 window.soloNota=async function(i,btnEl){
-  var d=datosInv[i];
+  var d=dinvV[i];
   var nota=document.getElementById('nota-dom-'+i).value.trim();
   if(btnEl)btnLoading(btnEl,'Guardando...');
   try{
-    await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarVenta',producto:d[1],clienteOriginal:d[3],cliente:d[3],notaDomicilio:nota,registradoPor:usuarioActual?usuarioActual.nombre:''})});
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarVenta',producto:d[1],clienteOriginal:d[3],cliente:d[3],notaDomicilio:nota,registradoPor:usuarioActual?usuarioActual.nombre:'',filaInv:i})});
     document.getElementById('panel-dom-'+i).style.display='none';
-    if(datosInv[i]) datosInv[i][15]=nota;
+    if(dinvV[i]) dinvV[i][15]=nota;
     clearCacheC('domicilios_inv');
     toast('Nota guardada','success');
   }catch(e){toast('Error','error');if(btnEl)btnReset(btnEl);}
 };
 
 window.guardarNotaListoEnviar=async function(i,btnEl){
-  var d=datosInv[i];
+  var d=dinvV[i];
   var nota=document.getElementById('nota-dom-'+i).value.trim();
   if(btnEl)btnLoading(btnEl,'Guardando...');
   try{
-    if(nota) await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarVenta',producto:d[1],clienteOriginal:d[3],cliente:d[3],notaDomicilio:nota,registradoPor:usuarioActual?usuarioActual.nombre:''})});
-    await fetch(API,{method:'POST',body:JSON.stringify({accion:'actualizarEstadoDomicilio',estado:'Listo para enviar',producto:d[1],cliente:d[3],telefono:d[4]||'',direccion:d[6]||'',zona:d[7]||'',fotoBase64:'',registradoPor:usuarioActual?usuarioActual.nombre:''})});
-    if(nota&&datosInv[i]) datosInv[i][15]=nota;
+    if(nota) await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarVenta',producto:d[1],clienteOriginal:d[3],cliente:d[3],notaDomicilio:nota,registradoPor:usuarioActual?usuarioActual.nombre:'',filaInv:i})});
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'actualizarEstadoDomicilio',estado:'Listo para enviar',producto:d[1],cliente:d[3],telefono:d[4]||'',direccion:d[6]||'',zona:d[7]||'',fotoBase64:'',registradoPor:usuarioActual?usuarioActual.nombre:'',filaInv:i})});
+    if(nota&&dinvV[i]) dinvV[i][15]=nota;
     clearCacheC('domicilios_inv'); clearCacheC('domicilios'); clearCacheC('produccion');
     await cargarDomiciliosInv(true);
     toast('Nota guardada y listo para enviar','success');
@@ -3932,13 +4102,13 @@ window.guardarNotaListoEnviar=async function(i,btnEl){
 };
 
 window.guardarNotaEntregado=async function(i,btnEl){
-  var d=datosInv[i];
+  var d=dinvV[i];
   var nota=document.getElementById('nota-dom-'+i).value.trim();
   if(btnEl)btnLoading(btnEl,'Guardando...');
   try{
-    if(nota) await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarVenta',producto:d[1],clienteOriginal:d[3],cliente:d[3],notaDomicilio:nota,registradoPor:usuarioActual?usuarioActual.nombre:''})});
-    await fetch(API,{method:'POST',body:JSON.stringify({accion:'actualizarEstadoDomicilio',estado:'Entregado',producto:d[1],cliente:d[3],telefono:d[4]||'',direccion:d[6]||'',zona:d[7]||'',fotoBase64:'',registradoPor:usuarioActual?usuarioActual.nombre:''})});
-    if(nota&&datosInv[i]) datosInv[i][15]=nota;
+    if(nota) await fetch(API,{method:'POST',body:JSON.stringify({accion:'editarVenta',producto:d[1],clienteOriginal:d[3],cliente:d[3],notaDomicilio:nota,registradoPor:usuarioActual?usuarioActual.nombre:'',filaInv:i})});
+    await fetch(API,{method:'POST',body:JSON.stringify({accion:'actualizarEstadoDomicilio',estado:'Entregado',producto:d[1],cliente:d[3],telefono:d[4]||'',direccion:d[6]||'',zona:d[7]||'',fotoBase64:'',registradoPor:usuarioActual?usuarioActual.nombre:'',filaInv:i})});
+    if(nota&&dinvV[i]) dinvV[i][15]=nota;
     clearCacheC('domicilios_inv'); clearCacheC('domicilios'); clearCacheC('produccion');
     await cargarDomiciliosInv(true);
     toast('Nota guardada y entregado','success');
@@ -4257,19 +4427,19 @@ window.generarReporteDinv=()=>{
   const mesNombre=refDate.toLocaleDateString('es-CO',{month:'long',year:'numeric'});
   let totalDomicilios=0, totalRecogidas=0, totalCostoDom=0;
   const porZona={};
-  for(let i=1;i<datosInv.length;i++){
-    if(!datosInv[i][0]||!datosInv[i][3]||!datosInv[i][4])continue;
-    const tipoE=datosInv[i][7]||'';
+  for(let i=1;i<dinvV.length;i++){
+    if(!dinvV[i][0]||!dinvV[i][3]||!dinvV[i][4])continue;
+    const tipoE=dinvV[i][5]||'';
     if(tipoE!=='domicilio'&&tipoE!=='recogida')continue;
-    const estadoE=(datosInv[i][15]&&typeof datosInv[i][15]==='string'&&datosInv[i][15].indexOf('T')===-1)?datosInv[i][15]:'';
+    const estadoE=(dinvV[i][11]&&typeof dinvV[i][11]==='string'&&dinvV[i][11].indexOf('T')===-1)?dinvV[i][11]:'';
     if(estadoE!=='Entregado')continue;
-    const fv=new Date(datosInv[i][0]);
+    const fv=new Date(dinvV[i][0]);
     if(fv.getMonth()!==mes||fv.getFullYear()!==anio)continue;
     if(tipoE==='domicilio'){
       totalDomicilios++;
-      const dom=datosInv[i][10]||0;
+      const dom=Number(dinvV[i][10])||0;
       totalCostoDom+=dom;
-      const zona=datosInv[i][11]||'Sin zona';
+      const zona=dinvV[i][7]||'Sin zona';
       if(!porZona[zona])porZona[zona]={count:0,total:0};
       porZona[zona].count++; porZona[zona].total+=dom;
     } else {
@@ -4315,13 +4485,13 @@ window.generarReporteDom=()=>{
   let totalEntregas=0, totalDom=0;
   const porZona={};
   for(let i=1;i<domDatosGlobal.length;i++){
-    if(!domDatosGlobal[i][0]||domDatosGlobal[i][7]!=='domicilio')continue;
-    if((domDatosGlobal[i][15]||'')!=='Entregado')continue;
+    if(!domDatosGlobal[i][0]||domDatosGlobal[i][5]!=='domicilio')continue;
+    if((domDatosGlobal[i][11]||'')!=='Entregado')continue;
     const fv=new Date(domDatosGlobal[i][0]);
     if(fv.getMonth()!==mes||fv.getFullYear()!==anio)continue;
     totalEntregas++;
-    const dom=domDatosGlobal[i][10]||0;
-    const zona=domDatosGlobal[i][11]||'Sin zona';
+    const dom=Number(domDatosGlobal[i][10])||0;
+    const zona=domDatosGlobal[i][7]||'Sin zona';
     totalDom+=dom;
     if(!porZona[zona])porZona[zona]={count:0,total:0};
     porZona[zona].count++; porZona[zona].total+=dom;
