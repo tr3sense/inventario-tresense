@@ -2487,6 +2487,27 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       if (nR) registrarActividad(params.registradoPor, "Reparto de pedidos", nR + " pedidos", JSON.stringify(nuevos));
       return jsonResponse({ ok: true, repartidos: nR });
     }
+    // Ajuste puntual (una sola vez): x18 de Dora -> Juliana, x18 de Xiomara -> Natacha
+    if (params.accion === "ajusteRepartoDX") {
+      var MARCA = "ajuste_dora_xiomara_x18";
+      var hRm = ss.getSheetByName("Reparto");
+      var dRm = hRm.getDataRange().getValues();
+      for (var rm = 0; rm < dRm.length; rm++) if (dRm[rm][0] === MARCA) return jsonResponse({ ok: true, movidos: 0, hecho: true });
+      var normN = function (t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+      var hAj = ss.getSheetByName("Ventas"), dAj = hAj.getDataRange().getValues(), cuentaAj = { natacha: 0, juliana: 0 };
+      for (var aj = 1; aj < dAj.length; aj++) {
+        if (!dAj[aj][1] || !porProducir_(dAj[aj][11]) || !/x\s*18/i.test(String(dAj[aj][1]))) continue;
+        var cli = normN(dAj[aj][3]), dest = /\bdora\b/.test(cli) ? "juliana" : /\bxiomara\b/.test(cli) ? "natacha" : "";
+        if (!dest) continue;
+        if (dAj[aj][16] !== dest) { hAj.getRange(aj + 1, 17).setValue(dest); cuentaAj[dest]++; }
+      }
+      if (!dRm.length) hRm.appendRow(["Clave", "Disponible", "Act"]);
+      hRm.appendRow([MARCA, "hecho", new Date().toISOString()]);
+      if (cuentaAj.juliana) avisar("juliana", "Te pasaron pedidos", "Te pasaron " + cuentaAj.juliana + (cuentaAj.juliana === 1 ? " pedido" : " pedidos") + " x18 de Dora.");
+      if (cuentaAj.natacha) avisar("natacha", "Te pasaron pedidos", "Te pasaron " + cuentaAj.natacha + (cuentaAj.natacha === 1 ? " pedido" : " pedidos") + " x18 de Xiomara.");
+      if (cuentaAj.juliana + cuentaAj.natacha) registrarActividad(params.registradoPor, "Ajuste de reparto", "x18 Dora/Xiomara", JSON.stringify(cuentaAj));
+      return jsonResponse({ ok: true, movidos: cuentaAj.juliana + cuentaAj.natacha });
+    }
     if (params.accion === "reasignarPedido") {
       if (REPARTO.indexOf(params.asignada) < 0) return jsonResponse({ ok: false });
       var hRa = ss.getSheetByName("Ventas");
@@ -3773,6 +3794,11 @@ window.cargarProduccion=async(force)=>{
       try{const rr=await fetch(API,{method:'POST',body:JSON.stringify({accion:'repartirPendientes',registradoPor:usuarioActual.nombre})});const jj=await rr.json().catch(()=>({}));
         if(jj.repartidos){repartiendo=false;toast(jj.repartidos+(jj.repartidos===1?' pedido repartido':' pedidos repartidos'),'success');return cargarProduccion(true);}}catch(e){}
       repartiendo=false;
+    }
+    if(usuarioActual&&!sessionStorage.getItem('tr3_ajuste_dx')){
+      sessionStorage.setItem('tr3_ajuste_dx','1');
+      try{const ra=await fetch(API,{method:'POST',body:JSON.stringify({accion:'ajusteRepartoDX',registradoPor:usuarioActual.nombre})});const ja=await ra.json().catch(()=>({}));
+        if(ja.movidos){toast(ja.movidos+(ja.movidos===1?' pedido reasignado':' pedidos reasignados'),'success');return cargarProduccion(true);}}catch(e){}
     }
     renderProduccion(d);
   }catch(e){document.getElementById('lista-por-producir').innerHTML='<div style="text-align:center;padding:16px;color:#c9908a;">Error cargando.</div>';}
