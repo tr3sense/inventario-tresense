@@ -1080,6 +1080,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       <div class="cuenta-avisos-txt"><b>Notificaciones</b><span id="avisos-estado"></span></div>
       <button class="cuenta-avisos-btn" id="btn-avisos" onclick="activarAvisos()">Activar</button>
     </div>
+    <div class="cuenta-avisos" id="cuenta-notas" style="display:none;">
+      <span class="mi cuenta-avisos-ico">sticky_note_2</span>
+      <div class="cuenta-avisos-txt"><b>Mis notas</b><span>Solo tú las ves.</span></div>
+      <button class="cuenta-avisos-btn" onclick="cerrarModal('modal-cuenta');abrirMisNotas()">Abrir</button>
+    </div>
     <div class="card-title" style="font-size:16px;margin-bottom:10px;" id="cuenta-titulo">Cambiar mi PIN</div>
     <div class="form-group"><label class="form-label" for="cuenta-actual" id="lbl-cuenta-actual">PIN actual</label><input type="password" id="cuenta-actual" autocomplete="current-password"></div>
     <div class="form-group"><label class="form-label" for="cuenta-nueva" id="lbl-cuenta-nueva">PIN nuevo</label><input type="password" id="cuenta-nueva" autocomplete="new-password"></div>
@@ -1259,7 +1264,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
   <div class="p2-top">
     <img src="logo.png" alt="Tr3sense" class="p2-logo">
     <div class="p2-top-acciones">
-      <button class="p2-iconbtn" onclick="abrirMisNotas()" aria-label="Mis notas" title="Mis notas"><span class="mi">sticky_note_2</span></button>
       <button class="p2-iconbtn" onclick="abrirCalendario()" aria-label="Calendario" title="Calendario"><span class="mi">calendar_month</span></button>
       <button class="p2-iconbtn p2-chat-btn" onclick="abrirChat()" aria-label="Chat" title="Chat"><span class="mi">forum</span><i class="p2-badge" id="chat-badge"></i></button>
       <button class="p2-iconbtn p2-tareas-btn" onclick="abrirTareas()" aria-label="Tareas" title="Tareas"><span class="mi">task_alt</span><i class="p2-badge" id="tareas-badge"></i></button>
@@ -5639,6 +5643,7 @@ window.abrirCuenta=modo=>{
     inp.value=''; inp.inputMode=pin?'numeric':'text'; inp.maxLength=pin?4:64;
   });
   document.getElementById('cuenta-error').textContent='';
+  document.getElementById('cuenta-notas').style.display=modo==='inv'?'':'none';
   pintarAvisos();
   abrirModal('modal-cuenta');
 };
