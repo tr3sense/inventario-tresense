@@ -574,6 +574,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
 .chat-b.mia{align-self:flex-end;background:#5c6d5d;color:#fff;border-bottom-right-radius:6px;cursor:pointer;}
 .chat-b .chat-quien{display:block;font-size:11px;font-weight:800;color:#5c6d5d;margin-bottom:2px;}
 .chat-b .chat-hora{display:block;font-size:10px;opacity:.7;text-align:right;margin-top:3px;}
+.chat-b img.chat-img-carga{width:180px;height:140px;background:rgba(0,0,0,.06);}
 .chat-b img{display:block;max-width:100%;max-height:240px;border-radius:12px;margin:2px 0;cursor:zoom-in;}
 .chat-vacio{margin:auto;text-align:center;color:var(--texto-mini);font-size:13px;padding:20px;}
 .chat-vacio .mi{display:block;font-size:40px;color:#dbc0bd;margin-bottom:6px;}
@@ -1859,7 +1860,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       let parar = null, vivo = true;
       authReady.then(function () {
         if (!vivo) return;
-        parar = chatCol().orderBy("t", "desc").limit(400).onSnapshot(function (snap) {
+        parar = chatCol().orderBy("t", "desc").limit(200).onSnapshot(function (snap) {
           cb(snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).reverse());
         }, function () {});
       });
@@ -1867,10 +1868,13 @@ html.chat-on,html.chat-on body{overflow:hidden;}
     },
     enviar: async function (m, aviso) {
       await authReady;
-      await chatCol().add({ conv: m.conv, de: m.de, texto: m.texto || "", foto: m.foto || "", t: Date.now() });
+      let fotoId = "";
+      if (m.foto) { fotoId = "ch" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); await compDoc(fotoId).set({ data: m.foto, tipo: "image", nombre: "chat", ts: new Date().toISOString() }); }
+      await chatCol().add({ conv: m.conv, de: m.de, texto: m.texto || "", fotoId: fotoId, t: Date.now() });
       if (aviso) avisar(aviso.destino, aviso.titulo, aviso.cuerpo);
     },
-    borrar: async function (id) { await authReady; await chatCol().doc(String(id)).delete(); }
+    borrar: async function (id, fotoId) { await authReady; await chatCol().doc(String(id)).delete(); if (fotoId) { try { await compDoc(String(fotoId)).delete(); } catch (e) {} } },
+    foto: async function (id) { await authReady; const d = await compDoc(String(id)).get(); return d.exists ? d.data().data : ""; }
   };
   // ---------- Comprobantes de compras (foto o PDF), uno por documento ----------
   function compDoc(id) { return db.collection("hojas").doc("comprobantes").collection("filas").doc(String(id)); }
@@ -3326,7 +3330,7 @@ async function cargarInsumos(force){
     renderInsumos(cached);
     return;
   }
-  document.getElementById('lista-insumos').innerHTML=spinnerHtml('Cargando insumos...');
+  cargandoEn('lista-insumos','Cargando insumos...');
   try{
     const r=await fetch(API+'?accion=insumos');
     const d=await r.json();
@@ -3814,7 +3818,7 @@ window.enviarADesarrollo=async()=>{
 async function cargarDesarrollo(force){
   const cached=getCacheC('desarrollo');
   if(cached&&!force){renderDesarrollo(cached);return;}
-  document.getElementById('lista-desarrollo').innerHTML=spinnerHtml('Cargando productos...');
+  cargandoEn('lista-desarrollo','Cargando productos...');
   try{
     const r=await fetch(API+'?accion=desarrollo');
     const d=await r.json();
@@ -3910,7 +3914,7 @@ window.continuarCosteo=async nombre=>{
 async function cargarActivos(force){
   const cached=getCacheC('activos');
   if(cached&&!force){renderActivos(cached);return;}
-  document.getElementById('lista-activos').innerHTML=spinnerHtml('Cargando activos...');
+  cargandoEn('lista-activos','Cargando activos...');
   try{
     const r=await fetch(API+'?accion=activos');
     const d=await r.json();
@@ -3987,6 +3991,7 @@ window.guardarActivo=async()=>{
 // UTILS
 function abrirModal(id){document.getElementById(id).style.display='flex';}
 
+function cargandoEn(id,msg){const el=document.getElementById(id);if(!el)return;if(el.children.length&&!el.querySelector('.spinner-wrap'))return;el.innerHTML=spinnerHtml(msg);}
 function spinnerHtml(msg){return `<div class="spinner-wrap"><div class="spinner"></div><div class="spinner-text">${msg||'Cargando...'}</div></div>`;}
 
 function btnLoading(btn,msg){if(!btn)return;btn._txt=btn.innerHTML;btn.innerHTML=msg;btn.disabled=true;btn.style.opacity='0.7';}
@@ -4017,8 +4022,7 @@ let prodDatos=[];
 window.cargarProduccion=async(force)=>{
   // No usar caché en producción para siempre tener datos frescos
   if(false&&getCacheC('produccion')){}
-  document.getElementById('lista-por-producir').innerHTML=spinnerHtml('Cargando pedidos...');
-  document.getElementById('lista-listos-prod').innerHTML='';
+  cargandoEn('lista-por-producir','Cargando pedidos...');
   try{
     const r=await fetch(API+'?accion=ventas',{redirect:'follow'});
     const d=await r.json();
@@ -4216,7 +4220,7 @@ let dinvV=[];
 window.cargarDomiciliosInv=async(force)=>{
   const cached=getCacheC('domicilios_inv');
   if(cached&&!force){window._dinvDatos=cached;dinvV=cached;renderDinvActual();return;}
-  document.getElementById('dinv-lista-pendientes').innerHTML=spinnerHtml('Cargando...');
+  cargandoEn('dinv-lista-pendientes','Cargando...');
   try{
     const r=await fetch(API+'?accion=ventas');
     const d=await r.json();
@@ -4568,7 +4572,7 @@ window.mostrarTabDom=tab=>{
 window.cargarDomicilios=async(force)=>{
   const cached=getCacheC('domicilios');
   if(cached&&!force){domDatosGlobal=cached;renderPendientes(cached);return;}
-  document.getElementById('lista-pendientes').innerHTML=spinnerHtml('Cargando entregas...');
+  cargandoEn('lista-pendientes','Cargando entregas...');
   try{
     const r=await fetch(API+'?accion=ventas');
     const d=await r.json();
@@ -4991,7 +4995,7 @@ let puvDatos=[];
 async function cargarDesarrolloPUV(force){
   const cached=getCacheC('desarrollo_puv');
   if(cached&&!force){puvDatos=cached;renderPUV(cached);return;}
-  document.getElementById('lista-puv-productos').innerHTML=spinnerHtml('Cargando productos...');
+  cargandoEn('lista-puv-productos','Cargando productos...');
   try{
     const r=await fetch(API+'?accion=desarrollo');
     if(!r.ok)throw new Error('HTTP '+r.status);
@@ -5146,7 +5150,7 @@ window.guardarPUVContadora=async()=>{
 function inicialesP2(n){return (n||'').split(' ').filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join('');}
 window.abrirNuevaVenta=()=>{abrirModal('modal-nueva-venta');};
 let refrescoP2=null, refrescoPendienteP2=false;
-window.addEventListener('tr3db-cambio',()=>{clearTimeout(refrescoP2);refrescoP2=setTimeout(refrescarVistaP2,800);});
+window.addEventListener('tr3db-cambio',e=>{if(['Tareas','Notas','NotasPersonales','Tarifas','Tiempos'].indexOf(e.detail)>=0)return;clearTimeout(refrescoP2);refrescoP2=setTimeout(refrescarVistaP2,800);});
 function visibleP2(id){const e=document.getElementById(id);return !!(e&&e.style.display!=='none'&&e.offsetParent!==null);}
 function refrescarVistaP2(){
   if([...document.querySelectorAll('.modal-overlay')].some(m=>m.style.display==='flex'))return;
@@ -5534,7 +5538,7 @@ function chatPintarBadges(){
   const b=document.getElementById('chat-badge');if(b){b.textContent=total>9?'9+':total;b.style.display=total?'block':'none';}
   if(chatAbierto)document.getElementById('chat-tabs').innerHTML=chatConvs().map(c=>{const n=chatSinLeer(c.id);return `<button class="chat-tab${c.id===chatConv?' active':''}" onclick="chatElegir('${c.id}')">${c.id==='grupo'?'<span class="mi" style="font-size:16px;vertical-align:-3px;">groups</span> ':''}${escT(c.nom)}<i class="p2-badge" style="display:${n?'block':'none'}">${n>9?'9+':n}</i></button>`;}).join('');
 }
-let chatPegado=true;
+let chatPegado=true;const chatFotos={},chatFotosPend={};
 function chatAbajo(){const b=document.getElementById('chat-msgs');b.scrollTop=b.scrollHeight;}
 function chatPintar(){
   if(!chatAbierto)return;
@@ -5549,10 +5553,12 @@ function chatPintar(){
     const f=new Date(Number(m.t)||0),d=f.toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'});
     if(d!==dia){dia=d;const hoy=new Date().toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'});html+=`<div class="chat-dia">${d===hoy?'Hoy':d}</div>`;}
     const mia=m.de===yo;
-    html+=`<div class="chat-b ${mia?'mia':'otra'}"${mia?` onclick="chatBorrar('${escT(m.id)}')"`:''}>${!mia&&chatConv==='grupo'?`<span class="chat-quien">${escT(CHAT_MIEMBROS[m.de]||m.de)}</span>`:''}${m.foto?`<img src="${m.foto}" alt="Foto" onload="if(chatPegado)chatAbajo()" onclick="event.stopPropagation();chatVerFoto(this.src)">`:''}${m.texto?escT(m.texto):''}<span class="chat-hora">${f.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</span></div>`;
+    html+=`<div class="chat-b ${mia?'mia':'otra'}"${mia?` onclick="chatBorrar('${escT(m.id)}','${escT(m.fotoId||'')}')"`:''}>${!mia&&chatConv==='grupo'?`<span class="chat-quien">${escT(CHAT_MIEMBROS[m.de]||m.de)}</span>`:''}${m.foto?`<img src="${m.foto}" alt="Foto" onload="if(chatPegado)chatAbajo()" onclick="event.stopPropagation();chatVerFoto(this.src)">`:m.fotoId?`<img${chatFotos[m.fotoId]?` src="${chatFotos[m.fotoId]}"`:' class="chat-img-carga"'} data-foto="${escT(m.fotoId)}" alt="" onload="if(chatPegado)chatAbajo()" onclick="event.stopPropagation();if(this.src)chatVerFoto(this.src)">`:''}${m.texto?escT(m.texto):''}<span class="chat-hora">${f.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</span></div>`;
   });
   box.innerHTML=html||`<div class="chat-vacio"><span class="mi">forum</span>${chatConv==='grupo'?'Escríbanse aquí lo del día a día.':'Aún no hay mensajes. Escribe el primero.'}</div>`;
   box.dataset.firma=firma;
+  box.querySelectorAll('img[data-foto]').forEach(im=>{const id=im.dataset.foto;if(chatFotos[id])return;
+    (chatFotosPend[id]||(chatFotosPend[id]=tr3Chat.foto(id).catch(()=>''))).then(src=>{if(src){chatFotos[id]=src;im.src=src;im.classList.remove('chat-img-carga');}});});
   if(cambioConv||chatPegado){chatPegado=true;chatAbajo();box.dataset.conv=chatConv;}
   chatMarcarLeido(chatConv);
 }
@@ -5579,9 +5585,10 @@ window.cerrarChat=()=>{chatAbierto=false;document.documentElement.classList.remo
 window.chatElegir=conv=>{chatConv=conv;chatPegado=true;chatPintar();chatPintarBadges();chatAbajo();};
 window.chatAutoAlto=el=>{el.style.height='auto';el.style.height=Math.max(44,Math.min(el.scrollHeight,120))+'px';if(chatPegado)chatAbajo();};
 window.chatVerFoto=src=>{document.getElementById('chat-foto-grande').src=src;abrirModal('modal-chat-foto');};
+function reducirFotoChat(file){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let lado=1280,q=0.72,out='';for(let k=0;k<6;k++){const e=Math.min(1,lado/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*e);c.height=Math.round(img.height*e);c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<=260000)break;lado=Math.round(lado*0.85);q=Math.max(0.5,q-0.06);}URL.revokeObjectURL(url);res(out);};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'));};img.src=url;});}
 window.chatFotoElegida=async inp=>{
   const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
-  try{chatFoto=await reducirComprobante(f);}catch(e){toast('No se pudo leer la foto','error');return;}
+  try{chatFoto=await reducirFotoChat(f);}catch(e){toast('No se pudo leer la foto','error');return;}
   const pv=document.getElementById('chat-foto-prev');
   pv.innerHTML=`<img src="${chatFoto}" alt=""><span>Foto lista para enviar</span><button class="tarea-del" onclick="chatQuitarFoto()" aria-label="Quitar"><span class="mi">close</span></button>`;pv.style.display='flex';
 };
@@ -5597,7 +5604,7 @@ window.enviarChat=async()=>{
   catch(e){toast('No se pudo enviar. Revisa tu conexión.','error');}
   btn.disabled=false;ta.focus();
 };
-window.chatBorrar=async id=>{if(!confirm('¿Eliminar este mensaje para todas?'))return;try{await tr3Chat.borrar(id);}catch(e){toast('No se pudo eliminar','error');}};
+window.chatBorrar=async(id,fotoId)=>{if(!confirm('¿Eliminar este mensaje para todas?'))return;try{await tr3Chat.borrar(id,fotoId);}catch(e){toast('No se pudo eliminar','error');}};
 function miClaveTarea(){const n=(usuarioActual&&usuarioActual.nombre||'').toLowerCase();return n.indexOf('natacha')===0?'natacha':n.indexOf('sara')===0?'sara':n.indexOf('juliana')===0?'juliana':'';}
 function escT(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 let tareasDatos=[],filtroTareas='mias',tareaAsignada='';
