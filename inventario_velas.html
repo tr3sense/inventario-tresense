@@ -561,11 +561,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
 .dinv-tipos .toggle-btn b{font-weight:800;}
 .p2-tareas-btn,.p2-chat-btn{position:relative;}
 .chat-card{display:flex;flex-direction:column;height:88vh;height:88dvh;overflow:hidden;padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+.chat-card{overscroll-behavior:contain;}
+html.chat-on,html.chat-on body{overflow:hidden;}
 .chat-tabs{display:flex;gap:6px;margin:0 0 10px;flex-shrink:0;}
 .chat-tab{flex:1 1 0;min-width:0;position:relative;border:none;border-radius:999px;padding:10px 6px;background:var(--crema);color:var(--verde);font:700 13px Karla,sans-serif;cursor:pointer;white-space:nowrap;}
 .chat-tab.active{background:#5c6d5d;color:#fff;}
 .chat-tab .p2-badge{top:-5px;right:-2px;}
-.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px 8px;}
+.chat-msgs{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding:4px 2px 8px;}
 .chat-dia{align-self:center;font-size:11px;font-weight:700;color:var(--texto-mini);background:var(--crema);border-radius:999px;padding:3px 10px;margin:6px 0 2px;}
 .chat-b{max-width:80%;padding:8px 12px;border-radius:18px;font-size:14px;line-height:1.35;white-space:pre-wrap;word-break:break-word;}
 .chat-b.otra{align-self:flex-start;background:#f3ebe9;color:var(--texto);border-bottom-left-radius:6px;}
@@ -1361,17 +1363,22 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--rosado);outline-
       <div class="p2-head"><h1 class="p2-h1">Domicilios</h1><span class="p2-spot"><svg viewBox="0 0 32 32" width="46" height="46" aria-hidden="true"><g fill="none"><path fill="#f3ebe9" d="M15.35 2.143c.32-.19.71-.19 1.02 0l10.92 6.64c.26.16.42.45.42.75L15.86 17.5L4 9.632v-.1c0-.3.16-.59.42-.74z"/><path fill="#f3ebe9" d="m15.856 16.246l11.36-6.9a.328.328 0 0 1 .496.282v12.34a1.73 1.73 0 0 1-.83 1.48l-10.64 6.46a.3.3 0 0 1-.087.03a.3.3 0 0 1-.083.011a.9.9 0 0 1-.682-.083h.006L13 19z"/><path fill="#dbc0bd" d="M15.86 29.622v-13.37l-11.35-6.9a.331.331 0 0 0-.51.28v12.34c0 .61.32 1.17.83 1.48l10.57 6.42a.3.3 0 0 0 .46-.25"/><path fill="#ece8e4" d="M14.5 26.782v-1.96c0-.23-.12-.44-.31-.56l-2.8-1.69c-.19-.11-.43.02-.43.24v1.96c0 .23.12.44.31.56l2.8 1.69c.19.11.43-.02.43-.24"/><path fill="#5c6d5d" d="M11.76 16.553v-4.56l-3.28-.22v3.16c0 .1.05.2.14.26l2.68 1.63c.2.11.46-.03.46-.27"/><path fill="#5c6d5d" d="m20.34 4.563l-11.86 7.21l3.28 2l11.86-7.2z"/></g></svg></span></div>
       <div class="p2-seg">
         <button class="tab-btn active" id="dinv-tab-pendientes" onclick="setDinvTab('pendientes')">Pendientes</button>
+        <button class="tab-btn" id="dinv-tab-entregados" onclick="setDinvTab('entregados')">Entregados</button>
         <button class="tab-btn" id="dinv-tab-historial" onclick="setDinvTab('historial')">Historial</button>
       </div>
       <div id="dom-aviso-entregados"></div>
       <div id="dinv-panel-pendientes">
         <div class="scroll-box" id="dinv-lista-pendientes"><div class="spinner-wrap"><div class="spinner"></div><div class="spinner-text">Cargando...</div></div></div>
       </div>
+      <div id="dinv-panel-entregados" style="display:none;">
+        <p class="p2-sub" id="dinv-semana-txt" style="margin:0 0 10px;"></p>
+        <div class="scroll-box" id="dinv-lista-entregados"></div>
+        <div id="dinv-resumen-entregados"></div>
+      </div>
       <div id="dinv-panel-historial" style="display:none;">
         <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
-          <div class="toggle-btn active" id="dinv-filtro-hoy" onclick="setDinvFiltro('hoy')" style="min-width:50px;padding:7px;font-size:11px;">Hoy</div>
-          <div class="toggle-btn" id="dinv-filtro-semana" onclick="setDinvFiltro('semana')" style="min-width:50px;padding:7px;font-size:11px;">7 días</div>
-          <div class="toggle-btn" id="dinv-filtro-mes" onclick="setDinvFiltro('mes')" style="min-width:50px;padding:7px;font-size:11px;">Mes</div>
+          <div class="toggle-btn" id="dinv-filtro-pasada" onclick="setDinvFiltro('pasada')" style="min-width:50px;padding:7px;font-size:11px;">Semana pasada</div>
+          <div class="toggle-btn active" id="dinv-filtro-mes" onclick="setDinvFiltro('mes')" style="min-width:50px;padding:7px;font-size:11px;">30 días</div>
           <div class="toggle-btn" id="dinv-filtro-todo" onclick="setDinvFiltro('todo')" style="min-width:50px;padding:7px;font-size:11px;">Todo</div>
         </div>
         <div class="scroll-box" id="dinv-lista-historial"><div class="spinner-wrap"><div class="spinner"></div><div class="spinner-text">Cargando...</div></div></div>
@@ -4182,21 +4189,24 @@ window.regresarAProducir=async function(i,btnEl){
 };
 
 // DOMICILIOS EN INVENTARIO
-let dinvTab='pendientes', dinvFiltro='hoy', dinvDatos=[];
+let dinvTab='pendientes', dinvFiltro='mes', dinvDatos=[];
+// Entregados = desde el lunes de esta semana; lo anterior pasa al Historial
+function lunesDinv(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}
 
 window.setDinvTab=tab=>{
   dinvTab=tab;
-  ['pendientes','historial'].forEach(t=>{
+  ['pendientes','entregados','historial'].forEach(t=>{
     document.getElementById('dinv-tab-'+t).classList.toggle('active',t===tab);
     document.getElementById('dinv-panel-'+t).style.display=t===tab?'block':'none';
   });
   if(tab==='pendientes') renderDinvPendientes();
+  if(tab==='entregados') renderDinvHistorial('semana');
   if(tab==='historial') renderDinvHistorial();
 };
 
 window.setDinvFiltro=filtro=>{
   dinvFiltro=filtro;
-  ['hoy','semana','mes','todo'].forEach(f=>{
+  ['pasada','mes','todo'].forEach(f=>{
     document.getElementById('dinv-filtro-'+f).classList.toggle('active',f===filtro);
   });
   renderDinvHistorial();
@@ -4205,20 +4215,21 @@ window.setDinvFiltro=filtro=>{
 let dinvV=[];
 window.cargarDomiciliosInv=async(force)=>{
   const cached=getCacheC('domicilios_inv');
-  if(cached&&!force){window._dinvDatos=cached;dinvV=cached;renderDinvPendientes();return;}
+  if(cached&&!force){window._dinvDatos=cached;dinvV=cached;renderDinvActual();return;}
   document.getElementById('dinv-lista-pendientes').innerHTML=spinnerHtml('Cargando...');
   try{
     const r=await fetch(API+'?accion=ventas');
     const d=await r.json();
     window._dinvDatos=d; dinvV=d;
     setCacheC('domicilios_inv',d);
-    renderDinvPendientes();
+    renderDinvActual();
   }catch(e){document.getElementById('dinv-lista-pendientes').innerHTML='<div style="text-align:center;padding:16px;color:#c9908a;">Error.</div>';}
 };
 
 let dinvTipo='domicilio';
 
 function dinvContadores(n){}
+function renderDinvActual(){if(dinvTab==='entregados')renderDinvHistorial('semana');else if(dinvTab==='historial')renderDinvHistorial();else renderDinvPendientes();}
 function renderDinvPendientes(){
   const estados=['Pendiente','Listo para enviar','En camino'];
   let html='', count=0; const nTipo={domicilio:0,recogida:0};
@@ -4270,9 +4281,11 @@ function renderDinvPendientes(){
   document.getElementById('dinv-lista-pendientes').innerHTML=count>0?html:`<div style="text-align:center;padding:24px;color:var(--texto-mini);">${dinvTipo==='domicilio'?'Sin domicilios pendientes.':'Sin recogidas pendientes.'}</div>`;
 }
 
-function renderDinvHistorial(){
-  const ahora=new Date();
-  const hoy=ahora.toDateString();
+function renderDinvHistorial(modo){
+  modo=modo==='semana'?'semana':'hist';
+  const ahora=new Date(), lunes=lunesDinv();
+  const ids=modo==='semana'?{l:'dinv-lista-entregados',r:'dinv-resumen-entregados'}:{l:'dinv-lista-historial',r:'dinv-resumen'};
+  if(modo==='semana')document.getElementById('dinv-semana-txt').textContent='Entregados desde el lunes '+lunes.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+'. Cada lunes pasan al Historial.';
   let html='', totalEntregas=0, totalDom=0; const nTipoH={domicilio:0,recogida:0};
   for(let i=1;i<dinvV.length;i++){
     if(!dinvV[i][0]||!dinvV[i][1])continue;
@@ -4281,9 +4294,13 @@ function renderDinvHistorial(){
     const estadoH=(dinvV[i][11]&&typeof dinvV[i][11]==='string'&&dinvV[i][11].indexOf('T')===-1)?dinvV[i][11]:'';
     if(estadoH!=='Entregado')continue;
     const fv=fechaEntregadoV(dinvV[i])||new Date(dinvV[i][0]);
-    if(dinvFiltro==='hoy'&&fv.toDateString()!==hoy)continue;
-    if(dinvFiltro==='semana'&&(ahora-fv)/(1000*60*60*24)>7)continue;
-    if(dinvFiltro==='mes'&&(ahora-fv)/(1000*60*60*24)>30)continue;
+    const enSemana=fv>=lunes;
+    if(modo==='semana'){if(!enSemana)continue;}
+    else{
+      if(enSemana)continue;
+      if(dinvFiltro==='pasada'&&fv<new Date(lunes.getTime()-7*864e5))continue;
+      if(dinvFiltro==='mes'&&(ahora-fv)/864e5>30)continue;
+    }
     nTipoH[tipoH]++;
     if(tipoH!==dinvTipo)continue;
     totalEntregas++;
@@ -4295,15 +4312,15 @@ function renderDinvHistorial(){
         <span style="font-size:15px;font-weight:700;color:var(--texto);">${dinvV[i][3]||'Cliente'}</span>
         <span class="badge badge-verde"><span class="mi">check_circle</span> Entregado</span>
       </div>
-      <div style="font-size:12px;color:var(--texto-suave);margin-top:4px;"><span class="mi">spa</span> ${dinvV[i][1]} · ${tipoH==='domicilio'?'<span class="mi">local_shipping</span> Domicilio':'<span class="mi">storefront</span> Recogida'} · <span class="mi">event</span> ${fecha}</div>
+      <div style="font-size:12px;color:var(--texto-suave);margin-top:4px;"><span class="mi">spa</span> ${dinvV[i][1]} · ${tipoH==='domicilio'?'<span class="mi">local_shipping</span> Domicilio':'<span class="mi">storefront</span> Recogida'} · <span class="mi">event</span> Entregado ${fecha}</div>
       ${tipoH==='domicilio'?`<div style="font-size:12px;color:var(--texto-suave);margin-top:2px;"><span class="mi">location_on</span> ${dinvV[i][6]||''} ${dinvV[i][7]?'· '+dinvV[i][7]:''}</div><div style="font-size:12px;color:var(--verde);margin-top:2px;"><span class="mi">payments</span> ${fmt(dinvV[i][10]||0)}</div>`:''}
       ${pagoBloque(dinvV[i],i,'dinv')}
     </div>`;
   }
   dinvContadores(nTipoH);
-  document.getElementById('dinv-lista-historial').innerHTML=html||`<div style="text-align:center;padding:24px;color:var(--texto-mini);">${dinvTipo==='domicilio'?'Sin domicilios entregados en este periodo.':'Sin recogidas entregadas en este periodo.'}</div>`;
-  const labels={hoy:'hoy',semana:'últimos 7 días',mes:'este mes',todo:'total'};
-  document.getElementById('dinv-resumen').innerHTML=totalEntregas>0?`<div class="resumen-dia-box" style="margin-top:8px;"><span class="mi">${dinvTipo==='domicilio'?'local_shipping':'storefront'}</span> ${totalEntregas} ${dinvTipo==='domicilio'?'domicilios':'recogidas'} ${labels[dinvFiltro]}${dinvTipo==='domicilio'?` · <strong>$${Math.round(totalDom).toLocaleString('es-CO')}</strong>`:''}</div>`:'';
+  document.getElementById(ids.l).innerHTML=html||`<div style="text-align:center;padding:24px;color:var(--texto-mini);">${modo==='semana'?'Esta semana aún no hay domicilios entregados.':'Sin domicilios entregados en este periodo.'}</div>`;
+  const labels={pasada:'la semana pasada',mes:'en los últimos 30 días',todo:'en el historial'};
+  document.getElementById(ids.r).innerHTML=totalEntregas>0?`<div class="resumen-dia-box" style="margin-top:8px;"><span class="mi">${dinvTipo==='domicilio'?'local_shipping':'storefront'}</span> ${totalEntregas} ${dinvTipo==='domicilio'?(totalEntregas===1?'domicilio':'domicilios'):(totalEntregas===1?'recogida':'recogidas')} ${modo==='semana'?'esta semana':labels[dinvFiltro]}${dinvTipo==='domicilio'?` · <strong>$${Math.round(totalDom).toLocaleString('es-CO')}</strong>`:''}</div>`:'';
 }
 
 window.togglePanelDom=function(i){
@@ -5366,7 +5383,7 @@ window.guardarPago=async()=>{
     if(pagoActual&&(pagoNuevo||pagoQuitar)&&window.tr3Comp)tr3Comp.borrar(pagoActual);
     if(p.comprobante!==undefined)r[17]=p.comprobante; r[18]=nota;
     cerrarModal('modal-pago');['ventas','domicilios','domicilios_inv'].forEach(clearCacheC);
-    if(src==='dinv')renderDinvHistorial();else renderEntregas();
+    if(src==='dinv')renderDinvHistorial(dinvTab==='entregados'?'semana':'hist');else renderEntregas();
     toast('Pago guardado','success');
   }catch(e){toast(String(e&&e.message)==='sin-comp'?'No se pudo subir el comprobante':'No se pudo guardar el pago','error');}
   btnReset(btn);
@@ -5517,20 +5534,26 @@ function chatPintarBadges(){
   const b=document.getElementById('chat-badge');if(b){b.textContent=total>9?'9+':total;b.style.display=total?'block':'none';}
   if(chatAbierto)document.getElementById('chat-tabs').innerHTML=chatConvs().map(c=>{const n=chatSinLeer(c.id);return `<button class="chat-tab${c.id===chatConv?' active':''}" onclick="chatElegir('${c.id}')">${c.id==='grupo'?'<span class="mi" style="font-size:16px;vertical-align:-3px;">groups</span> ':''}${escT(c.nom)}<i class="p2-badge" style="display:${n?'block':'none'}">${n>9?'9+':n}</i></button>`;}).join('');
 }
+let chatPegado=true;
+function chatAbajo(){const b=document.getElementById('chat-msgs');b.scrollTop=b.scrollHeight;}
 function chatPintar(){
   if(!chatAbierto)return;
   const box=document.getElementById('chat-msgs'),yo=chatClave();
-  const cerca=box.scrollHeight-box.scrollTop-box.clientHeight<120;
   const lista=chatMsgs.filter(m=>m.conv===chatConv);
+  // solo se vuelve a dibujar si cambió algo (así no salta mientras lees)
+  const firma=chatConv+'|'+lista.map(m=>m.id).join(',');
+  if(box.dataset.firma===firma){chatMarcarLeido(chatConv);return;}
+  const cambioConv=box.dataset.conv!==chatConv;
   let html='',dia='';
   lista.forEach(m=>{
     const f=new Date(Number(m.t)||0),d=f.toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'});
     if(d!==dia){dia=d;const hoy=new Date().toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'});html+=`<div class="chat-dia">${d===hoy?'Hoy':d}</div>`;}
     const mia=m.de===yo;
-    html+=`<div class="chat-b ${mia?'mia':'otra'}"${mia?` onclick="chatBorrar('${escT(m.id)}')"`:''}>${!mia&&chatConv==='grupo'?`<span class="chat-quien">${escT(CHAT_MIEMBROS[m.de]||m.de)}</span>`:''}${m.foto?`<img src="${m.foto}" alt="Foto" onclick="event.stopPropagation();chatVerFoto(this.src)">`:''}${m.texto?escT(m.texto):''}<span class="chat-hora">${f.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</span></div>`;
+    html+=`<div class="chat-b ${mia?'mia':'otra'}"${mia?` onclick="chatBorrar('${escT(m.id)}')"`:''}>${!mia&&chatConv==='grupo'?`<span class="chat-quien">${escT(CHAT_MIEMBROS[m.de]||m.de)}</span>`:''}${m.foto?`<img src="${m.foto}" alt="Foto" onload="if(chatPegado)chatAbajo()" onclick="event.stopPropagation();chatVerFoto(this.src)">`:''}${m.texto?escT(m.texto):''}<span class="chat-hora">${f.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</span></div>`;
   });
   box.innerHTML=html||`<div class="chat-vacio"><span class="mi">forum</span>${chatConv==='grupo'?'Escríbanse aquí lo del día a día.':'Aún no hay mensajes. Escribe el primero.'}</div>`;
-  if(cerca||box.dataset.conv!==chatConv){box.scrollTop=box.scrollHeight;box.dataset.conv=chatConv;}
+  box.dataset.firma=firma;
+  if(cambioConv||chatPegado){chatPegado=true;chatAbajo();box.dataset.conv=chatConv;}
   chatMarcarLeido(chatConv);
 }
 function iniciarChat(){
@@ -5538,10 +5561,23 @@ function iniciarChat(){
   chatPararFn=tr3Chat.escuchar(l=>{chatMsgs=l;chatPintar();chatPintarBadges();});
 }
 function detenerChat(){if(chatPararFn){chatPararFn();chatPararFn=null;}chatMsgs=[];chatPintarBadges();}
-window.abrirChat=()=>{if(!chatClave()){toast('El chat es solo para Nata, Sara y Juliana','error');return;}if(!chatPararFn)iniciarChat();chatAbierto=true;abrirModal('modal-chat');chatPintar();chatPintarBadges();};
-window.cerrarChat=()=>{chatAbierto=false;cerrarModal('modal-chat');chatPintarBadges();};
-window.chatElegir=conv=>{chatConv=conv;chatPintar();chatPintarBadges();};
-window.chatAutoAlto=el=>{el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';};
+// el chat ocupa el alto visible real del celular (también con el teclado abierto)
+function chatAjustarAlto(){
+  const ov=document.getElementById('modal-chat');if(!chatAbierto||!ov)return;
+  const vv=window.visualViewport,h=vv?vv.height:window.innerHeight;
+  ov.style.top=(vv?vv.offsetTop:0)+'px';ov.style.height=h+'px';ov.style.bottom='auto';
+  ov.querySelector('.chat-card').style.height=Math.round(h*(h<520?0.98:0.9))+'px';
+  if(chatPegado)chatAbajo();
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',chatAjustarAlto);visualViewport.addEventListener('scroll',chatAjustarAlto);}
+window.addEventListener('resize',chatAjustarAlto);
+window.abrirChat=()=>{if(!chatClave()){toast('El chat es solo para Nata, Sara y Juliana','error');return;}if(!chatPararFn)iniciarChat();
+  chatAbierto=true;chatPegado=true;const box=document.getElementById('chat-msgs');box.dataset.firma='';box.dataset.conv='';
+  if(!box.dataset.esc){box.dataset.esc='1';box.addEventListener('scroll',()=>{chatPegado=box.scrollHeight-box.scrollTop-box.clientHeight<80;},{passive:true});}
+  document.documentElement.classList.add('chat-on');abrirModal('modal-chat');chatPintarBadges();chatAjustarAlto();chatPintar();chatPintarBadges();requestAnimationFrame(()=>{if(chatPegado)chatAbajo();});};
+window.cerrarChat=()=>{chatAbierto=false;document.documentElement.classList.remove('chat-on');cerrarModal('modal-chat');chatPintarBadges();};
+window.chatElegir=conv=>{chatConv=conv;chatPegado=true;chatPintar();chatPintarBadges();chatAbajo();};
+window.chatAutoAlto=el=>{el.style.height='auto';el.style.height=Math.max(44,Math.min(el.scrollHeight,120))+'px';if(chatPegado)chatAbajo();};
 window.chatVerFoto=src=>{document.getElementById('chat-foto-grande').src=src;abrirModal('modal-chat-foto');};
 window.chatFotoElegida=async inp=>{
   const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
@@ -5557,7 +5593,7 @@ window.enviarChat=async()=>{
   const c=chatConvs().find(x=>x.id===chatConv)||{id:'grupo'};
   const quien=CHAT_MIEMBROS[yo],resumen=texto?(texto.length>120?texto.slice(0,117)+'...':texto):'📷 Foto';
   const aviso=c.id==='grupo'?{destino:'socias',titulo:quien+' en el grupo',cuerpo:resumen}:{destino:c.otra,titulo:'Mensaje de '+quien,cuerpo:resumen};
-  try{await tr3Chat.enviar({conv:c.id,de:yo,texto,foto:chatFoto||''},aviso);ta.value='';chatAutoAlto(ta);chatQuitarFoto();}
+  try{chatPegado=true;await tr3Chat.enviar({conv:c.id,de:yo,texto,foto:chatFoto||''},aviso);ta.value='';chatAutoAlto(ta);chatQuitarFoto();}
   catch(e){toast('No se pudo enviar. Revisa tu conexión.','error');}
   btn.disabled=false;ta.focus();
 };
