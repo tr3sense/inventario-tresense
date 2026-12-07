@@ -573,6 +573,9 @@ html.chat-on,html.chat-on body{overflow:hidden;}
 .chat-b.otra{align-self:flex-start;background:#f3ebe9;color:var(--texto);border-bottom-left-radius:6px;}
 .chat-b.mia{align-self:flex-end;background:#5c6d5d;color:#fff;border-bottom-right-radius:6px;cursor:pointer;}
 .chat-b .chat-quien{display:block;font-size:11px;font-weight:800;color:#5c6d5d;margin-bottom:2px;}
+.chat-check{font-size:16px;vertical-align:-4px;margin-left:3px;opacity:.9;}
+.chat-check.visto{color:#ffc4bc;opacity:1;font-size:18px;vertical-align:-5px;}
+.chat-visto{align-self:flex-end;font-size:11px;color:var(--texto-mini);margin:-2px 4px 2px;}
 .chat-b .chat-hora{display:block;font-size:10px;opacity:.7;text-align:right;margin-top:3px;}
 .chat-b img.chat-img-carga{width:180px;height:140px;background:rgba(0,0,0,.06);}
 .chat-b img{display:block;max-width:100%;max-height:240px;border-radius:12px;margin:2px 0;cursor:zoom-in;}
@@ -1480,6 +1483,12 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       </div>
     </div>
 
+    <div class="card" id="en-costeo-card" style="display:none;">
+      <div class="card-title">En costeo</div>
+      <p class="p2-sub" style="margin:-4px 0 10px;">Productos que aún no están aprobados. Toca uno para seguir.</p>
+      <div id="lista-en-costeo"></div>
+    </div>
+
     <div id="prod-activo-wrap" style="display:none;">
       <div class="prod-activo-banner">
         <div style="flex:1;min-width:0;">
@@ -1874,7 +1883,22 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       if (aviso) avisar(aviso.destino, aviso.titulo, aviso.cuerpo);
     },
     borrar: async function (id, fotoId) { await authReady; await chatCol().doc(String(id)).delete(); if (fotoId) { try { await compDoc(String(fotoId)).delete(); } catch (e) {} } },
-    foto: async function (id) { await authReady; const d = await compDoc(String(id)).get(); return d.exists ? d.data().data : ""; }
+    foto: async function (id) { await authReady; const d = await compDoc(String(id)).get(); return d.exists ? d.data().data : ""; },
+    // "Visto": hasta qué mensaje (hora) leyó cada una en cada conversación
+    leidos: function (cb) {
+      let parar = null, vivo = true;
+      authReady.then(function () {
+        if (!vivo) return;
+        parar = db.collection("hojas").doc("chat_leido").collection("filas").onSnapshot(function (snap) {
+          cb(snap.docs.map(function (d) { return d.data(); }));
+        }, function () {});
+      });
+      return function () { vivo = false; if (parar) parar(); };
+    },
+    marcarLeido: async function (clave, conv, t) {
+      await authReady;
+      await db.collection("hojas").doc("chat_leido").collection("filas").doc(clave + "__" + conv).set({ clave: clave, conv: conv, t: t });
+    }
   };
   // ---------- Comprobantes de compras (foto o PDF), uno por documento ----------
   function compDoc(id) { return db.collection("hojas").doc("comprobantes").collection("filas").doc(String(id)); }
@@ -3317,6 +3341,7 @@ window.mostrarTabConta=tab=>{
     document.getElementById('cpanel-'+t).style.display=t===tab?'block':'none';
   });
   if(tab==='insumos')cargarInsumos();
+  if(tab==='costeo')cargarEnCosteo();
   if(tab==='puv')cargarDesarrolloPUV();
   if(tab==='desarrollo')cargarDesarrollo();
   if(tab==='activos')cargarActivos();
@@ -3526,8 +3551,13 @@ window.crearProducto=async()=>{
   const nombre=document.getElementById('nuevo-prod-nombre').value.trim();
   if(!nombre){toast('Escribe el nombre del producto','error');return;}
   try{
+    // si ya existe, se abre ese en vez de crear otro igual
+    try{const rd=await fetch(API+'?accion=desarrollo');const dd=await rd.json();const ya=(dd||[]).slice(1).find(x=>x&&String(x[0]).trim().toLowerCase()===nombre.toLowerCase());
+      if(ya){document.getElementById('nuevo-prod-nombre').value='';continuarCosteo(ya[0]);return;}}catch(e){}
     await fetch(API,{method:'POST',body:JSON.stringify({accion:'agregarProductoDesarrollo',usuario:usuarioActual?usuarioActual.nombre:'',nombre})});
-    prodActivo=nombre;
+    clearCacheC('desarrollo');clearCacheC('desarrollo_puv');
+    prodActivo=nombre;try{localStorage.setItem('tr3_costeo_activo',nombre);}catch(e){}
+    document.getElementById('en-costeo-card').style.display='none';
     borradorKey='borrador_'+nombre.replace(/\s/g,'_');
     document.getElementById('nuevo-prod-nombre').value='';
     document.getElementById('prod-activo-label').textContent=nombre;
@@ -3577,7 +3607,7 @@ window.confirmarEditNombreProd=async()=>{
       nombreNuevo:nuevoNombre,
       usuario:usuarioActual?usuarioActual.nombre:''
     })});
-    prodActivo=nuevoNombre;
+    prodActivo=nuevoNombre;try{localStorage.setItem('tr3_costeo_activo',nuevoNombre);}catch(e){}
     borradorKey='borrador_'+nuevoNombre.replace(/\s/g,'_');
     document.getElementById('prod-activo-label').textContent=nuevoNombre;
     clearCacheC('desarrollo');
@@ -3589,8 +3619,25 @@ window.confirmarEditNombreProd=async()=>{
 
 window.limpiarProductoActivo=()=>{
   prodActivo='';
+  try{localStorage.removeItem('tr3_costeo_activo');}catch(e){}
   document.getElementById('prod-activo-wrap').style.display='none';
+  cargarEnCosteo();
 };
+// Lista de productos en costeo (no aprobados) y retomar el último que estaba abierto
+async function cargarEnCosteo(){
+  const card=document.getElementById('en-costeo-card');
+  if(prodActivo){card.style.display='none';return;}
+  let d=getCacheC('desarrollo');
+  if(!d){try{const r=await fetch(API+'?accion=desarrollo');d=await r.json();setCacheC('desarrollo',d);}catch(e){d=[];}}
+  if(prodActivo){card.style.display='none';return;}
+  const items=(Array.isArray(d)?d.slice(1):[]).filter(x=>x&&x[0]&&String(x[5]||'')!=='Aprobado')
+    .sort((a,b)=>(b[7]?new Date(b[7]):0)-(a[7]?new Date(a[7]):0));
+  let ult='';try{ult=localStorage.getItem('tr3_costeo_activo')||'';}catch(e){}
+  if(ult&&items.some(x=>x[0]===ult)){continuarCosteo(ult);return;}
+  card.style.display=items.length?'block':'none';
+  document.getElementById('lista-en-costeo').innerHTML=items.map(x=>{const cuv=Number(x[3])||0;
+    return `<div class="cont-row" style="cursor:pointer;" onclick="continuarCosteo(this.dataset.n)" data-n="${escT(String(x[0]))}"><div class="cont-row-info"><span class="cont-nombre">${escT(String(x[0]))}</span><div class="cont-det">${escT(String(x[5]||'En desarrollo'))}${cuv?' · CUV '+fmt(cuv):''}</div></div><span class="mi" style="color:#5c6d5d;">chevron_right</span></div>`;}).join('');
+}
 
 async function cargarIngredientesProducto(force){
   if(!prodActivo)return;
@@ -3877,7 +3924,8 @@ window.eliminarDesarrollo=async(producto,btnEl)=>{
   if(btnEl)btnLoading(btnEl,'Eliminando...');
   try{
     await fetch(API,{method:'POST',body:JSON.stringify({accion:'eliminarDesarrollo',producto,usuario:usuarioActual?usuarioActual.nombre:''})});
-    clearCacheC('desarrollo');
+    clearCacheC('desarrollo');clearCacheC('desarrollo_puv');
+    if(producto===prodActivo){prodActivo='';try{localStorage.removeItem('tr3_costeo_activo');}catch(e){}document.getElementById('prod-activo-wrap').style.display='none';}
     cargarDesarrollo(true);
     toast('Producto eliminado','success');
   }catch(e){toast('Error al eliminar','error');if(btnEl)btnReset(btnEl);}
@@ -3899,7 +3947,8 @@ async function horasDeBorrador(){
   document.getElementById('input-horas').value=b&&b.horas?b.horas:'';document.getElementById('input-horas-moi').value=b&&b.horasMOI?b.horasMOI:'';
 }
 window.continuarCosteo=async nombre=>{
-  prodActivo=nombre;
+  prodActivo=nombre;try{localStorage.setItem('tr3_costeo_activo',nombre);}catch(e){}
+  document.getElementById('en-costeo-card').style.display='none';
   borradorKey='borrador_'+nombre.replace(/\s/g,'_');
   document.getElementById('prod-activo-label').textContent=nombre;
   document.getElementById('prod-activo-wrap').style.display='block';
@@ -5526,12 +5575,24 @@ window.addEventListener('tr3db-cambio',e=>{if(e.detail==='Notas'&&usuarioActual)
 const TAREA_NOMBRE={natacha:'Nata',sara:'Sara',juliana:'Juliana'};
 // ===== CHAT DEL EQUIPO (Nata, Sara y Juliana) =====
 const CHAT_MIEMBROS={natacha:'Nata',sara:'Sara',juliana:'Juliana'};
-let chatMsgs=[],chatConv='grupo',chatPararFn=null,chatFoto=null,chatAbierto=false;
+let chatMsgs=[],chatConv='grupo',chatPararFn=null,chatPararLeidos=null,chatFoto=null,chatAbierto=false,chatVistos={};
 function chatClave(){const k=miClaveTarea();return CHAT_MIEMBROS[k]?k:'';}
 function chatConvCon(otra){return [chatClave(),otra].sort().join('_');}
 function chatConvs(){const yo=chatClave();return [{id:'grupo',nom:'Grupo'}].concat(Object.keys(CHAT_MIEMBROS).filter(k=>k!==yo).map(k=>({id:chatConvCon(k),nom:CHAT_MIEMBROS[k],otra:k})));}
 function chatLeido(conv){return Number(localStorage.getItem('tr3_chat_leido_'+chatClave()+'_'+conv))||0;}
-function chatMarcarLeido(conv){const ult=chatMsgs.filter(m=>m.conv===conv).reduce((a,m)=>Math.max(a,Number(m.t)||0),0);if(ult)localStorage.setItem('tr3_chat_leido_'+chatClave()+'_'+conv,String(ult));}
+function chatMarcarLeido(conv){
+  const ult=chatMsgs.filter(m=>m.conv===conv).reduce((a,m)=>Math.max(a,Number(m.t)||0),0);if(!ult)return;
+  localStorage.setItem('tr3_chat_leido_'+chatClave()+'_'+conv,String(ult));
+  // aviso de "visto" para las demás (solo si la pantalla está a la vista)
+  const yo=chatClave(),k=yo+'__'+conv;
+  if(document.visibilityState==='visible'&&(chatVistos[k]||0)<ult&&window.tr3Chat&&tr3Chat.marcarLeido){chatVistos[k]=ult;tr3Chat.marcarLeido(yo,conv,ult).catch(()=>{});}
+}
+// quiénes (de las demás) ya vieron un mensaje mío
+function chatVistoPor(m){
+  const yo=chatClave(),otras=m.conv==='grupo'?Object.keys(CHAT_MIEMBROS).filter(x=>x!==yo):[m.conv.split('_').find(x=>x!==yo)];
+  return otras.filter(o=>(chatVistos[o+'__'+m.conv]||0)>=(Number(m.t)||0));
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&chatAbierto)chatMarcarLeido(chatConv);});
 function chatSinLeer(conv){const yo=chatClave(),l=chatLeido(conv);return chatMsgs.filter(m=>m.conv===conv&&m.de!==yo&&(Number(m.t)||0)>l).length;}
 function chatPintarBadges(){
   const total=chatConvs().reduce((a,c)=>a+chatSinLeer(c.id),0);
@@ -5545,15 +5606,17 @@ function chatPintar(){
   const box=document.getElementById('chat-msgs'),yo=chatClave();
   const lista=chatMsgs.filter(m=>m.conv===chatConv);
   // solo se vuelve a dibujar si cambió algo (así no salta mientras lees)
-  const firma=chatConv+'|'+lista.map(m=>m.id).join(',');
+  const firma=chatConv+'|'+lista.map(m=>m.id).join(',')+'|'+Object.keys(chatVistos).filter(k=>k.endsWith('__'+chatConv)&&!k.startsWith(yo+'__')).map(k=>k+chatVistos[k]).join(',');
   if(box.dataset.firma===firma){chatMarcarLeido(chatConv);return;}
   const cambioConv=box.dataset.conv!==chatConv;
   let html='',dia='';
+  const ultMia=[...lista].reverse().find(m=>m.de===yo);
   lista.forEach(m=>{
     const f=new Date(Number(m.t)||0),d=f.toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'});
     if(d!==dia){dia=d;const hoy=new Date().toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'});html+=`<div class="chat-dia">${d===hoy?'Hoy':d}</div>`;}
     const mia=m.de===yo;
-    html+=`<div class="chat-b ${mia?'mia':'otra'}"${mia?` onclick="chatBorrar('${escT(m.id)}','${escT(m.fotoId||'')}')"`:''}>${!mia&&chatConv==='grupo'?`<span class="chat-quien">${escT(CHAT_MIEMBROS[m.de]||m.de)}</span>`:''}${m.foto?`<img src="${m.foto}" alt="Foto" onload="if(chatPegado)chatAbajo()" onclick="event.stopPropagation();chatVerFoto(this.src)">`:m.fotoId?`<img${chatFotos[m.fotoId]?` src="${chatFotos[m.fotoId]}"`:' class="chat-img-carga"'} data-foto="${escT(m.fotoId)}" alt="" onload="if(chatPegado)chatAbajo()" onclick="event.stopPropagation();if(this.src)chatVerFoto(this.src)">`:''}${m.texto?escT(m.texto):''}<span class="chat-hora">${f.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</span></div>`;
+    html+=`<div class="chat-b ${mia?'mia':'otra'}"${mia?` onclick="chatBorrar('${escT(m.id)}','${escT(m.fotoId||'')}')"`:''}>${!mia&&chatConv==='grupo'?`<span class="chat-quien">${escT(CHAT_MIEMBROS[m.de]||m.de)}</span>`:''}${m.foto?`<img src="${m.foto}" alt="Foto" onload="if(chatPegado)chatAbajo()" onclick="event.stopPropagation();chatVerFoto(this.src)">`:m.fotoId?`<img${chatFotos[m.fotoId]?` src="${chatFotos[m.fotoId]}"`:' class="chat-img-carga"'} data-foto="${escT(m.fotoId)}" alt="" onload="if(chatPegado)chatAbajo()" onclick="event.stopPropagation();if(this.src)chatVerFoto(this.src)">`:''}${m.texto?escT(m.texto):''}<span class="chat-hora">${f.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}${mia?(()=>{const vp=chatVistoPor(m),todas=chatConv==='grupo'?Object.keys(CHAT_MIEMBROS).length-1:1;return ` <span class="mi chat-check${vp.length>=todas?' visto':''}">${vp.length>=todas?'done_all':'done'}</span>`;})():''}</span></div>`;
+    if(mia&&m===ultMia&&chatConv==='grupo'){const vp=chatVistoPor(m);if(vp.length)html+=`<div class="chat-visto">Visto por ${vp.map(x=>CHAT_MIEMBROS[x]).join(' y ')}</div>`;}
   });
   box.innerHTML=html||`<div class="chat-vacio"><span class="mi">forum</span>${chatConv==='grupo'?'Escríbanse aquí lo del día a día.':'Aún no hay mensajes. Escribe el primero.'}</div>`;
   box.dataset.firma=firma;
@@ -5565,8 +5628,9 @@ function chatPintar(){
 function iniciarChat(){
   detenerChat(); if(!chatClave()||!window.tr3Chat)return;
   chatPararFn=tr3Chat.escuchar(l=>{chatMsgs=l;chatPintar();chatPintarBadges();});
+  if(tr3Chat.leidos)chatPararLeidos=tr3Chat.leidos(l=>{const yo=chatClave();l.forEach(x=>{if(!x||!x.clave||!x.conv)return;const k=x.clave+'__'+x.conv;if(x.clave===yo)chatVistos[k]=Math.max(chatVistos[k]||0,Number(x.t)||0);else chatVistos[k]=Number(x.t)||0;});chatPintar();});
 }
-function detenerChat(){if(chatPararFn){chatPararFn();chatPararFn=null;}chatMsgs=[];chatPintarBadges();}
+function detenerChat(){if(chatPararFn){chatPararFn();chatPararFn=null;}if(chatPararLeidos){chatPararLeidos();chatPararLeidos=null;}chatMsgs=[];chatVistos={};chatPintarBadges();}
 // el chat ocupa el alto visible real del celular (también con el teclado abierto)
 function chatAjustarAlto(){
   const ov=document.getElementById('modal-chat');if(!chatAbierto||!ov)return;
