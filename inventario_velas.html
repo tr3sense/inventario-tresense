@@ -677,6 +677,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
 .prod-total span{font-size:12px;font-weight:700;display:block;}
 .prod-total b{font-size:22px;font-weight:800;}
 .prod-total .mi{font-size:26px!important;}
+.compra-mini{width:52px;height:52px;border-radius:14px;object-fit:cover;flex-shrink:0;cursor:zoom-in;align-self:flex-start;}
 .activo-foto{width:88px;height:88px;border-radius:18px;border:none;background:#f3ebe9;color:#5c6d5d;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;cursor:pointer;}
 .activo-foto img{width:100%;height:100%;object-fit:cover;}
 .activo-foto .mi{font-size:28px;}
@@ -1191,9 +1192,9 @@ html.chat-on,html.chat-on body{overflow:hidden;}
     <datalist id="dl-insumos"></datalist><datalist id="dl-proveedores"></datalist>
     <div class="info-box" id="compra-repetida" style="display:none;"></div>
     <div class="form-group"><label class="form-label">Cantidad total</label><input type="number" id="insumo-q" step="0.01" oninput="calcInsUnit()" placeholder="Ej: 1000"></div>
-    <div class="form-group"><label class="form-label">Valor total ($)</label><input type="number" id="insumo-valor" oninput="calcInsUnit()" placeholder="Ej: 40000"></div>
+    <div class="form-group"><label class="form-label">Valor total ($)</label><input type="text" inputmode="numeric" class="dinero" id="insumo-valor" oninput="calcInsUnit()" placeholder="Ej: 40.000"></div>
     <div class="form-group"><label class="form-label">Unidad de medida</label>
-      <select id="insumo-unidad"><option value="gr">gr</option><option value="cm">cm</option><option value="un">un</option><option value="ml">ml</option></select>
+      <select id="insumo-unidad"><option value="gr">gr</option><option value="kg">kg</option><option value="cm">cm</option><option value="un">un</option><option value="ml">ml</option></select>
     </div>
     <div class="form-group"><label class="form-label">Categoría</label>
       <select id="insumo-tipo"><option value="MP">MP — Materia Prima</option><option value="CIF">CIF — Costo Indirecto</option></select>
@@ -1205,6 +1206,11 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       </div>
     </div>
     <input type="hidden" id="insumo-disponibilidad" value="existente">
+    <div class="form-group"><label class="form-label">Foto de la compra</label>
+      <button type="button" class="activo-foto" id="insumo-foto-btn" onclick="document.getElementById('input-foto-insumo').click()" aria-label="Agregar foto de la compra"><span class="mi">add_a_photo</span></button>
+      <input type="file" accept="image/*" id="input-foto-insumo" style="display:none;" onchange="fotoInsumoElegida(this)">
+      <input type="hidden" id="insumo-foto">
+    </div>
     <div class="form-group"><label class="form-label">Comprobante de pago o factura</label>
       <div id="comp-box"></div>
       <input type="file" id="input-comp" accept="image/*,application/pdf" style="display:none;" onchange="compElegido(this)">
@@ -1226,7 +1232,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
     </div>
     <div class="form-group"><label class="form-label">Cantidad usada</label><input type="number" id="ing-cantidad" step="0.01" oninput="calcIngTotal()" placeholder="Ej: 30"></div>
     <div class="form-group"><label class="form-label">Unidad</label>
-      <select id="ing-unidad"><option value="gr">gr</option><option value="cm">cm</option><option value="un">un</option><option value="ml">ml</option></select>
+      <select id="ing-unidad" onchange="calcIngTotal()"><option value="gr">gr</option><option value="kg">kg</option><option value="cm">cm</option><option value="un">un</option><option value="ml">ml</option></select>
     </div>
     <div class="info-box">Total: <strong id="ing-total-preview">$0</strong></div>
     <button class="btn btn-verde" onclick="guardarIngrediente()">Guardar</button>
@@ -1251,7 +1257,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
     <div class="form-group"><label class="form-label">Nombre / referencia</label><input type="text" id="activo-nombre" placeholder="Ej: Gramera"></div>
     <div class="form-group"><label class="form-label">Proveedor</label><input type="text" id="activo-proveedor" placeholder="Ej: Homecenter"></div>
     <div class="form-group"><label class="form-label">Fecha compra</label><input type="date" id="activo-fecha"></div>
-    <div class="form-group"><label class="form-label">Valor total ($)</label><input type="number" id="activo-valor" placeholder="Ej: 20000"></div>
+    <div class="form-group"><label class="form-label">Valor total ($)</label><input type="text" inputmode="numeric" class="dinero" id="activo-valor" placeholder="Ej: 20.000"></div>
     <div class="form-group"><label class="form-label">Cantidad total</label><input type="number" id="activo-cantidad" value="1" min="1"></div>
     <div class="form-group"><label class="form-label">Disponibilidad</label>
       <div class="toggle-group">
@@ -1565,7 +1571,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       </div>
       <div class="form-group">
         <label class="form-label">CUV del producto ($)</label>
-        <input type="number" id="puv-cuv" placeholder="Ej: 12000" oninput="calcPUV()">
+        <input type="text" inputmode="numeric" class="dinero" id="puv-cuv" placeholder="Ej: 12.000" oninput="calcPUV()">
       </div>
       <div class="form-group">
         <label class="form-label">% Margen de contribución</label>
@@ -1582,7 +1588,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
 
       <div class="form-group">
         <label class="form-label">PUV por numerología ($) <span style="font-size:11px;color:var(--texto-suave);">— precio que se envía a las socias</span></label>
-        <input type="number" id="puv-numerologia" placeholder="Ej: 28000" oninput="calcPUVNumerologia()">
+        <input type="text" inputmode="numeric" class="dinero" id="puv-numerologia" placeholder="Ej: 28.000" oninput="calcPUVNumerologia()">
       </div>
       <div id="puv-numerologia-resultado" class="info-box" style="display:none;">
         PUV numerología: <strong id="puv-num-valor">$0</strong><br>
@@ -2106,13 +2112,24 @@ html.chat-on,html.chat-on body{overflow:hidden;}
     if (prov) return precioInsumo_(insD, nombre, "");
     return 0;
   }
+  // Unidad de la compra usada para el precio, y conversión gr ↔ kg
+  function unidadInsumo_(insD, nombre, prov) {
+    prov = String(prov || "");
+    for (var k = insD.length - 1; k >= 1; k--) if (insD[k][0] === nombre && (!prov || String(insD[k][7] || "") === prov)) return String(insD[k][3] || "");
+    return prov ? unidadInsumo_(insD, nombre, "") : "";
+  }
+  function factorUnidad_(uIng, uIns) {
+    if (uIng === "gr" && uIns === "kg") return 0.001;
+    if (uIng === "kg" && uIns === "gr") return 1000;
+    return 1;
+  }
   function recostearInsumos_(ss, nombres) {
     var insD = ss.getSheetByName("Insumos").getDataRange().getValues();
     var hC = ss.getSheetByName("Costeo por producto"); if (!hC) return;
     var dC = hC.getDataRange().getValues(), prods = {};
     for (var i = 1; i < dC.length; i++) {
       if (nombres.indexOf(dC[i][1]) < 0) continue;
-      var tot = precioInsumo_(insD, dC[i][1], dC[i][5]) * (Number(dC[i][2]) || 0);
+      var tot = precioInsumo_(insD, dC[i][1], dC[i][5]) * (Number(dC[i][2]) || 0) * factorUnidad_(String(dC[i][3] || ""), unidadInsumo_(insD, dC[i][1], dC[i][5]));
       if (Number(dC[i][4]) !== tot) { hC.getRange(i + 1, 5).setValue(tot); prods[dC[i][0]] = 1; }
     }
     Object.keys(prods).forEach(function (p) { recalcularDesarrollo(ss, p); });
@@ -2471,7 +2488,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
     if (params.accion === "agregarInsumo") {
       var hI = ss.getSheetByName("Insumos");
       var unit = params.q > 0 ? params.valorTotal / params.q : 0;
-      hI.appendRow([params.nombre, params.q, params.valorTotal, params.unidad, params.tipo, unit, params.disponibilidad || "existente", params.proveedor || "", params.comprobante || ""]);
+      hI.appendRow([params.nombre, params.q, params.valorTotal, params.unidad, params.tipo, unit, params.disponibilidad || "existente", params.proveedor || "", params.comprobante || "", params.foto || ""]);
       recostearInsumos_(ss, [params.nombre]);
       registrarActividad(params.usuario, "Compra agregada", params.nombre, params.tipo);
       return jsonResponse({ ok: true });
@@ -2490,6 +2507,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       hIe.getRange(f, 7).setValue(params.disponibilidad || "existente");
       hIe.getRange(f, 8).setValue(params.proveedor || "");
       if (params.comprobante !== undefined) hIe.getRange(f, 9).setValue(params.comprobante || "");
+      if (params.foto !== undefined) hIe.getRange(f, 10).setValue(params.foto || "");
       var provNuevo = params.proveedor || "";
       if (nombreAntes && (nombreAntes !== params.nombre || provAntes !== provNuevo)) {
         var hCn = ss.getSheetByName("Costeo por producto"), dCn = hCn.getDataRange().getValues();
@@ -2517,7 +2535,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       var hC = ss.getSheetByName("Costeo por producto");
       var insD = ss.getSheetByName("Insumos").getDataRange().getValues();
       var unitario = precioInsumo_(insD, params.insumo, params.proveedor);
-      var totalC = unitario * (Number(params.cantidad) || 0);
+      var totalC = unitario * (Number(params.cantidad) || 0) * factorUnidad_(String(params.unidad || ""), unidadInsumo_(insD, params.insumo, params.proveedor));
       if (params.accion === "agregarCosteoProducto") {
         hC.appendRow([params.producto, params.insumo, params.cantidad, params.unidad, totalC, params.proveedor || ""]);
         recalcularDesarrollo(ss, params.producto);
@@ -3372,6 +3390,7 @@ function renderInsumos(d){
     const disp=d[i][6]||'existente';
     const inexistente=disp==='inexistente';
     html+=`<div class="cont-row" style="${inexistente?'opacity:0.55;':''}">
+      ${d[i][9]&&String(d[i][9]).startsWith('data:image')?`<img class="compra-mini" src="${d[i][9]}" alt="" onclick="verFotoGrande(this.src)">`:''}
       <div class="cont-row-info">
         <div class="cont-row-top"><span class="cont-nombre">${d[i][0]}</span><span class="badge-tipo ${d[i][4]==='MP'?'badge-mp':'badge-cif'}">${d[i][4]}</span></div>
         <div class="cont-det">${d[i][1]} ${d[i][3]} · Total ${fmt(d[i][2]||0)} · ${fmt(d[i][5]||0)}/${d[i][3]}</div>
@@ -3412,6 +3431,9 @@ window.revisarCompraRepetida=()=>{
   box.innerHTML=`<span class="mi">info</span> Ya tienes <b>${escT(String(r[0]))}</b>${r[7]?' de '+escT(String(r[7])):''} a ${fmt(r[5]||0)}/${r[3]}. Si solo cambió el precio, edita esa compra.<button type="button" class="btn btn-crema" style="margin-top:8px;padding:9px;" onclick="abrirModalInsumo(${fila})"><span class="mi">edit</span> Editar esa compra</button>`;
   box.style.display='block';
 };
+function pintarFotoInsumo(foto){document.getElementById('insumo-foto').value=foto||'';document.getElementById('insumo-foto-btn').innerHTML=foto?`<img src="${foto}" alt="">`:'<span class="mi">add_a_photo</span>';}
+window.fotoInsumoElegida=async inp=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;try{pintarFotoInsumo(await reducirFotoP2(f));}catch(e){toast('No se pudo leer la foto','error');}};
+window.verFotoGrande=src=>{if(!src)return;document.getElementById('chat-foto-grande').src=src;abrirModal('modal-chat-foto');};
 window.abrirModalInsumo=fila=>{
   llenarSugerenciasCompra();document.getElementById('compra-repetida').style.display='none';
   if(fila!==undefined){
@@ -3427,6 +3449,7 @@ window.abrirModalInsumo=fila=>{
     document.getElementById('modal-insumo-title').textContent='Editar compra';
     setInsumoDisp(d[6]||'existente');
     compReset(d[8]||'');
+    pintarFotoInsumo(d[9]||'');
   }else{
     document.getElementById('insumo-fila').value='';
     ['insumo-nombre','insumo-q','insumo-valor','insumo-proveedor'].forEach(id=>document.getElementById(id).value='');
@@ -3434,6 +3457,7 @@ window.abrirModalInsumo=fila=>{
     document.getElementById('modal-insumo-title').textContent='Agregar compra';
     setInsumoDisp('existente');
     compReset('');
+    pintarFotoInsumo('');
   }
   abrirModal('modal-insumo');
 };
@@ -3452,6 +3476,7 @@ window.guardarInsumo=async()=>{
     tipo:document.getElementById('insumo-tipo').value,
     proveedor:document.getElementById('insumo-proveedor').value.trim(),
     disponibilidad:document.getElementById('insumo-disponibilidad').value,
+    foto:document.getElementById('insumo-foto').value,
     usuario:usuarioActual?usuarioActual.nombre:''
   };
   if(fila)p.fila=parseInt(fila)+1;
@@ -3725,7 +3750,9 @@ window.calcIngTotal=()=>{
   const opt=sel.options[sel.selectedIndex];
   const precio=opt&&opt.dataset.precio?parseFloat(opt.dataset.precio):0;
   const cant=parseFloat(document.getElementById('ing-cantidad').value)||0;
-  document.getElementById('ing-total-preview').textContent=fmt(precio*cant);
+  const uIng=document.getElementById('ing-unidad').value,uIns=opt&&opt.dataset.unit||'';
+  const f=uIng==='gr'&&uIns==='kg'?0.001:uIng==='kg'&&uIns==='gr'?1000:1;
+  document.getElementById('ing-total-preview').textContent=fmt(precio*cant*f);
 };
 window.guardarIngrediente=async()=>{
   const selI=document.getElementById('ing-insumo'),optI=selI.options[selI.selectedIndex];
@@ -3815,7 +3842,7 @@ let tarifasEdit=[];
 function pintarTarifas(){
   document.getElementById('tarifas-lista').innerHTML=tarifasEdit.map((t,i)=>`<div class="tarifa-fila">
     <input type="text" value="${escT(t.concepto)}" placeholder="Concepto" oninput="tarifasEdit[${i}].concepto=this.value">
-    <div class="tarifa-fila2"><input type="number" value="${t.valor}" placeholder="Valor por hora" oninput="tarifasEdit[${i}].valor=Number(this.value)||0">
+    <div class="tarifa-fila2"><input type="text" inputmode="numeric" class="dinero" value="${t.valor}" placeholder="Valor por hora" oninput="tarifasEdit[${i}].valor=Number(this.value)||0">
     <select onchange="tarifasEdit[${i}].aplica=this.value">${['MOD','MOI','Todas'].map(a=>`<option value="${a}"${t.aplica===a?' selected':''}>${a==='Todas'?'MOD + MOI':a}</option>`).join('')}</select>
     <button class="tarea-del" onclick="tarifasEdit.splice(${i},1);pintarTarifas()" aria-label="Quitar"><span class="mi">delete</span></button></div>
   </div>`).join('')||'<div class="p2-vacio">Sin conceptos.</div>';
@@ -4040,6 +4067,26 @@ window.guardarActivo=async()=>{
 // UTILS
 function abrirModal(id){document.getElementById(id).style.display='flex';}
 
+// ===== CAMPOS DE DINERO: se ven con punto de miles (100.000) y el código sigue leyendo el número limpio =====
+const _valorInput=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+function fmtMiles(v){const d=String(v==null?'':v).replace(/[^\d]/g,'');return d?d.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.'):'';}
+function activarDinero(el){
+  if(el._dinero)return;el._dinero=true;
+  Object.defineProperty(el,'value',{configurable:true,
+    get(){return _valorInput.get.call(this).replace(/\./g,'');},
+    set(v){const n=v===''||v==null?'':String(Math.round(Number(String(v).replace(/\./g,'').replace(',','.'))||0));_valorInput.set.call(this,n===''||(n==='0'&&String(v)==='')?'':fmtMiles(n));}});
+  _valorInput.set.call(el,fmtMiles(_valorInput.get.call(el)));
+  el.addEventListener('input',()=>{
+    const crudo=_valorInput.get.call(el),pos=el.selectionStart||0,digIzq=crudo.slice(0,pos).replace(/[^\d]/g,'').length;
+    const nuevo=fmtMiles(crudo);if(nuevo===crudo)return;
+    _valorInput.set.call(el,nuevo);
+    let k=0,c=0;while(k<nuevo.length&&c<digIzq){if(/\d/.test(nuevo[k]))c++;k++;}
+    try{el.setSelectionRange(k,k);}catch(e){}
+  },true);
+}
+function activarDineroEn(raiz){(raiz||document).querySelectorAll('input.dinero').forEach(activarDinero);}
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('input.dinero'))activarDinero(n);else if(n.querySelectorAll)activarDineroEn(n);}));}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',()=>activarDineroEn());activarDineroEn();
 function cargandoEn(id,msg){const el=document.getElementById(id);if(!el)return;if(el.children.length&&!el.querySelector('.spinner-wrap'))return;el.innerHTML=spinnerHtml(msg);}
 function spinnerHtml(msg){return `<div class="spinner-wrap"><div class="spinner"></div><div class="spinner-text">${msg||'Cargando...'}</div></div>`;}
 
