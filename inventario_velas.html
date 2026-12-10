@@ -677,6 +677,8 @@ html.chat-on,html.chat-on body{overflow:hidden;}
 .prod-total span{font-size:12px;font-weight:700;display:block;}
 .prod-total b{font-size:22px;font-weight:800;}
 .prod-total .mi{font-size:26px!important;}
+.compras-grupo{font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#9a8f8d;margin:14px 0 2px;}
+.compras-grupo:first-child{margin-top:2px;}
 .compra-mini{width:52px;height:52px;border-radius:14px;object-fit:cover;flex-shrink:0;cursor:zoom-in;align-self:flex-start;}
 .activo-foto{width:88px;height:88px;border-radius:18px;border:none;background:#f3ebe9;color:#5c6d5d;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;cursor:pointer;}
 .activo-foto img{width:100%;height:100%;object-fit:cover;}
@@ -3384,9 +3386,14 @@ async function cargarInsumos(force){
 }
 
 function renderInsumos(d){
-  let html='';
-  for(let i=1;i<d.length;i++){
-    if(!d[i][0])continue;
+  let html='',grupo='';
+  // orden: primero MP y luego CIF; dentro de cada grupo por nombre (y proveedor)
+  const rangoT=t=>t==='MP'?0:t==='CIF'?1:2;
+  const orden=[];for(let i=1;i<d.length;i++)if(d[i]&&d[i][0])orden.push(i);
+  orden.sort((a,b)=>rangoT(d[a][4])-rangoT(d[b][4])||String(d[a][0]).localeCompare(String(d[b][0]),'es',{sensitivity:'base'})||String(d[a][7]||'').localeCompare(String(d[b][7]||''),'es',{sensitivity:'base'}));
+  for(const i of orden){
+    const g=d[i][4]==='MP'?'Materia prima (MP)':d[i][4]==='CIF'?'Costos indirectos (CIF)':'Otros';
+    if(g!==grupo){grupo=g;html+=`<div class="compras-grupo">${g}</div>`;}
     const disp=d[i][6]||'existente';
     const inexistente=disp==='inexistente';
     html+=`<div class="cont-row" style="${inexistente?'opacity:0.55;':''}">
