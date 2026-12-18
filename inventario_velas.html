@@ -717,6 +717,18 @@ html.chat-on,html.chat-on body{overflow:hidden;}
 .ent-btn{border:none;border-radius:999px;background:#5c6d5d;color:#fff;font:700 13px Karla,sans-serif;padding:9px 14px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;}
 .ent-btn .mi{font-size:18px;}
 .ent-atras{background:#dbc0bd;color:#5c6d5d;border-radius:999px;padding:1px 8px;font-weight:700;}
+.prod-acciones{display:flex;flex-wrap:wrap;gap:6px;}
+.prod-acciones .ficha-link{margin-top:6px;}
+.precio-promo{font-weight:800;color:#5c6d5d;}
+.precio-promo s{font-weight:400;color:var(--texto-mini);margin-left:6px;}
+.badge-promo{display:inline-flex;align-items:center;gap:3px;background:#dbc0bd;color:#5c6d5d;border-radius:999px;padding:2px 9px 2px 6px;font:700 11px Karla,sans-serif;margin-top:4px;}
+.badge-promo .mi,.badge-aprob .mi{font-size:14px;}
+.badge-aprob{display:inline-flex;align-items:center;gap:3px;color:#5c6d5d;font:700 11px Karla,sans-serif;margin-top:4px;}
+.pinv-promo{background:#f7f4f3;border-radius:16px;padding:12px 12px 4px;margin-top:4px;}
+.pinv-promo input{background:#fff;}
+.pinv-promo-tit{display:flex;align-items:center;gap:6px;font-weight:800;color:#5c6d5d;margin-bottom:8px;}
+.pinv-promo-tit span:last-child{font-weight:500;color:var(--texto-mini);font-size:12px;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .ficha-link{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:none;background:#f3ebe9;color:#5c6d5d;border-radius:999px;padding:4px 11px 4px 8px;font:700 12px Karla,sans-serif;cursor:pointer;}
 .ficha-link .mi{font-size:15px;}
 .ficha-cab{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 16px;}
@@ -1246,6 +1258,36 @@ html.chat-on,html.chat-on body{overflow:hidden;}
 <!-- MODAL PVU -->
 
 <!-- MODAL ACTIVO -->
+<div class="modal-overlay" id="modal-producto-inv" onclick="if(event.target===this)cerrarModal('modal-producto-inv')">
+  <div class="modal-card">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="pinv-titulo">Nuevo producto</div>
+    <input type="hidden" id="pinv-fila">
+    <div class="form-group"><label class="form-label">Foto</label>
+      <button type="button" class="activo-foto" id="pinv-foto-btn" onclick="document.getElementById('input-foto-pinv').click()" aria-label="Agregar foto del producto"><span class="mi">add_a_photo</span></button>
+      <input type="file" accept="image/*" id="input-foto-pinv" style="display:none;" onchange="fotoPinvElegida(this)">
+      <input type="hidden" id="pinv-foto">
+    </div>
+    <div class="form-group"><label class="form-label">Nombre del producto</label><input type="text" id="pinv-nombre" maxlength="80" placeholder="Ej: Vela peonía"></div>
+    <div class="form-group"><label class="form-label">Precio de venta ($)</label><input type="text" inputmode="numeric" class="dinero" id="pinv-precio" placeholder="Ej: 30.500"></div>
+    <div class="form-row-2">
+      <div class="form-group" id="pinv-stock-wrap"><label class="form-label">Stock inicial</label><input type="number" id="pinv-stock" min="0" value="0"></div>
+      <div class="form-group"><label class="form-label">Stock mínimo</label><input type="number" id="pinv-minimo" min="0" value="3"></div>
+    </div>
+    <div class="pinv-promo">
+      <div class="pinv-promo-tit"><span class="mi">sell</span> Precio de promoción <span>(opcional)</span></div>
+      <div class="form-group"><label class="form-label">Precio en promoción ($)</label><input type="text" inputmode="numeric" class="dinero" id="pinv-promo" placeholder="Ej: 25.000"></div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Desde</label><input type="date" id="pinv-desde"></div>
+        <div class="form-group"><label class="form-label">Hasta</label><input type="date" id="pinv-hasta"></div>
+      </div>
+      <button type="button" class="btn btn-crema" id="pinv-quitar-promo" style="display:none;margin-top:0;" onclick="quitarPromoPinv()"><span class="mi">close</span> Quitar promoción</button>
+    </div>
+    <p class="p2-sub" id="pinv-nota" style="margin:8px 0 0;"></p>
+    <button class="btn btn-verde" id="btn-guardar-pinv" onclick="guardarProductoInv()"><span class="mi">check</span> Guardar</button>
+    <button class="btn btn-crema" onclick="cerrarModal('modal-producto-inv')">Cancelar</button>
+  </div>
+</div>
 <div class="modal-overlay" id="modal-activo">
   <div class="modal-card">
     <div class="modal-handle"></div>
@@ -1257,10 +1299,13 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       <input type="hidden" id="activo-foto">
     </div>
     <div class="form-group"><label class="form-label">Nombre / referencia</label><input type="text" id="activo-nombre" placeholder="Ej: Gramera"></div>
+    <div class="form-group"><label class="form-label">Categoría</label><input type="text" id="activo-categoria" list="dl-cat-activos" autocomplete="off" placeholder="Ej: Moldes · Vela"><datalist id="dl-cat-activos"></datalist></div>
     <div class="form-group"><label class="form-label">Proveedor</label><input type="text" id="activo-proveedor" placeholder="Ej: Homecenter"></div>
     <div class="form-group"><label class="form-label">Fecha compra</label><input type="date" id="activo-fecha"></div>
     <div class="form-group"><label class="form-label">Valor total ($)</label><input type="text" inputmode="numeric" class="dinero" id="activo-valor" placeholder="Ej: 20.000"></div>
     <div class="form-group"><label class="form-label">Cantidad total</label><input type="number" id="activo-cantidad" value="1" min="1"></div>
+    <div class="form-group"><label class="form-label">Cantidad para comprar</label><input type="number" id="activo-porcomprar" min="0" placeholder="Ej: 2"></div>
+    <div class="form-group"><label class="form-label">Observación</label><input type="text" id="activo-observacion" maxlength="200" placeholder="Opcional"></div>
     <div class="form-group"><label class="form-label">Disponibilidad</label>
       <div class="toggle-group">
         <div class="toggle-btn active" id="act-btn-existente" onclick="setActivoDisp('existente')"><span class="mi">check_circle</span> Existente</div>
@@ -1298,6 +1343,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       <div class="p2-head"><h1 class="p2-h1">Stock</h1><span class="p2-spot"><svg viewBox="0 0 32 32" width="48" height="48" aria-hidden="true"><g fill="none"><path fill="#dbc0bd" d="M19.629 30h-7.913c-.78 0-1.412-.631-1.412-1.412V15.47c0-.78.632-1.412 1.412-1.412h7.913c.78 0 1.412.632 1.412 1.412v13.118c0 .78-.632 1.412-1.412 1.412"/><path fill="#5c6d5d" d="M16.479 9.732h-1.613v2.372h1.613z"/><path fill="#f3ebe9" d="M20.54 11.45h-9.735c-.997 0-1.805.808-1.805 1.804v4.643c0 .79.634 1.433 1.42 1.448c.812.015 1.476-.674 1.476-1.486v-2.345c0-.252.204-.455.456-.455h2.94c.192 0 .348.155.348.348v.764c0 .812.665 1.501 1.476 1.486a1.447 1.447 0 0 0 1.42-1.448v-.695a.456.456 0 1 1 .912 0v4.638c0 .812.664 1.502 1.476 1.486a1.447 1.447 0 0 0 1.42-1.448v-6.935c0-.997-.807-1.806-1.803-1.806"/><path fill="#dbc0bd" d="m18.258 5.571l-1.85-3.15a.854.854 0 0 0-1.472 0l-1.855 3.16q-.036.058-.07.12L13 5.716a3.04 3.04 0 0 0-.373 1.585a3.066 3.066 0 0 0 3.004 2.927a3.047 3.047 0 0 0 2.627-4.658"/><path fill="#f9f6f3" d="M15.673 9.036a1.663 1.663 0 1 0 0-3.326a1.663 1.663 0 0 0 0 3.326"/></g></svg></span></div>
       <div id="resumen-stock" class="resumen-stock" style="display:none;"></div>
       <div id="alerta-banner" class="alerta-banner"></div>
+      <div class="prod-intro"><div><b>Productos</b><span>Crea productos y cambia precios o promociones.</span></div><button class="icon-btn p2-agregar" onclick="abrirProductoInv()"><span class="mi">add</span> Nuevo</button></div>
       <div class="scroll-box" id="lista-productos"><div class="loading" style="text-align:center;padding:24px;color:var(--texto-mini);">Cargando...</div></div>
       <p class="ultimo-update" id="ultimo-update"></p>
     </div>
@@ -2253,6 +2299,13 @@ html.chat-on,html.chat-on body{overflow:hidden;}
     return mejor;
   }
 
+  // Precio vigente de un producto: el de promoción si está dentro de sus fechas
+  function hoyISO_() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function promoActiva_(fila) {
+    var pr = Number(fila[6]) || 0, de = String(fila[7] || "").slice(0, 10), ha = String(fila[8] || "").slice(0, 10), h = hoyISO_();
+    return pr > 0 && (!de || h >= de) && (!ha || h <= ha);
+  }
+  function precioVigente_(fila) { return promoActiva_(fila) ? Number(fila[6]) : (Number(fila[3]) || 0); }
   function procesar(ss, params) {
     // ===== REGISTRAR VENTA =====
     if (!params.accion) {
@@ -2263,7 +2316,7 @@ html.chat-on,html.chat-on body{overflow:hidden;}
         if (invDatos[i][0] === params.producto) {
           var stockActual = Number(invDatos[i][1]) || 0;
           var minimo = Number(invDatos[i][2]) || 3;
-          var precio = Number(invDatos[i][3]) || 0;
+          var precio = precioVigente_(invDatos[i]);
           var cantidad = Number(params.cantidad) || 0;
           var nuevoStock = stockActual - cantidad;
           hInv.getRange(i + 1, 2).setValue(nuevoStock);
@@ -2643,6 +2696,37 @@ html.chat-on,html.chat-on body{overflow:hidden;}
       registrarActividad(params.usuario, "Producto eliminado de desarrollo", params.producto, "");
       return jsonResponse({ ok: true });
     }
+    // ===== PRODUCTOS DESDE STOCK (las socias crean y editan; la contadora aprueba después) =====
+    if (params.accion === "crearProductoInv") {
+      var hPi = ss.getSheetByName("InventarioTresense"), dPi = hPi.getDataRange().getValues();
+      var nomPi = String(params.nombre || "").trim();
+      if (!nomPi) return jsonResponse({ ok: false, error: "nombre" });
+      for (var pi = 1; pi < dPi.length; pi++) if (String(dPi[pi][0]).trim().toLowerCase() === nomPi.toLowerCase()) return jsonResponse({ ok: false, error: "existe" });
+      hPi.appendRow([nomPi, Number(params.stock) || 0, Number(params.minimo) || 3, Number(params.precio) || 0, params.foto || "", "", Number(params.promo) || 0, params.promoDesde || "", params.promoHasta || ""]);
+      var hDp = ss.getSheetByName("Productos Desarrollo");
+      if (hDp) {
+        var dDp = hDp.getDataRange().getValues(), yaDp = false;
+        for (var dp = 1; dp < dDp.length; dp++) if (String(dDp[dp][0]).trim().toLowerCase() === nomPi.toLowerCase()) yaDp = true;
+        if (!yaDp) hDp.appendRow([nomPi, 0, 0, 0, 0, "Pendiente de costeo", 0, new Date(), 0, 0, 0]);
+      }
+      registrarActividad(params.usuario, "Producto creado en Stock", nomPi, "$" + (Number(params.precio) || 0));
+      avisar("socias", "Nuevo producto en Stock", nomPi + (Number(params.precio) ? " · $" + Number(params.precio).toLocaleString("es-CO") : ""));
+      return jsonResponse({ ok: true });
+    }
+    if (params.accion === "editarProductoInv") {
+      var hPe = ss.getSheetByName("InventarioTresense"), dPe = hPe.getDataRange().getValues(), fPe = Number(params.fila), filaPe = 0;
+      if (fPe > 0 && dPe[fPe] && dPe[fPe][0] === params.nombre) filaPe = fPe;
+      else for (var pe = 1; pe < dPe.length; pe++) if (dPe[pe][0] === params.nombre) { filaPe = pe; break; }
+      if (!filaPe) return jsonResponse({ ok: false, error: "no-encontrado" });
+      hPe.getRange(filaPe + 1, 4).setValue(Number(params.precio) || 0);
+      hPe.getRange(filaPe + 1, 3).setValue(Number(params.minimo) || 3);
+      if (params.foto !== undefined) hPe.getRange(filaPe + 1, 5).setValue(params.foto || "");
+      hPe.getRange(filaPe + 1, 7).setValue(Number(params.promo) || 0);
+      hPe.getRange(filaPe + 1, 8).setValue(params.promoDesde || "");
+      hPe.getRange(filaPe + 1, 9).setValue(params.promoHasta || "");
+      registrarActividad(params.usuario, "Producto editado en Stock", params.nombre, "$" + (Number(params.precio) || 0) + (Number(params.promo) ? " · promo $" + Number(params.promo) : ""));
+      return jsonResponse({ ok: true });
+    }
     if (params.accion === "aprobarProducto") {
       var hA = ss.getSheetByName("Productos Desarrollo");
       var hInvA = ss.getSheetByName("InventarioTresense");
@@ -2667,20 +2751,36 @@ html.chat-on,html.chat-on body{overflow:hidden;}
 
     // ===== ACTIVOS FIJOS =====
     if (params.accion === "agregarActivo") {
-      ss.getSheetByName("Activos Fijos").appendRow([params.nombre, params.fechaCompra || "", params.valor, params.cantidad || 1, params.proveedor || "", params.disponibilidad || "existente", params.foto || ""]);
+      ss.getSheetByName("Activos Fijos").appendRow([params.nombre, params.fechaCompra || "", Number(params.valor) || 0, params.cantidad || 1, params.proveedor || "", params.disponibilidad || "existente", params.foto || "", params.categoria || "", Number(params.porComprar) || 0, params.observacion || ""]);
       registrarActividad(params.usuario, "Activo agregado", params.nombre, "$" + Math.round(params.valor));
       return jsonResponse({ ok: true });
+    }
+    // Carga de un inventario (p. ej. moldes): agrega solo los que aún no existen (mismo nombre y categoría)
+    if (params.accion === "importarActivos") {
+      var hIa = ss.getSheetByName("Activos Fijos"), dIa = hIa.getDataRange().getValues(), ya = {}, nIa = 0;
+      var llave = function (n, c) { return String(n || "").trim().toLowerCase() + "|" + String(c || "").trim().toLowerCase(); };
+      for (var ia = 1; ia < dIa.length; ia++) ya[llave(dIa[ia][0], dIa[ia][7])] = 1;
+      (params.filas || []).forEach(function (f) {
+        if (!f || !f.nombre || ya[llave(f.nombre, f.categoria)]) return;
+        hIa.appendRow([f.nombre, "", Number(f.valor) || 0, Number(f.cantidad) || 1, f.proveedor || "", "existente", f.foto || "", f.categoria || "", Number(f.porComprar) || 0, f.observacion || ""]);
+        ya[llave(f.nombre, f.categoria)] = 1; nIa++;
+      });
+      if (nIa) registrarActividad(params.usuario, "Inventario cargado", params.origen || "Activos", nIa + " activos");
+      return jsonResponse({ ok: true, agregados: nIa });
     }
     if (params.accion === "editarActivo") {
       var hAc = ss.getSheetByName("Activos Fijos");
       var fa = params.fila;
       hAc.getRange(fa, 1).setValue(params.nombre);
       hAc.getRange(fa, 2).setValue(params.fechaCompra || "");
-      hAc.getRange(fa, 3).setValue(params.valor);
+      hAc.getRange(fa, 3).setValue(Number(params.valor) || 0);
       hAc.getRange(fa, 4).setValue(params.cantidad || 1);
       hAc.getRange(fa, 5).setValue(params.proveedor || "");
       hAc.getRange(fa, 6).setValue(params.disponibilidad || "existente");
       if (params.foto !== undefined) hAc.getRange(fa, 7).setValue(params.foto || "");
+      if (params.categoria !== undefined) hAc.getRange(fa, 8).setValue(params.categoria || "");
+      if (params.porComprar !== undefined) hAc.getRange(fa, 9).setValue(Number(params.porComprar) || 0);
+      if (params.observacion !== undefined) hAc.getRange(fa, 10).setValue(params.observacion || "");
       registrarActividad(params.usuario, "Activo editado", params.nombre, "$" + Math.round(params.valor));
       return jsonResponse({ ok: true });
     }
@@ -3122,6 +3222,12 @@ window.cargarVentasHistorial=async()=>{
 
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
 
+// Promoción vigente (mismas reglas que al registrar la venta)
+function hoyISOc(){return new Date().toLocaleDateString('en-CA');}
+function promoActivaC(f){const pr=Number(f[6])||0,de=String(f[7]||'').slice(0,10),ha=String(f[8]||'').slice(0,10),h=hoyISOc();return pr>0&&(!de||h>=de)&&(!ha||h<=ha);}
+function fechaCortaC(iso){if(!iso)return '';const d=new Date(String(iso).slice(0,10)+'T12:00:00');return isNaN(d)?'':d.toLocaleDateString('es-CO',{day:'numeric',month:'short'});}
+let aprobadosConta=new Set();
+async function cargarAprobadosConta(){try{let d=getCacheC('desarrollo');if(!d){const r=await fetch(API+'?accion=desarrollo');d=await r.json();setCacheC('desarrollo',d);}aprobadosConta=new Set((d||[]).slice(1).filter(x=>x&&x[0]&&String(x[5])==='Aprobado').map(x=>String(x[0]).trim().toLowerCase()));}catch(e){}}
 function renderProductos(datos){
   datosInv=datos; invProductos=datos; precios={};
   const sel=document.getElementById('select-producto');
@@ -3129,16 +3235,18 @@ function renderProductos(datos){
   let html='',alertas=[];
   for(let i=1;i<datos.length;i++){
     if(!datos[i][0])continue;
-    const nombre=datos[i][0],stock=datos[i][1],minimo=datos[i][2]||3,precio=datos[i][3]||0,bajo=stock<=minimo,fotoUrl=datos[i][4]||'';
-    precios[nombre]=precio;
+    const nombre=datos[i][0],stock=datos[i][1],minimo=datos[i][2]||3,precio=Number(datos[i][3])||0,bajo=stock<=minimo,fotoUrl=datos[i][4]||'';
+    const enPromo=promoActivaC(datos[i]),promo=Number(datos[i][6])||0,aprob=aprobadosConta.has(String(nombre).trim().toLowerCase());
+    precios[nombre]=enPromo?promo:precio;
     if(bajo)alertas.push(nombre);
     const fotoHtml=`<button class="foto-btn" onclick="cambiarFotoProducto(${i})" aria-label="Cambiar foto de ${nombre}">`+(fotoUrl?`<img class="producto-foto" src="${fotoUrl}" alt="${nombre}">`:`<span class="producto-foto-placeholder"><span class="mi">add_a_photo</span></span>`)+`</button>`;
     html+=`<div class="producto-item">
       <div class="foto-wrap">${fotoHtml}<button class="btn-reponer-foto" onclick="abrirReponer('${nombre}')">+</button></div>
       <div class="producto-info">
         <div class="producto-nombre">${nombre}</div>
-        ${precio>0?`<div class="producto-precio">${fmt(precio)}</div>`:''}
-        <button class="ficha-link" onclick="abrirFicha(${i})"><span class="mi">description</span> Ficha técnica</button>
+        ${enPromo?`<div class="producto-precio precio-promo">${fmt(promo)}${precio>0?`<s>${fmt(precio)}</s>`:''}</div><span class="badge-promo"><span class="mi">sell</span> Promo${datos[i][8]?' hasta '+fechaCortaC(datos[i][8]):''}</span>`:precio>0?`<div class="producto-precio">${fmt(precio)}</div>`:''}
+        ${aprob?'<div><span class="badge-aprob"><span class="mi">verified</span> Aprobado por contabilidad</span></div>':''}
+        <div class="prod-acciones"><button class="ficha-link" onclick="abrirFicha(${i})"><span class="mi">description</span> Ficha técnica</button><button class="ficha-link" onclick="abrirProductoInv(${i})"><span class="mi">edit</span> Editar</button></div>
         ${bajo?'<span class="badge-bajo"><span class="mi">warning</span> Reponer pronto</span>':'<div style="font-size:12px;color:var(--texto-mini);margin-top:2px;">En stock</div>'}
 
       </div>
@@ -3252,6 +3360,7 @@ window.cargarInventario=async()=>{
     const d=await r.json();
     if(d&&d.length>0){
       sessionStorage.setItem('inv_cache',JSON.stringify(d));
+      await cargarAprobadosConta();
       renderProductos(d);
     } else {
       document.getElementById('lista-productos').innerHTML='<div style="text-align:center;padding:24px;color:var(--texto-mini);">Sin productos.</div>';
@@ -3259,6 +3368,49 @@ window.cargarInventario=async()=>{
   }catch(e){document.getElementById('lista-productos').innerHTML='<div style="text-align:center;padding:24px;color:var(--texto-mini);">Error de conexión.</div>';toast('Error de conexión','error');}
 };
 
+// ===== CREAR / EDITAR PRODUCTO DESDE STOCK =====
+function pintarFotoPinv(f){document.getElementById('pinv-foto').value=f||'';document.getElementById('pinv-foto-btn').innerHTML=f?`<img src="${f}" alt="">`:'<span class="mi">add_a_photo</span>';}
+window.fotoPinvElegida=async inp=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;try{pintarFotoPinv(await reducirFotoP2(f));}catch(e){toast('No se pudo leer la foto','error');}};
+window.quitarPromoPinv=()=>{['pinv-promo','pinv-desde','pinv-hasta'].forEach(id=>document.getElementById(id).value='');document.getElementById('pinv-quitar-promo').style.display='none';};
+window.abrirProductoInv=i=>{
+  const r=i!==undefined&&datosInv&&datosInv[i]?datosInv[i]:null;
+  document.getElementById('pinv-fila').value=r?i:'';
+  document.getElementById('pinv-titulo').textContent=r?'Editar producto':'Nuevo producto';
+  const nom=document.getElementById('pinv-nombre');nom.value=r?r[0]:'';nom.readOnly=!!r;nom.style.opacity=r?'.7':'';
+  document.getElementById('pinv-precio').value=r&&Number(r[3])?r[3]:'';
+  document.getElementById('pinv-stock-wrap').style.display=r?'none':'';document.getElementById('pinv-stock').value=0;
+  document.getElementById('pinv-minimo').value=r?(Number(r[2])||3):3;
+  document.getElementById('pinv-promo').value=r&&Number(r[6])?r[6]:'';
+  document.getElementById('pinv-desde').value=r?String(r[7]||'').slice(0,10):'';
+  document.getElementById('pinv-hasta').value=r?String(r[8]||'').slice(0,10):'';
+  document.getElementById('pinv-quitar-promo').style.display=r&&Number(r[6])?'':'none';
+  pintarFotoPinv(r?(r[4]||''):'');
+  document.getElementById('pinv-nota').textContent=r?'El nombre no se cambia porque las ventas están ligadas a él. Cuando la contadora apruebe el costeo, su precio reemplaza este.':'El producto también aparece en Contabilidad como pendiente de costeo.';
+  abrirModal('modal-producto-inv');
+};
+window.guardarProductoInv=async()=>{
+  const fila=document.getElementById('pinv-fila').value,nombre=document.getElementById('pinv-nombre').value.trim();
+  const precio=parseFloat(document.getElementById('pinv-precio').value)||0,promo=parseFloat(document.getElementById('pinv-promo').value)||0;
+  const desde=document.getElementById('pinv-desde').value,hasta=document.getElementById('pinv-hasta').value;
+  if(!nombre){toast('Escribe el nombre del producto','error');return;}
+  if(!precio){toast('Escribe el precio de venta','error');return;}
+  if(promo){
+    if(!desde||!hasta){toast('Elige las fechas desde y hasta de la promoción','error');return;}
+    if(hasta<desde){toast('La fecha hasta debe ser después de desde','error');return;}
+    if(promo>=precio){toast('El precio de promoción debe ser menor al precio de venta','error');return;}
+  }
+  const p={accion:fila?'editarProductoInv':'crearProductoInv',nombre,precio,minimo:document.getElementById('pinv-minimo').value||3,
+    foto:document.getElementById('pinv-foto').value,promo:promo||0,promoDesde:promo?desde:'',promoHasta:promo?hasta:'',usuario:usuarioActual?usuarioActual.nombre:''};
+  if(fila)p.fila=Number(fila);else p.stock=document.getElementById('pinv-stock').value||0;
+  const btn=document.getElementById('btn-guardar-pinv');btnLoading(btn,'Guardando...');
+  try{
+    const res=await fetch(API,{method:'POST',body:JSON.stringify(p)});const j=await res.json().catch(()=>({}));
+    if(j&&j.ok===false){toast(j.error==='existe'?'Ya existe un producto con ese nombre':'No se pudo guardar','error');btnReset(btn);return;}
+    cerrarModal('modal-producto-inv');sessionStorage.removeItem('inv_cache');clearCacheC('desarrollo');clearCacheC('desarrollo_puv');
+    await cargarInventario();toast(fila?'Producto actualizado':'Producto creado','success');
+  }catch(e){toast('No se pudo guardar','error');}
+  btnReset(btn);
+};
 window.abrirReponer=nombre=>{
   prodReponer=nombre;
   document.getElementById('reponer-nombre').textContent=nombre;
@@ -4009,27 +4161,48 @@ async function cargarActivos(force){
 let activosG=[];
 function renderActivos(d){
   activosG=d;
-  let html='',total=0;
-  for(let i=1;i<d.length;i++){
-    if(!d[i][0])continue;
-    const val=d[i][2]||0,cant=d[i][3]||1,fecha=d[i][1]?new Date(d[i][1]).toLocaleDateString('es-CO'):'—';
-    const disp=d[i][5]||'existente';
-    const prov=d[i][4]||'';
+  let html='',total=0,grupo='';
+  const orden=[];for(let i=1;i<d.length;i++)if(d[i]&&d[i][0])orden.push(i);
+  const cat=i=>String(d[i][7]||'').trim();
+  orden.sort((a,b)=>(cat(a)?1:0)-(cat(b)?1:0)||cat(a).localeCompare(cat(b),'es',{sensitivity:'base'})||String(d[a][0]).localeCompare(String(d[b][0]),'es',{sensitivity:'base'}));
+  for(const i of orden){
+    const fRaw=String(d[i][1]||''),val=Number(d[i][2])||0,cant=Number(d[i][3])||1,fecha=fRaw?new Date(/^\d{4}-\d{2}-\d{2}$/.test(fRaw)?fRaw+'T12:00:00':fRaw).toLocaleDateString('es-CO'):'';
+    const disp=d[i][5]||'existente',prov=d[i][4]||'',porComprar=Number(d[i][8])||0,obs=String(d[i][9]||'');
     const inexistente=disp==='inexistente';
     if(!inexistente)total+=val*cant;
+    const g=cat(i)||'Otros activos';
+    if(g!==grupo){grupo=g;html+=`<div class="compras-grupo">${escT(g)}</div>`;}
+    const det=[val?fmt(val):'',`Cant: ${cant}`,porComprar?`Por comprar: ${porComprar}`:'',prov?escT(prov):''].filter(Boolean).join(' · ');
     html+=`<div class="cont-row" style="${inexistente?'opacity:0.55;':''}">
-      ${d[i][6]?`<img class="activo-mini" src="${d[i][6]}" alt="">`:''}
+      ${d[i][6]?`<img class="activo-mini" src="${d[i][6]}" alt="" onclick="verFotoGrande(this.src)" style="cursor:zoom-in;">`:''}
       <div class="cont-row-info">
-        <span class="cont-nombre">${d[i][0]}</span>
-        <div class="cont-det">${fmt(val)} · Cant: ${cant}${prov?' · '+prov:''}</div>
-        <div class="cont-det"><span class="mi">event</span> ${fecha}</div>
+        <span class="cont-nombre">${escT(String(d[i][0]))}</span>
+        <div class="cont-det">${det}</div>
+        ${fecha?`<div class="cont-det"><span class="mi">event</span> ${fecha}</div>`:''}
+        ${obs?`<div class="cont-det" style="font-style:italic;">${escT(obs)}</div>`:''}
         <div class="cont-disp${inexistente?' no':''}"><span class="mi">${inexistente?'block':'check_circle'}</span> ${inexistente?'Inexistente':'Existente'}</div>
       </div>
-      <button class="p2-roundbtn" onclick="abrirModalActivo(${i},'${d[i][0].replace(/'/g,"\\'")}','${d[i][1]||''}',${val},${cant},'${prov.replace(/'/g,"\\'")}','${disp}')" aria-label="Editar"><span class="mi">edit</span></button>
+      <button class="p2-roundbtn" onclick="abrirModalActivo(${i})" aria-label="Editar"><span class="mi">edit</span></button>
     </div>`;
   }
   ['lista-activos','lista-activos-prod'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html||'<div style="text-align:center;padding:24px;color:var(--texto-mini);">Sin activos.</div>';});
   ['total-activos','total-activos-prod'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<span class="mi">payments</span><div><span>Total inversión (activos existentes)</span><b>'+fmt(total)+'</b></div>';});
+  const cats=[...new Set(orden.map(cat).filter(Boolean))].sort();const dl=document.getElementById('dl-cat-activos');if(dl)dl.innerHTML=cats.map(c=>`<option value="${escT(c)}">`).join('');
+  importarMoldesUnaVez();
+}
+// Carga única del inventario de moldes (archivo moldes.json junto a la app); solo agrega los que falten
+async function importarMoldesUnaVez(){
+  if(!usuarioActual||sessionStorage.getItem('tr3_moldes_chk'))return;
+  sessionStorage.setItem('tr3_moldes_chk','1');
+  try{
+    const r=await fetch('moldes.json',{cache:'no-store'});if(!r.ok)return;
+    const filas=await r.json();if(!Array.isArray(filas)||!filas.length)return;
+    const ya=new Set(activosG.slice(1).filter(x=>x&&x[0]).map(x=>String(x[0]).trim().toLowerCase()+'|'+String(x[7]||'').trim().toLowerCase()));
+    if(filas.every(f=>ya.has(String(f.nombre).trim().toLowerCase()+'|'+String(f.categoria||'').trim().toLowerCase())))return;
+    const res=await fetch(API,{method:'POST',body:JSON.stringify({accion:'importarActivos',filas,origen:'Inventario de moldes',usuario:usuarioActual.nombre})});
+    const j=await res.json().catch(()=>({}));
+    if(j&&j.agregados){clearCacheC('activos');toast(j.agregados+' moldes agregados a Activos fijos','success');cargarActivos(true);}
+  }catch(e){}
 }
 window.setActivoDisp=disp=>{
   document.getElementById('activo-disponibilidad').value=disp;
@@ -4037,6 +4210,11 @@ window.setActivoDisp=disp=>{
   document.getElementById('act-btn-inexistente').classList.toggle('active',disp==='inexistente');
 };
 window.abrirModalActivo=(fila,nombre,fecha,valor,cantidad,proveedor,disp)=>{
+  const ra=fila!==undefined&&activosG[fila]?activosG[fila]:null;
+  if(ra){nombre=ra[0];fecha=ra[1];valor=ra[2];cantidad=ra[3];proveedor=ra[4];disp=ra[5];}
+  document.getElementById('activo-categoria').value=ra?(ra[7]||''):'';
+  document.getElementById('activo-porcomprar').value=ra&&Number(ra[8])?ra[8]:'';
+  document.getElementById('activo-observacion').value=ra?(ra[9]||''):'';
   document.getElementById('activo-fila').value=fila!==undefined?fila:'';
   document.getElementById('activo-nombre').value=nombre||'';
   document.getElementById('activo-proveedor').value=proveedor||'';
@@ -4051,8 +4229,8 @@ window.abrirModalActivo=(fila,nombre,fecha,valor,cantidad,proveedor,disp)=>{
 window.guardarActivo=async()=>{
   const fila=document.getElementById('activo-fila').value;
   const nombre=document.getElementById('activo-nombre').value.trim();
-  const valor=parseFloat(document.getElementById('activo-valor').value);
-  if(!nombre||!valor){toast('Nombre y valor son obligatorios','error');return;}
+  const valor=parseFloat(document.getElementById('activo-valor').value)||0;
+  if(!nombre){toast('Escribe el nombre del activo','error');return;}
   const p={
     accion:fila?'editarActivo':'agregarActivo',
     nombre,valor,
@@ -4061,6 +4239,9 @@ window.guardarActivo=async()=>{
     proveedor:document.getElementById('activo-proveedor').value.trim(),
     disponibilidad:document.getElementById('activo-disponibilidad').value,
     foto:document.getElementById('activo-foto').value,
+    categoria:document.getElementById('activo-categoria').value.trim(),
+    porComprar:document.getElementById('activo-porcomprar').value||0,
+    observacion:document.getElementById('activo-observacion').value.trim(),
     usuario:usuarioActual?usuarioActual.nombre:''
   };
   if(fila)p.fila=parseInt(fila)+1;
