@@ -4084,11 +4084,6 @@ function renderDesarrollo(d){
     const margen=pvu>0?Math.round(((pvu-cmv)/pvu)*100):0;
     const estado=d_i[5]||'En desarrollo';
     const aprobado=estado==='Aprobado';
-    if(!aprobado){
-      if(!d_i[7])continue;
-      const fc=new Date(d_i[7]);
-      if(isNaN(fc.getTime())||(ahora-fc)/(1000*60*60*24)>7)continue;
-    }
     html+=`<div class="des-card p2des">
       <div class="des-card-header"><span class="p2-spot p2-spot-sm" style="background:var(--rosado-light);"><span class="mi">local_florist</span></span><div class="des-card-nombre" style="flex:1;">${d_i[0]}</div><span class="badge ${aprobado?'badge-verde':'badge-amarillo'}">${estado}</span></div>
       <div class="cont-tiles">
@@ -4127,8 +4122,9 @@ window.aprobarProducto=async(producto,btnEl)=>{
   if(btnEl)btnLoading(btnEl,'Aprobando...');
   try{
     await fetch(API,{method:'POST',body:JSON.stringify({accion:'aprobarProducto',usuario:usuarioActual?usuarioActual.nombre:'',producto})});
-    clearCacheC('desarrollo');cargarDesarrollo(true);sessionStorage.removeItem('inv_cache');
+    clearCacheC('desarrollo');clearCacheC('desarrollo_puv');cargarDesarrollo(true);sessionStorage.removeItem('inv_cache');
     toast(producto+' aprobado y en inventario','success');
+    return true;
   }catch(e){toast('Error','error');if(btnEl)btnReset(btnEl);}
 };
 
@@ -5331,6 +5327,7 @@ function renderPUV(d){
         </div>
         ${numPuv>0?`<div class="puv-num"><span>PUV numerología</span><b>${fmt(numPuv)}</b></div>`:''}
         ${parseFloat(d[i][14])>0?`<div class="puv-num"><span>Precio en inventario${d[i][13]==='numerologia'?' (numerología)':d[i][13]==='produccion'?' (producción)':''}</span><b>${fmt(parseFloat(d[i][14]))}</b></div>`:''}
+        ${!aprobado&&parseFloat(d[i][14])>0?`<button class="btn btn-verde" style="margin-top:0;margin-bottom:10px;" onclick="aprobarDesdePUV(${i},this)"><span class="mi">check_circle</span> Aprobar a inventario</button>`:''}
         ${aprobado?`<button class="btn btn-crema" onclick="cargarProdEnPUV(${i})"><span class="mi">edit</span> Editar PUV</button>`:`<div class="p2-btn-row"><button class="btn btn-crema" style="white-space:nowrap;" onclick="cargarProdEnPUV(${i})"><span class="mi">edit</span> Editar PUV</button><button class="btn btn-crema" style="color:#8a5550;white-space:nowrap;" onclick="eliminarDesdePUV(${i},this)"><span class="mi">delete</span> Eliminar</button></div>`}
       </div>`;
     }
@@ -5342,6 +5339,11 @@ function renderPUV(d){
 window.eliminarDesdePUV=async(idx,btnEl)=>{
   const fila=puvDatos[idx];if(!fila||!fila[0]||fila[5]==='Aprobado')return;
   if(await eliminarDesarrollo(fila[0],btnEl))cargarDesarrolloPUV(true);
+};
+// Aprobar desde la tarjeta de PUV (mismo paso que en Desarrollo)
+window.aprobarDesdePUV=async(idx,btnEl)=>{
+  const fila=puvDatos[idx];if(!fila||!fila[0]||fila[5]==='Aprobado')return;
+  if(await aprobarProducto(fila[0],btnEl))cargarDesarrolloPUV(true);
 };
 window.cargarProdEnPUV=idx=>{
   const d=puvDatos[idx];
